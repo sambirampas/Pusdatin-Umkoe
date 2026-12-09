@@ -40,7 +40,10 @@
             top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.04);
         }
 
-        .logo-container { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1100; }
+        .logo-container {
+            display: flex; align-items: center; gap: 12px; position: relative; z-index: 1100;
+            user-select: none; -webkit-user-select: none;
+        }
         .logo-box { background: #f0f2ff; padding: 10px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
         .logo-box img { height: 42px; }
         .logo-text span { display: block; font-size: 0.7rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px; line-height: 1; margin-bottom: 2px; }
@@ -76,7 +79,6 @@
 
         .nav-links li:hover > .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
 
-        /* PERBAIKAN: Menambahkan target ke sub-dropdown-content dan transisi mulus */
         .dropdown-content > a, .sub-dropdown > a, .sub-dropdown-content > a {
             color: #4a5568 !important; padding: 12px 15px !important; font-size: 0.85rem !important;
             border-radius: 10px !important; display: flex !important; align-items: center; justify-content: space-between;
@@ -84,7 +86,6 @@
             transition: all 0.3s ease !important; 
         }
 
-        /* EFEK HOVER BARU: Background soft-blue, teks biru terang, dan teks bergeser sedikit ke kanan */
         .dropdown-content > a:hover, .sub-dropdown:hover > a, .sub-dropdown-content > a:hover {
             background-color: var(--bg-light) !important;
             color: var(--primary) !important;
@@ -99,12 +100,6 @@
             transform: translateX(15px); transition: var(--transition); border: 1px solid #edf2f7;
         }
         .sub-dropdown:hover .sub-dropdown-content { opacity: 1; visibility: visible; transform: translateX(0); }
-
-        .btn-masuk {
-            background: var(--primary); color: white; padding: 12px 32px; border-radius: 12px;
-            text-decoration: none; font-weight: 700; transition: var(--transition); box-shadow: 0 6px 15px rgba(45, 50, 138, 0.2);
-            margin-left: 15px;
-        }
 
         /* --- Hero Section --- */
         .hero {
@@ -192,7 +187,6 @@
             .nav-links li.active-mobile > .dropdown-content,
             .sub-dropdown.active-mobile > .sub-dropdown-content { display: block; }
 
-            .btn-masuk { margin: 20px 0 0 0; width: 100%; text-align: center; }
             .hero { grid-template-columns: 1fr; text-align: center; padding-top: 140px; }
             .hero-btns { justify-content: center; flex-wrap: wrap; }
             .hero-content h1 { font-size: 2.5rem; }
@@ -309,7 +303,6 @@
                 
                 <li><a href="#">Statistik</a></li>
             </ul>
-            <a href="admin data mahasiswa.html" class="btn-masuk">Login</a>
         </nav>
     </header>
 
@@ -434,49 +427,66 @@
             chatBox.appendChild(messageDiv);
         }
 
-       // Logika Respons Chatbot PUSDATIN Tersinkronisasi dengan Menu
+        // Logika Respons Chatbot PUSDATIN Tersinkronisasi dengan Menu
         function generateBotResponse(input) {
-            // --- KATEGORI: PDM & CEK STATUS ---
             if (input.includes('pdm') || input.includes('cek status') || input.includes('progres') || input.includes('perkembangan')) {
                 return `Untuk memantau status PDM Anda:<br><br>
                         1. Jika ingin melihat progres/status, kunjungi <b>E-Layanan > Cek Data Mahasiswa</b>.<br>
                         2. Jika ingin memulai PDM, pilih <b>E-Layanan > PDM Mahasiswa</b> (pilih Nama atau NIM).<br>
                         3. Jika ingin mengetahui persyaratannya, cek <b>Satu Data > Persyaratan PDM</b>.`;
-            
-            // --- KATEGORI: INFRASTRUKTUR & JARINGAN ---
             } else if (input.includes('wifi') || input.includes('jaringan') || input.includes('internet') || input.includes('hotspot')) {
                 return `Informasi jaringan tersedia di menu <b>Infrastruktur > Status Jaringan</b> atau lihat titik lokasi WiFi di menu <b>Infrastruktur > Hotspot Area</b>. Jika WiFi lemot, silakan lapor ke Helpdesk kami.`;
-            
-            // --- KATEGORI: LABORATORIUM ---
             } else if (input.includes('lab') || input.includes('jadwal') || input.includes('praktikum')) {
                 return `Jadwal praktikum, daftar mata kuliah, dosen pengampu, serta tata tertib Lab Komputer dapat dilihat di menu <b>Infrastruktur > Laboratorium > Lab Komputer</b>.`;
-
-            // --- KATEGORI: AKADEMIK & DATA ---
             } else if (input.includes('akreditasi') || input.includes('sertifikat') || input.includes('akademik')) {
                 return `Untuk sertifikat akreditasi prodi, Anda bisa mengaksesnya melalui <b>Satu Data > Data Akademik & Prodi > Sertifikat Akreditasi</b>.`;
             } else if (input.includes('mahasiswa') && input.includes('data')) {
                 return `Data rekapitulasi mahasiswa tersedia di menu <b>Satu Data > Data Mahasiswa</b>.`;
-
-            // --- KATEGORI: WEBSITE & LAYANAN LAIN ---
             } else if (input.includes('pdf') || input.includes('kompres') || input.includes('resize')) {
                 return `Anda bisa mengecilkan ukuran berkas dokumen Anda dengan fitur <b>E-Layanan > Kompres File PDF</b> sebelum mengunggahnya ke portal PDM.`;
             } else if (input.includes('pmb') || input.includes('website')) {
                 return `Untuk website resmi Universitas, PMB, atau informasi Humas, silakan akses melalui menu <b>Website</b> di bagian paling kanan navigasi.`;
-
-            // --- KATEGORI: KONTAK & BANTUAN ---
             } else if (input.includes('kontak') || input.includes('bantuan') || input.includes('support') || input.includes('admin') || input.includes('lapor')) {
                 return `Ada kendala teknis? Hubungi kami:<br>
                         📧 <b>Email:</b> support@umkoe.ac.id<br>
                         🏢 <b>Lokasi:</b> Gedung Rektorat (PUSDATIN).<br>
                         Untuk detail WhatsApp, silakan cek menu <b>Support IT</b>.`;
-            
-            // --- DEFAULT ---
             } else if (input.includes('terima kasih') || input.includes('makasih')) {
                 return `Sama-sama! Senang bisa membantu. Ada lagi yang ingin ditanyakan terkait fitur website PUSDATIN? 😊`;
             } else {
                 return `Maaf, saya belum memahami pertanyaan Anda. Coba tanya seputar <b>'PDM'</b>, <b>'WiFi'</b>, <b>'Jadwal Lab'</b>, atau <b>'Kontak IT'</b>.`;
             }
         }
+
+        // --- AKSES RAHASIA ADMIN (TANPA TOMBOL DI BERANDA) ---
+        const adminUrl = "https://sambirampas.github.io/Pusdatin-Umkoe/admin%20data%20mahasiswa.html";
+
+        // Cara 1: Klik Logo UMKOE 5 kali berturut-turut dalam 2 detik
+        let logoClickCount = 0;
+        let logoClickTimer;
+        const logoElement = document.querySelector('.logo-container');
+
+        logoElement.addEventListener('click', () => {
+            logoClickCount++;
+            clearTimeout(logoClickTimer);
+
+            if (logoClickCount === 5) {
+                logoClickCount = 0;
+                window.location.href = adminUrl;
+            } else {
+                logoClickTimer = setTimeout(() => {
+                    logoClickCount = 0;
+                }, 2000);
+            }
+        });
+
+        // Cara 2: Tekan Ctrl + Shift + A di Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                e.preventDefault();
+                window.location.href = adminUrl;
+            }
+        });
     </script>
 </body>
 </html>
