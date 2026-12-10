@@ -379,7 +379,6 @@
             <ul class="sidebar-menu">
                 <li onclick="switchMenu('menuDataMahasiswa')"><a href="javascript:void(0)" id="navDataMahasiswa" class="active"><i class="fas fa-database"></i> Data Mahasiswa</a></li>
                 <li onclick="switchMenu('menuBerkasPDM')"><a href="javascript:void(0)" id="navBerkasPDM"><i class="fas fa-file-upload"></i> Berkas Persyaratan PDM</a></li>
-                <li onclick="switchMenu('menuNavigasi')"><a href="javascript:void(0)" id="navNavigasi"><i class="fas fa-bars"></i> Manajemen Menu Beranda</a></li>
                 <li onclick="switchMenu('menuInfra')"><a href="javascript:void(0)" id="navInfra"><i class="fas fa-network-wired"></i> Info Infrastruktur</a></li>
                 <li onclick="switchMenu('menuLab')"><a href="javascript:void(0)" id="navLab"><i class="fas fa-desktop"></i> Halaman Lab Komputer</a></li>
                 <li onclick="switchMenu('menuSupport')"><a href="javascript:void(0)" id="navSupport"><i class="fas fa-headset"></i> Support IT</a></li>
@@ -544,31 +543,6 @@
                 </div>
             </section>
 
-            <!-- ==================== MENU MANAJEMEN NAVIGASI BERANDA (ALA WORDPRESS) ==================== -->
-            <section id="menuNavigasi" class="content-section">
-                <div class="page-header">
-                    <h2>Manajemen Menu Halaman Beranda</h2>
-                    <div class="page-header-actions">
-                        <button class="btn-reset-filter" onclick="resetMenuBerandaDefault()"><i class="fas fa-undo"></i> Reset Default</button>
-                        <button class="btn-new" onclick="addTopMenuItem()"><i class="fas fa-plus"></i> Tambah Menu Utama</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header"><span><i class="fas fa-sitemap" style="color:var(--primary); margin-right:6px;"></i> Pengaturan Struktur Menu & Dropdown (WordPress Style)</span></div>
-                    <div class="card-body">
-                        <div class="net-info-hint">
-                            <i class="fas fa-info-circle"></i> Atur label, tautan (URL), urutan (<b>↑/↓</b>), status <b>Tampil/Sembunyi</b>, serta sub-menu dropdown yang tampil di navigasi atas <code>index.html</code>. Klik <b>SIMPAN STRUKTUR MENU</b> untuk menerapkan.
-                        </div>
-                        <div id="wpMenuEditorContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
-                        <div class="schedule-save-container">
-                            <button class="btn-save-schedule" onclick="saveMenuBeranda()">
-                                <i class="fas fa-save"></i> SIMPAN STRUKTUR MENU
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <!-- ==================== MENU INFRASTRUKTUR ==================== -->
             <section id="menuInfra" class="content-section">
                 <div class="page-header"><h2>Pengaturan Konten Infrastruktur</h2></div>
@@ -646,7 +620,7 @@
                         </form>
 
                         <hr class="section-divider" style="margin-top: 36px;">
-                        
+
                         <div class="page-header" style="margin-top: 20px;">
                             <h4 class="section-subtitle" style="margin-bottom:0;"><i class="fas fa-calendar-alt"></i> Pengaturan Jadwal Praktikum</h4>
                             <button class="btn-new" onclick="addScheduleRow()"><i class="fas fa-plus"></i> Tambah Jadwal</button>
@@ -666,7 +640,7 @@
                                 <tbody id="scheduleTableBody"></tbody>
                             </table>
                         </div>
-                        
+
                         <div class="pagination-admin">
                             <button id="adminPrevBtn" onclick="changeAdminPage(-1)"><i class="fas fa-chevron-left"></i></button>
                             <span id="adminPageInfo">Halaman 1 / 1</span>
@@ -694,9 +668,9 @@
                                 <div class="form-group"><label>Alamat Email Helpdesk</label><input type="email" id="setSupEmail" placeholder="support@umkoe.ac.id" required></div>
                             </div>
                             <div class="form-group"><label>Alamat Fisik / Lokasi PUSDATIN</label><input type="text" id="setSupLoc" placeholder="Gedung Rektorat Lantai 2..." required></div>
-                            
+
                             <hr class="section-divider">
-                            
+
                             <h4 class="section-subtitle"><i class="fas fa-question-circle"></i> Pengaturan FAQ</h4>
                             <div class="faq-box">
                                 <div class="form-group"><label>Pertanyaan FAQ 1</label><input type="text" id="setFaq1Q"></div>
@@ -714,7 +688,7 @@
                                 <div class="form-group"><label>Pertanyaan FAQ 4</label><input type="text" id="setFaq4Q"></div>
                                 <div class="form-group"><label>Jawaban FAQ 4</label><textarea id="setFaq4A" rows="2"></textarea></div>
                             </div>
-                            
+
                             <button type="submit" class="btn-save-setting" style="width: 100%;"><i class="fas fa-save"></i> SIMPAN DAN TERAPKAN KE WEBSITE</button>
                         </form>
                     </div>
@@ -755,10 +729,10 @@
     </div>
 
 <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGz5YxurtaxYI5OmmgCqBniyqhvxNZ9ETDDftk0LyZzpc1YXtsJzy8JrRMicJEz1bm/exec"; 
-    
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGz5YxurtaxYI5OmmgCqBniyqhvxNZ9ETDDftk0LyZzpc1YXtsJzy8JrRMicJEz1bm/exec";
+
     let dbMahasiswa = [];
-    let dbSchedule = []; 
+    let dbSchedule = [];
     let currentAdminSchedulePage = 1;
     const adminSchedulePerPage = 10;
 
@@ -1043,7 +1017,7 @@
         const prevBtn = document.getElementById("adminPrevBtn");
         const nextBtn = document.getElementById("adminNextBtn");
         const pageInfo = document.getElementById("adminPageInfo");
-        
+
         tbody.innerHTML = "";
         const start = (currentAdminSchedulePage - 1) * adminSchedulePerPage;
         const paginated = dbSchedule.slice(start, start + adminSchedulePerPage);
@@ -1130,7 +1104,7 @@
     // --- AUTH & MANAJEMEN AKUN ---
     let adminAccounts = [];
 
-    function initAuth() { 
+    function initAuth() {
         let storedAccounts = localStorage.getItem('adminAccounts_UMK');
         if (!storedAccounts) {
             let oldUser = localStorage.getItem('adminUser');
@@ -1140,13 +1114,13 @@
                 localStorage.removeItem('adminUser');
                 localStorage.removeItem('adminPass');
             } else {
-                adminAccounts = [{ id: Date.now(), user: 'admin_umk', pass: 'Pusdatin2026!' }]; 
+                adminAccounts = [{ id: Date.now(), user: 'admin_umk', pass: 'Pusdatin2026!' }];
             }
             localStorage.setItem('adminAccounts_UMK', JSON.stringify(adminAccounts));
         } else {
             adminAccounts = JSON.parse(storedAccounts);
         }
-    } 
+    }
     initAuth();
 
     function togglePasswordVisibility() {
@@ -1161,25 +1135,24 @@
         }
     }
 
-    function handleLogin(e) { 
-        e.preventDefault(); 
+    function handleLogin(e) {
+        e.preventDefault();
         const inputUser = document.getElementById("usernameInput").value;
         const inputPass = document.getElementById("passwordInput").value;
 
         const isValidUser = adminAccounts.some(acc => acc.user === inputUser && acc.pass === inputPass);
 
-        if (isValidUser) { 
-            document.getElementById('loginPage').style.display = 'none'; 
-            document.getElementById('dashboardPage').style.display = 'flex'; 
-            fetchFromSheet(); 
-            loadCMSData(); 
+        if (isValidUser) {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardPage').style.display = 'flex';
+            fetchFromSheet();
+            loadCMSData();
             renderAdminTable();
             renderNetworksTable();
             loadBerkasPDM();
-            loadMenuBeranda();
-        } else { 
-            document.getElementById("loginErrorMsg").style.display = 'block'; 
-        } 
+        } else {
+            document.getElementById("loginErrorMsg").style.display = 'block';
+        }
     }
 
     // --- CRUD TABEL AKUN ADMIN ---
@@ -1223,49 +1196,44 @@
     }
 
     // --- FETCH & SINKRONISASI GOOGLE APPS SCRIPT ---
-    async function fetchFromSheet() { 
-        try { 
-            let res = await fetch(SCRIPT_URL + "?ts=" + Date.now()); 
-            let result = await res.json(); 
-            dbMahasiswa = result.mahasiswa || []; 
+    async function fetchFromSheet() {
+        try {
+            let res = await fetch(SCRIPT_URL + "?ts=" + Date.now());
+            let result = await res.json();
+            dbMahasiswa = result.mahasiswa || [];
             dbSchedule = result.jadwal || [];
             if (Array.isArray(result.berkas_pdm) && result.berkas_pdm.length > 0) {
                 dbBerkasPDM = result.berkas_pdm;
                 localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM));
                 renderBerkasPDMTable();
             }
-            if (Array.isArray(result.menu_beranda) && result.menu_beranda.length > 0) {
-                dbMenuBeranda = result.menu_beranda;
-                localStorage.setItem('dbMenuBeranda_UMK', JSON.stringify(dbMenuBeranda));
-                renderMenuEditor();
-            }
-            renderTable(); 
+            renderTable();
             renderScheduleTable();
-        } catch(e) { 
+        } catch (e) {
             console.error("Error Fetch:", e);
             showToast("Gagal memuat data dari server!", true);
-        } 
+        }
     }
 
-    async function sendToBackend(action, dataObj = null, id = null) { 
-        showToast("Menyinkronkan..."); 
-        const params = new URLSearchParams(); 
-        params.append('action', action); 
-        if (dataObj) params.append('data', JSON.stringify(dataObj)); 
-        if (id) params.append('id', id); 
+    async function sendToBackend(action, dataObj = null, id = null) {
+        showToast("Menyinkronkan...");
+        const params = new URLSearchParams();
+        params.append('action', action);
+        if (dataObj) params.append('data', JSON.stringify(dataObj));
+        if (id) params.append('id', id);
 
-        try { 
-            await fetch(SCRIPT_URL, { 
-                method: 'POST', 
-                mode: 'no-cors', 
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, 
-                body: params.toString() 
-            }); 
-            showToast("Sinkron Berhasil!"); 
-        } catch(e) { 
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            });
+            showToast("Sinkron Berhasil!");
+        } catch (e) {
             console.error("Error Koneksi:", e);
-            showToast("Koneksi Gagal!", true); 
-        } 
+            showToast("Koneksi Gagal!", true);
+        }
     }
 
     // --- CRUD MAHASISWA ---
@@ -1302,7 +1270,7 @@
             sendToBackend('delete', null, id);
         }
     }
-    
+
     // --- CRUD JADWAL LAB ---
     async function saveScheduleToLocal() {
         await sendToBackend('saveSchedule', dbSchedule);
@@ -1458,125 +1426,6 @@
         }
     }
 
-    // ==================== CMS MANAJEMEN MENU BERANDA (ALA WORDPRESS) ====================
-    let dbMenuBeranda = [];
-    const DEFAULT_MENU_BERANDA = [
-        { id: 1, label: "Beranda", url: "#", visible: true, children: [] },
-        { id: 2, label: "Satu Data", url: "javascript:void(0)", visible: true, children: [
-            { id: 21, label: "Persyaratan PDM", icon: "fas fa-file-alt", url: "persyaratan pdm.html", visible: true, children: [
-                { id: 211, label: "Cek Berkas Persyaratan PDM", icon: "fas fa-folder-open", url: "persyaratan pdm.html", visible: true }
-            ]},
-            { id: 22, label: "Data Mahasiswa", icon: "fas fa-users", url: "#", visible: true, children: [] },
-            { id: 23, label: "Data Akademik & Prodi", icon: "fas fa-file-invoice", url: "javascript:void(0)", visible: true, children: [
-                { id: 231, label: "Daftar Program Studi", icon: "fas fa-university", url: "daftar prodi.html", visible: true },
-                { id: 232, label: "Sertifikat Akreditasi", icon: "fas fa-award", url: "https://drive.google.com/drive/folders/18nMqyEkwwL-PXJzEbms1TAVGaNk5d3sF?usp=sharing", visible: true },
-                { id: 233, label: "Kalender Akademik", icon: "fas fa-calendar-alt", url: "#", visible: true }
-            ]}
-        ]},
-        { id: 3, label: "E-Layanan", url: "javascript:void(0)", visible: true, children: [
-            { id: 31, label: "PDM Mahasiswa", icon: "fas fa-user-edit", url: "javascript:void(0)", visible: true, children: [
-                { id: 311, label: "Nama", icon: "fas fa-font", url: "pdm nama.html", visible: true },
-                { id: 312, label: "NIM", icon: "fas fa-id-badge", url: "pdm nim.html", visible: true }
-            ]},
-            { id: 32, label: "Cek Data Mahasiswa", icon: "fas fa-search", url: "cek data mahasiswa.html", visible: true, children: [] },
-            { id: 33, label: "Cek Data Dosen", icon: "fas fa-user-tie", url: "#", visible: true, children: [] },
-            { id: 34, label: "Kompres File PDF", icon: "fas fa-file-pdf", url: "pdf compres split.html", visible: true, children: [] }
-        ]},
-        { id: 4, label: "Infrastruktur", url: "javascript:void(0)", visible: true, children: [
-            { id: 41, label: "Status Jaringan", icon: "fas fa-network-wired", url: "info infrastruktur.html", visible: true, children: [] },
-            { id: 42, label: "Data Center", icon: "fas fa-server", url: "#", visible: true, children: [] },
-            { id: 43, label: "Laboratorium", icon: "fas fa-flask", url: "javascript:void(0)", visible: true, children: [
-                { id: 431, label: "Lab Komputer", icon: "fas fa-desktop", url: "lab komputer.html", visible: true },
-                { id: 432, label: "Lab Bahasa", icon: "fas fa-language", url: "#", visible: true },
-                { id: 433, label: "Lab Biologi", icon: "fas fa-microscope", url: "#", visible: true }
-            ]},
-            { id: 44, label: "Hotspot Area", icon: "fas fa-wifi", url: "hotspot area.html", visible: true, children: [] }
-        ]},
-        { id: 5, label: "Website", url: "javascript:void(0)", visible: true, children: [
-            { id: 51, label: "Website Universitas", icon: "fas fa-globe", url: "https://umkoe.ac.id/", visible: true, children: [] },
-            { id: 52, label: "Website PMB", icon: "fas fa-school-circle-check", url: "https://admisi.umkoe.ac.id/", visible: true, children: [] },
-            { id: 53, label: "Website Fakultas", icon: "fas fa-building", url: "#", visible: true, children: [] },
-            { id: 54, label: "Website Prodi", icon: "fas fa-graduation-cap", url: "#", visible: true, children: [] },
-            { id: 55, label: "Humas & Informasi", icon: "fas fa-bullhorn", url: "#", visible: true, children: [] }
-        ]},
-        { id: 6, label: "Statistik", url: "#", visible: true, children: [] }
-    ];
-
-    function loadMenuBeranda() {
-        const stored = JSON.parse(localStorage.getItem('dbMenuBeranda_UMK'));
-        dbMenuBeranda = Array.isArray(stored) && stored.length > 0 ? stored : JSON.parse(JSON.stringify(DEFAULT_MENU_BERANDA));
-        renderMenuEditor();
-    }
-
-    function renderMenuEditor() {
-        const wrap = document.getElementById('wpMenuEditorContainer');
-        if (!wrap) return;
-        wrap.innerHTML = '';
-
-        dbMenuBeranda.forEach((m, i) => {
-            let subHtml = '';
-            (m.children || []).forEach((sub, j) => {
-                let grandHtml = '';
-                (sub.children || []).forEach((g, k) => {
-                    grandHtml += `
-                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 0 26px; padding:8px; background:#fff; border:1px dashed #cbd5e1; border-radius:8px;">
-                            <input type="text" class="inline-input" style="flex:1; min-width:140px;" value="${escapeAttr(g.label)}" placeholder="Label Sub-dropdown" onchange="dbMenuBeranda[${i}].children[${j}].children[${k}].label=this.value">
-                            <input type="text" class="inline-input" style="flex:1.3; min-width:160px;" value="${escapeAttr(g.url)}" placeholder="URL / namafile.html" onchange="dbMenuBeranda[${i}].children[${j}].children[${k}].url=this.value">
-                            <button class="btn-reset-filter" onclick="dbMenuBeranda[${i}].children[${j}].children[${k}].visible=!dbMenuBeranda[${i}].children[${j}].children[${k}].visible; renderMenuEditor();" title="Tampil/Sembunyi"><i class="fas ${g.visible!==false?'fa-eye':'fa-eye-slash'}"></i></button>
-                            <button class="btn-delete" onclick="dbMenuBeranda[${i}].children[${j}].children.splice(${k},1); renderMenuEditor();"><i class="fas fa-trash"></i></button>
-                        </div>`;
-                });
-
-                subHtml += `
-                    <div style="margin-top:8px; padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px;">
-                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                            <span style="font-size:0.75rem; font-weight:700; color:var(--primary);">↳ Dropdown</span>
-                            <input type="text" class="inline-input" style="flex:1; min-width:140px;" value="${escapeAttr(sub.label)}" placeholder="Nama Sub-Menu" onchange="dbMenuBeranda[${i}].children[${j}].label=this.value">
-                            <input type="text" class="inline-input" style="flex:1.2; min-width:150px;" value="${escapeAttr(sub.url)}" placeholder="URL / namafile.html" onchange="dbMenuBeranda[${i}].children[${j}].url=this.value">
-                            <button class="btn-reset-filter" onclick="addGrandMenuItem(${i},${j})" title="Tambah Sub-Dropdown"><i class="fas fa-plus"></i> Sub</button>
-                            <button class="btn-reset-filter" onclick="dbMenuBeranda[${i}].children[${j}].visible=!dbMenuBeranda[${i}].children[${j}].visible; renderMenuEditor();" title="Tampil/Sembunyi"><i class="fas ${sub.visible!==false?'fa-eye':'fa-eye-slash'}"></i></button>
-                            <button class="btn-delete" onclick="dbMenuBeranda[${i}].children.splice(${j},1); renderMenuEditor();"><i class="fas fa-trash"></i></button>
-                        </div>
-                        ${grandHtml}
-                    </div>`;
-            });
-
-            wrap.innerHTML += `
-                <div style="background:#fff; border:1.5px solid ${m.visible!==false?'#cbd5e1':'#fca5a5'}; border-radius:12px; padding:14px;">
-                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                        <span style="background:#eef2ff; color:var(--primary); font-weight:800; font-size:0.78rem; padding:5px 10px; border-radius:6px;">#${i+1}</span>
-                        <input type="text" class="inline-input" style="flex:1; min-width:150px; font-weight:700;" value="${escapeAttr(m.label)}" placeholder="Nama Menu Utama" onchange="dbMenuBeranda[${i}].label=this.value">
-                        <input type="text" class="inline-input" style="flex:1.3; min-width:170px;" value="${escapeAttr(m.url)}" placeholder="URL / # / javascript:void(0)" onchange="dbMenuBeranda[${i}].url=this.value">
-                        <button class="btn-reset-filter" onclick="moveTopMenu(${i},-1)" ${i===0?'disabled':''} title="Naik"><i class="fas fa-arrow-up"></i></button>
-                        <button class="btn-reset-filter" onclick="moveTopMenu(${i},1)" ${i===dbMenuBeranda.length-1?'disabled':''} title="Turun"><i class="fas fa-arrow-down"></i></button>
-                        <button class="btn-reset-filter" onclick="addSubMenuItem(${i})"><i class="fas fa-plus"></i> Dropdown</button>
-                        <button class="btn-reset-filter" onclick="dbMenuBeranda[${i}].visible=!dbMenuBeranda[${i}].visible; renderMenuEditor();" title="Tampil/Sembunyi"><i class="fas ${m.visible!==false?'fa-eye':'fa-eye-slash'}"></i></button>
-                        <button class="btn-delete" onclick="if(confirm('Hapus menu utama ini?')){dbMenuBeranda.splice(${i},1);renderMenuEditor();}"><i class="fas fa-trash"></i></button>
-                    </div>
-                    ${subHtml}
-                </div>`;
-        });
-    }
-
-    function addTopMenuItem() { dbMenuBeranda.push({ id: Date.now(), label: "Menu Baru", url: "#", visible: true, children: [] }); renderMenuEditor(); }
-    function addSubMenuItem(i) { (dbMenuBeranda[i].children = dbMenuBeranda[i].children || []).push({ id: Date.now(), label: "Sub Menu Baru", icon: "fas fa-angle-right", url: "#", visible: true, children: [] }); renderMenuEditor(); }
-    function addGrandMenuItem(i, j) { (dbMenuBeranda[i].children[j].children = dbMenuBeranda[i].children[j].children || []).push({ id: Date.now(), label: "Item Baru", icon: "fas fa-circle", url: "#", visible: true }); renderMenuEditor(); }
-    function moveTopMenu(i, dir) { const n = i + dir; if (n < 0 || n >= dbMenuBeranda.length) return; [dbMenuBeranda[i], dbMenuBeranda[n]] = [dbMenuBeranda[n], dbMenuBeranda[i]]; renderMenuEditor(); }
-
-    function resetMenuBerandaDefault() {
-        if (confirm("Kembalikan seluruh menu beranda ke pengaturan awal?")) {
-            dbMenuBeranda = JSON.parse(JSON.stringify(DEFAULT_MENU_BERANDA));
-            renderMenuEditor();
-            saveMenuBeranda();
-        }
-    }
-
-    async function saveMenuBeranda() {
-        localStorage.setItem('dbMenuBeranda_UMK', JSON.stringify(dbMenuBeranda));
-        await sendToBackend('saveMenuBeranda', dbMenuBeranda);
-        showToast("Struktur Menu Beranda berhasil disimpan!");
-    }
-    
     // --- UI & NAVIGATION HELPERS ---
     function toggleSidebar() {
         document.getElementById('sidebar').classList.toggle('open');
@@ -1590,7 +1439,6 @@
         document.getElementById('nav' + t.replace('menu', '')).classList.add('active');
         if (t === 'menuInfra') renderNetworksTable();
         if (t === 'menuBerkasPDM') renderBerkasPDMTable();
-        if (t === 'menuNavigasi') renderMenuEditor();
         if (window.innerWidth <= 992) {
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('sidebarOverlay').classList.remove('active');
@@ -1606,7 +1454,7 @@
     }
 
     function handleLogout() { window.location.href = "index.html"; }
-    
+
     // --- LOAD & SAVE CMS ---
     function loadCMSData() {
         const defaultInfra = {
@@ -1647,37 +1495,37 @@
         }
     }
 
-    function saveInfra(e) { 
-        e.preventDefault(); 
+    function saveInfra(e) {
+        e.preventDefault();
         const existing = JSON.parse(localStorage.getItem('dbInfra_UMK')) || {};
-        const d = { 
+        const d = {
             ...existing,
-            siakad: document.getElementById('setSiakad').value, web: document.getElementById('setWeb').value, intranet: document.getElementById('setIntranet').value, 
-            wifi1Name: document.getElementById('setWifi1Name').value, wifi1Signal: document.getElementById('setWifi1Signal').value, wifi1Area: document.getElementById('setWifi1Area').value, 
-            wifi2Name: document.getElementById('setWifi2Name').value, wifi2Signal: document.getElementById('setWifi2Signal').value, wifi2Area: document.getElementById('setWifi2Area').value, 
-            dcBandwidth: document.getElementById('setDcBandwidth').value, dcStorage: document.getElementById('setDcStorage').value, dcSecurity: document.getElementById('setDcSecurity').value, dcBackup: document.getElementById('setDcBackup').value, cyberText: document.getElementById('setCyberText').value 
-        }; 
-        localStorage.setItem('dbInfra_UMK', JSON.stringify(d)); 
+            siakad: document.getElementById('setSiakad').value, web: document.getElementById('setWeb').value, intranet: document.getElementById('setIntranet').value,
+            wifi1Name: document.getElementById('setWifi1Name').value, wifi1Signal: document.getElementById('setWifi1Signal').value, wifi1Area: document.getElementById('setWifi1Area').value,
+            wifi2Name: document.getElementById('setWifi2Name').value, wifi2Signal: document.getElementById('setWifi2Signal').value, wifi2Area: document.getElementById('setWifi2Area').value,
+            dcBandwidth: document.getElementById('setDcBandwidth').value, dcStorage: document.getElementById('setDcStorage').value, dcSecurity: document.getElementById('setDcSecurity').value, dcBackup: document.getElementById('setDcBackup').value, cyberText: document.getElementById('setCyberText').value
+        };
+        localStorage.setItem('dbInfra_UMK', JSON.stringify(d));
         showToast("Info Infrastruktur Utama diperbarui!");
     }
 
-    function saveLab(e) { 
-        e.preventDefault(); 
-        const d = { heroT: document.getElementById('setLabHeroTitle').value, heroD: document.getElementById('setLabHeroDesc').value }; 
-        localStorage.setItem('dbLab_UMK', JSON.stringify(d)); 
+    function saveLab(e) {
+        e.preventDefault();
+        const d = { heroT: document.getElementById('setLabHeroTitle').value, heroD: document.getElementById('setLabHeroDesc').value };
+        localStorage.setItem('dbLab_UMK', JSON.stringify(d));
         showToast("Teks Halaman Lab diperbarui!");
     }
 
-    function saveSupport(e) { 
-        e.preventDefault(); 
-        const d = { 
-            wa: document.getElementById('setSupWa').value, email: document.getElementById('setSupEmail').value, loc: document.getElementById('setSupLoc').value, 
-            f1q: document.getElementById('setFaq1Q').value, f1a: document.getElementById('setFaq1A').value, 
-            f2q: document.getElementById('setFaq2Q').value, f2a: document.getElementById('setFaq2A').value, 
-            f3q: document.getElementById('setFaq3Q').value, f3a: document.getElementById('setFaq3A').value, 
-            f4q: document.getElementById('setFaq4Q').value, f4a: document.getElementById('setFaq4A').value 
-        }; 
-        localStorage.setItem('dbSupport_UMK', JSON.stringify(d)); 
+    function saveSupport(e) {
+        e.preventDefault();
+        const d = {
+            wa: document.getElementById('setSupWa').value, email: document.getElementById('setSupEmail').value, loc: document.getElementById('setSupLoc').value,
+            f1q: document.getElementById('setFaq1Q').value, f1a: document.getElementById('setFaq1A').value,
+            f2q: document.getElementById('setFaq2Q').value, f2a: document.getElementById('setFaq2A').value,
+            f3q: document.getElementById('setFaq3Q').value, f3a: document.getElementById('setFaq3A').value,
+            f4q: document.getElementById('setFaq4Q').value, f4a: document.getElementById('setFaq4A').value
+        };
+        localStorage.setItem('dbSupport_UMK', JSON.stringify(d));
         showToast("Halaman Support IT diperbarui!");
     }
 </script>
