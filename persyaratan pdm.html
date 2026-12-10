@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berkas Persyaratan PDM - PUSDATIN UMK</title>
+    <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1PIQb-v4vNSdTQMKLbOejmIp8ttSKpyag&sz=w32">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d328a;
+            --primary-dark: #1a1d5c;
+            --secondary: #5d5fef;
+            --bg-light: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        html, body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; width: 100%; }
+
+        /* --- HEADER (Selaras dengan Portal PUSDATIN) --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 12px 5%; background: #ffffff; position: fixed; width: 100%; top: 0; left: 0;
+            min-height: 68px; z-index: 1000; border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        }
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; flex: 1; }
+        .logo-box { background: #eef2ff; padding: 7px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .logo-box img { height: 38px; width: auto; display: block; }
+        .logo-text { min-width: 0; }
+        .logo-text span { display: block; font-size: 0.68rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.9px; line-height: 1.1; margin-bottom: 2px; }
+        .logo-text b { display: block; font-size: 1.08rem; color: var(--primary); font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .btn-back {
+            text-decoration: none; color: var(--primary); font-weight: 700; font-size: 0.85rem;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 9px 15px; border-radius: 9px; background: #eef2ff;
+            transition: var(--transition); white-space: nowrap; flex-shrink: 0;
+        }
+        .btn-back:hover { background: var(--primary); color: #ffffff; }
+
+        /* --- HERO --- */
+        .page-hero {
+            padding: 118px 5% 74px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white; text-align: center; position: relative;
+        }
+        .page-hero h1 { font-size: clamp(1.6rem, 3.8vw, 2.6rem); font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+        .page-hero p { max-width: 640px; margin: 0 auto; opacity: 0.92; font-size: clamp(0.88rem, 1.5vw, 1.04rem); }
+
+        /* --- LAYOUT --- */
+        .container { max-width: 1200px; margin: -40px auto 70px; padding: 0 20px; position: relative; z-index: 3; }
+        .card {
+            background: #ffffff; border-radius: 20px; border: 1px solid var(--border-color);
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05); padding: 30px; margin-bottom: 24px;
+        }
+        .section-title { font-size: 1.22rem; color: var(--primary); display: flex; align-items: center; gap: 10px; font-weight: 800; }
+
+        .info-banner {
+            background: #eff6ff; border-left: 4px solid var(--primary); padding: 14px 18px;
+            border-radius: 10px; font-size: 0.86rem; color: #1e3a8a; margin-bottom: 22px;
+            display: flex; align-items: flex-start; gap: 12px;
+        }
+        .info-banner i { margin-top: 3px; font-size: 1.05rem; color: var(--primary); }
+
+        /* --- CONTROLS --- */
+        .header-with-btn { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+        .controls-wrapper { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+        .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .filter-select {
+            padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; outline: none;
+            color: var(--text-dark); background: #f8fafc; font-weight: 600; font-size: 0.86rem; cursor: pointer;
+        }
+        .filter-select:focus { border-color: var(--primary); background: #fff; }
+
+        .search-box { position: relative; width: 100%; max-width: 340px; }
+        .search-box input {
+            width: 100%; padding: 11px 14px 11px 40px; border: 1px solid #cbd5e1;
+            border-radius: 10px; font-size: 0.88rem; outline: none; transition: var(--transition);
+            color: var(--text-dark); background: #f8fafc;
+        }
+        .search-box input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(45, 50, 138, 0.1); }
+        .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
+
+        .btn-print {
+            background: var(--primary); color: white; border: none; padding: 10px 18px;
+            border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);
+        }
+        .btn-print:hover { background: var(--secondary); transform: translateY(-2px); }
+
+        /* --- TABLE --- */
+        .table-responsive { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-color); }
+        table { width: 100%; border-collapse: collapse; min-width: 860px; background: #fff; }
+        th {
+            background: #f8fafc; padding: 14px 15px; text-align: left; font-size: 0.78rem;
+            color: var(--primary); font-weight: 700; border-bottom: 1.5px solid var(--border-color);
+            text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap;
+        }
+        td { padding: 14px 15px; border-bottom: 1px solid #f1f5f9; font-size: 0.87rem; color: #334155; vertical-align: middle; }
+        tbody tr:hover { background: #f8fafc; }
+
+        .badge { display: inline-block; padding: 4px 11px; border-radius: 20px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
+        .badge-wajib { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .badge-opsional { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
+        .badge-kat { background: #eef2ff; color: var(--primary); border: 1px solid #c7d2fe; }
+
+        .btn-file {
+            display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+            border-radius: 8px; background: var(--success); color: #fff; text-decoration: none;
+            font-size: 0.78rem; font-weight: 700; transition: var(--transition); white-space: nowrap;
+        }
+        .btn-file:hover { background: #059669; transform: translateY(-1px); }
+        .btn-file-none { font-size: 0.78rem; color: #94a3b8; font-style: italic; }
+
+        .text-center { text-align: center; }
+
+        /* --- PAGINATION --- */
+        .pagination-container {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-color);
+        }
+        .pagination-controls { display: flex; align-items: center; gap: 10px; }
+        .pagination-container button {
+            background: #fff; color: var(--primary); border: 1px solid #cbd5e1;
+            padding: 8px 15px; border-radius: 9px; font-weight: 700; font-size: 0.83rem;
+            cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
+        }
+        .pagination-container button:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .pagination-container button:disabled { opacity: 0.4; cursor: not-allowed; }
+        #pageInfo { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+
+        /* ================= RESPONSIVE MOBILE (HP) ================= */
+        @media (max-width: 768px) {
+            header { padding: 10px 14px; min-height: 60px; gap: 10px; }
+            .logo-box { padding: 6px; border-radius: 10px; }
+            .logo-box img { height: 32px; }
+            .logo-container { gap: 10px; }
+            .logo-text span { font-size: 0.6rem; }
+            .logo-text b { font-size: 0.88rem; }
+            .btn-back { width: 38px; height: 38px; padding: 0; border-radius: 9px; font-size: 0.95rem; }
+            .btn-back span { display: none; }
+
+            .page-hero { padding: 92px 16px 56px; }
+            .container { margin: -30px auto 48px; padding: 0 12px; }
+            .card { padding: 18px 14px; border-radius: 16px; }
+            .section-title { font-size: 1.05rem; }
+            .btn-print { padding: 8px 13px; font-size: 0.78rem; }
+
+            .controls-wrapper { flex-direction: column; align-items: stretch; gap: 10px; }
+            .filter-group { width: 100%; }
+            .filter-select { flex: 1; }
+            .search-box { max-width: 100%; }
+            .search-box input { font-size: 16px; }
+
+            /* Transformasi Tabel ke Card View di HP */
+            .table-responsive { border: none; overflow: visible; border-radius: 0; }
+            table, thead, tbody, th, td, tr { display: block; min-width: 0; }
+            thead { display: none; }
+            tbody tr {
+                background: #ffffff; border: 1px solid var(--border-color);
+                border-radius: 12px; padding: 14px; margin-bottom: 12px;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            }
+            tbody td {
+                display: flex; justify-content: space-between; align-items: center; gap: 12px;
+                padding: 7px 0; border-bottom: 1px dashed #e2e8f0;
+                text-align: right; font-size: 0.84rem;
+            }
+            tbody td:last-child { border-bottom: none; padding-bottom: 0; }
+            tbody td::before {
+                content: attr(data-label); font-weight: 700; color: var(--text-muted);
+                font-size: 0.72rem; text-transform: uppercase; text-align: left; flex-shrink: 0;
+            }
+            tbody td.col-empty { display: block; text-align: center; border: none; padding: 24px 10px; }
+            tbody td.col-empty::before { display: none; }
+            .text-center { text-align: right; }
+
+            .pagination-container { justify-content: center; flex-direction: column; gap: 10px; text-align: center; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            header, .page-hero, .btn-back, .btn-print, .controls-wrapper, .pagination-container, .info-banner { display: none !important; }
+            .container { margin: 0; padding: 0; max-width: 100%; }
+            .card { box-shadow: none; border: none; padding: 0; }
+            .table-responsive { border: none; overflow: visible; }
+            table { min-width: 0; }
+            th, td { border: 1px solid #000 !important; padding: 8px !important; font-size: 10pt !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <div class="logo-box"><img src="https://umkoe.ac.id/wp-content/uploads/2025/07/Logo-UMKOE-Warna-1.png" alt="Logo UMK"></div>
+            <div class="logo-text"><span>PUSDATIN</span><b>Universitas Muhammadiyah Kupang</b></div>
+        </a>
+        <a href="index.html" class="btn-back" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+            <i class="fas fa-arrow-left"></i> <span>Kembali ke Beranda</span>
+        </a>
+    </header>
+
+    <section class="page-hero">
+        <h1>Berkas Persyaratan PDM</h1>
+        <p>Daftar dokumen resmi dan format berkas untuk Pemutakhiran Data Mandiri (PDM) Mahasiswa Universitas Muhammadiyah Kupang</p>
+    </section>
+
+    <div class="container">
+        <div class="card" id="tabel-pdm">
+            <div class="header-with-btn">
+                <h2 class="section-title"><i class="fas fa-file-alt"></i> Daftar Berkas & Panduan PDM</h2>
+                <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Cetak Daftar</button>
+            </div>
+
+            <div class="info-banner">
+                <i class="fas fa-info-circle"></i>
+                <div>Pastikan seluruh berkas hasil scan terbaca jelas (tidak buram/terpotong). Jika ukuran file PDF melebihi batas, gunakan layanan <a href="pdf compres split.html" style="color:var(--primary); font-weight:700;">Kompres File PDF</a> sebelum mengunggah.</div>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="filter-group">
+                    <select id="filterKategori" class="filter-select" onchange="filterData()">
+                        <option value="ALL">Semua Kategori</option>
+                        <option value="Umum">Umum (Semua PDM)</option>
+                        <option value="PDM Nama">PDM Nama</option>
+                        <option value="PDM NIM">PDM NIM</option>
+                        <option value="Template">Template / Formulir</option>
+                    </select>
+                    <select id="lengthSelect" class="filter-select" onchange="changeLength()">
+                        <option value="10">10 data</option>
+                        <option value="25">25 data</option>
+                        <option value="50">50 data</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" oninput="filterData()" placeholder="Cari nama berkas atau keterangan...">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 55px;">No</th>
+                            <th>Nama Berkas / Dokumen</th>
+                            <th>Kategori</th>
+                            <th class="text-center">Sifat</th>
+                            <th>Format & Ukuran</th>
+                            <th>Keterangan</th>
+                            <th class="text-center">Unduh / Lihat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyBerkas">
+                        <tr><td colspan="7" class="col-empty" style="text-align:center; padding:35px;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas persyaratan...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-container">
+                <span id="pageInfo">Menampilkan 0 data</span>
+                <div class="pagination-controls">
+                    <button id="prevBtn" onclick="changePage(-1)"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+                    <button id="nextBtn" onclick="changePage(1)">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGz5YxurtaxYI5OmmgCqBniyqhvxNZ9ETDDftk0LyZzpc1YXtsJzy8JrRMicJEz1bm/exec";
+
+        const DEFAULT_BERKAS_PDM = [
+            { id: 1, nama: "Scan Kartu Tanda Penduduk (KTP)", kategori: "Umum", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Hasil scan asli/berwarna, NIK dan nama harus terlihat jelas.", fileName: "", fileUrl: "" },
+            { id: 2, nama: "Scan Kartu Keluarga (KK)", kategori: "PDM Nama", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "Wajib dilampirkan untuk perubahan nama lengkap atau nama ibu kandung.", fileName: "", fileUrl: "" },
+            { id: 3, nama: "Scan Ijazah Terakhir (SMA/SMK/MA)", kategori: "PDM Nama", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "Sebagai acuan penulisan nama dan tanggal lahir di PDDIKTI.", fileName: "", fileUrl: "" },
+            { id: 4, nama: "Scan Kartu Tanda Mahasiswa (KTM) / KRS Terakhir", kategori: "PDM NIM", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Bukti nomor induk mahasiswa aktif di SIAKAD UMKOE.", fileName: "", fileUrl: "" },
+            { id: 5, nama: "Folder Panduan & Template Berkas PDM", kategori: "Template", sifat: "Opsional", format: "Google Drive", keterangan: "Kumpulan contoh berkas dan formulir resmi dari PUSDATIN.", fileName: "Buka Folder Drive", fileUrl: "https://drive.google.com/drive/folders/1mBCK6mzDBl3CpZZgyVY8QwAvkaScIXnr?usp=sharing" }
+        ];
+
+        let allBerkas = [];
+        let filteredData = [];
+        let currentPage = 1;
+        let recordsPerPage = 10;
+
+        function escapeHtml(str) {
+            if (str === undefined || str === null) return "";
+            return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+
+        async function loadBerkas() {
+            // 1. Cek data lokal dulu agar tampil instan
+            const localData = JSON.parse(localStorage.getItem('dbBerkasPDM_UMK'));
+            allBerkas = Array.isArray(localData) && localData.length > 0 ? localData : DEFAULT_BERKAS_PDM;
+            filterData();
+
+            // 2. Sinkronkan dari Google Apps Script (jika backend sudah menyediakan key 'berkas_pdm')
+            try {
+                const res = await fetch(SCRIPT_URL + "?ts=" + Date.now());
+                const result = await res.json();
+                if (Array.isArray(result.berkas_pdm) && result.berkas_pdm.length > 0) {
+                    allBerkas = result.berkas_pdm;
+                    localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(allBerkas));
+                    filterData();
+                }
+            } catch (e) { /* Gunakan data lokal/default jika offline */ }
+        }
+
+        function changeLength() {
+            recordsPerPage = parseInt(document.getElementById('lengthSelect').value, 10) || 10;
+            currentPage = 1;
+            renderTable();
+        }
+
+        function filterData() {
+            const kw = document.getElementById('searchInput').value.toLowerCase().trim();
+            const kat = document.getElementById('filterKategori').value;
+            filteredData = allBerkas.filter(item => {
+                const matchKat = kat === 'ALL' || (item.kategori || '').toLowerCase() === kat.toLowerCase();
+                const matchKw = !kw ||
+                    (item.nama || '').toLowerCase().includes(kw) ||
+                    (item.keterangan || '').toLowerCase().includes(kw) ||
+                    (item.kategori || '').toLowerCase().includes(kw);
+                return matchKat && matchKw;
+            });
+            currentPage = 1;
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tbodyBerkas');
+            const totalItems = filteredData.length;
+            const totalPages = Math.ceil(totalItems / recordsPerPage) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIdx = (currentPage - 1) * recordsPerPage;
+            const endIdx = Math.min(startIdx + recordsPerPage, totalItems);
+            const items = filteredData.slice(startIdx, endIdx);
+
+            tbody.innerHTML = '';
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="col-empty" style="text-align:center; padding:32px; color:#94a3b8;">Belum ada berkas persyaratan yang sesuai filter.</td></tr>`;
+            } else {
+                items.forEach((item, idx) => {
+                    const sifatClass = item.sifat === 'Wajib' ? 'badge-wajib' : 'badge-opsional';
+                    let fileAction = `<span class="btn-file-none">Tidak ada lampiran</span>`;
+                    if (item.fileUrl) {
+                        const isDataUrl = item.fileUrl.startsWith('data:');
+                        const dlAttr = isDataUrl ? `download="${escapeHtml(item.fileName || item.nama)}"` : `target="_blank" rel="noopener"`;
+                        const icon = isDataUrl ? 'fa-download' : 'fa-external-link-alt';
+                        const label = isDataUrl ? 'Unduh Berkas' : (item.fileName || 'Lihat / Unduh');
+                        fileAction = `<a href="${escapeHtml(item.fileUrl)}" ${dlAttr} class="btn-file"><i class="fas ${icon}"></i> ${escapeHtml(label)}</a>`;
+                    }
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td data-label="No" class="text-center" style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
+                            <td data-label="Nama Berkas"><strong style="color:var(--text-dark);">${escapeHtml(item.nama)}</strong></td>
+                            <td data-label="Kategori"><span class="badge badge-kat">${escapeHtml(item.kategori || 'Umum')}</span></td>
+                            <td data-label="Sifat" class="text-center"><span class="badge ${sifatClass}">${escapeHtml(item.sifat || 'Wajib')}</span></td>
+                            <td data-label="Format">${escapeHtml(item.format || '-')}</td>
+                            <td data-label="Keterangan" style="font-size:0.83rem;">${escapeHtml(item.keterangan || '-')}</td>
+                            <td data-label="Berkas" class="text-center">${fileAction}</td>
+                        </tr>`;
+                });
+            }
+
+            document.getElementById('pageInfo').innerText = totalItems === 0
+                ? 'Menampilkan 0 data'
+                : `Menampilkan ${startIdx + 1} - ${endIdx} dari ${totalItems} berkas (Hal ${currentPage}/${totalPages})`;
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+        }
+
+        function changePage(dir) {
+            currentPage += dir;
+            renderTable();
+            document.getElementById('tabel-pdm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.addEventListener('load', loadBerkas);
+    </script>
+</body>
+</html>
