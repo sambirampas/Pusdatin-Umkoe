@@ -515,7 +515,7 @@
                     <div class="card-header"><span><i class="fas fa-folder-open" style="color:var(--primary); margin-right:6px;"></i> Daftar Persyaratan & Upload File PDM</span></div>
                     <div class="card-body">
                         <div class="net-info-hint">
-                            <i class="fas fa-info-circle"></i> Anda dapat <b>mengunggah file langsung</b> (PDF/DOC/JPG maks. 1,5 MB) atau menempelkan <b>link Google Drive</b>. Setelah selesai mengubah, klik <b>SIMPAN BERKAS PDM</b>.
+                            <i class="fas fa-info-circle"></i> Anda dapat <b>mengunggah file langsung</b> (PDF/DOC/JPG/WEBP maks. 1,5 MB) atau menempelkan <b>link file Google Drive</b> (pastikan akses diset ke <i>Siapa saja yang memiliki link</i> agar gambar preview tampil otomatis). Setelah selesai, klik <b>SIMPAN BERKAS PDM</b>.
                         </div>
                         <div class="table-container">
                             <table style="min-width: 1150px;">
@@ -1339,15 +1339,39 @@
         renderBerkasPDMTable();
     }
 
+    function extractDriveFileId(url) {
+        if (!url || url.includes('/folders/')) return null;
+        const m = String(url).match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        return m ? m[1] : null;
+    }
+
+    function getAdminPreviewHtml(item) {
+        if (!item.fileUrl) return '';
+        const url = item.fileUrl.trim();
+        const driveId = extractDriveFileId(url);
+        const isImg = url.startsWith('data:image/') || /\.(jpe?g|png|webp|gif)(\?.*)?$/i.test(url);
+        const isPdf = url.startsWith('data:application/pdf') || /\.pdf(\?.*)?$/i.test(url);
+
+        if (driveId || isImg) {
+            const thumb = driveId ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w200` : url;
+            return `<div style="display:flex; align-items:center; gap:8px; margin-top:6px; padding:5px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px;">
+                <img src="${escapeAttr(thumb)}" alt="Preview" style="width:38px; height:38px; object-fit:cover; border-radius:4px; background:#e2e8f0;" onerror="this.style.display='none'">
+                <span style="font-size:0.72rem; color:#059669; font-weight:700;"><i class="fas fa-check-circle"></i> Preview aktif${item.fileName ? ': ' + escapeAttr(item.fileName) : ''}</span>
+            </div>`;
+        }
+        if (isPdf) {
+            return `<div style="font-size:0.74rem; color:#2d328a; font-weight:700; margin-top:5px;"><i class="fas fa-file-pdf" style="color:#ef4444;"></i> PDF siap dipreview: ${escapeAttr(item.fileName || 'Dokumen PDF')}</div>`;
+        }
+        return `<div style="font-size:0.74rem; color:#0284c7; font-weight:600; margin-top:5px;"><i class="fas fa-link"></i> Link tersemat</div>`;
+    }
+
     function renderBerkasPDMTable() {
         const tbody = document.getElementById('berkasPDMTableBody');
         if (!tbody) return;
         tbody.innerHTML = '';
         dbBerkasPDM.forEach((item, idx) => {
             const hasUploaded = item.fileUrl && item.fileUrl.startsWith('data:');
-            const fileBadge = hasUploaded
-                ? `<div style="font-size:0.74rem; color:#059669; font-weight:700; margin-top:4px;"><i class="fas fa-check-circle"></i> File terunggah: ${escapeAttr(item.fileName)}</div>`
-                : '';
+            const previewBox = getAdminPreviewHtml(item);
             tbody.innerHTML += `<tr>
                 <td style="font-weight:700; color:#64748b;">${idx + 1}</td>
                 <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateBerkasField(${item.id}, 'nama', this.value)"></td>
@@ -1364,9 +1388,9 @@
                 <td><input type="text" class="inline-input" value="${escapeAttr(item.format)}" onchange="updateBerkasField(${item.id}, 'format', this.value)"></td>
                 <td><input type="text" class="inline-input" value="${escapeAttr(item.keterangan)}" onchange="updateBerkasField(${item.id}, 'keterangan', this.value)"></td>
                 <td>
-                    <input type="text" class="inline-input" placeholder="Tempel Link Drive / URL..." value="${hasUploaded ? '' : escapeAttr(item.fileUrl)}" onchange="updateBerkasField(${item.id}, 'fileUrl', this.value)" style="margin-bottom:5px;">
-                    <input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleUploadBerkas(${item.id}, this)" style="font-size:0.74rem; width:100%;">
-                    ${fileBadge}
+                    <input type="text" class="inline-input" placeholder="Tempel Link File Drive / Gambar / PDF..." value="${hasUploaded ? '' : escapeAttr(item.fileUrl)}" onchange="updateBerkasField(${item.id}, 'fileUrl', this.value); renderBerkasPDMTable();" style="margin-bottom:5px;">
+                    <input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp" onchange="handleUploadBerkas(${item.id}, this)" style="font-size:0.74rem; width:100%;">
+                    ${previewBox}
                 </td>
                 <td style="text-align:center;"><button class="btn-delete" onclick="deleteBerkasRow(${item.id})"><i class="fas fa-trash"></i></button></td>
             </tr>`;
