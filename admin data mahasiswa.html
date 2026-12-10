@@ -212,7 +212,8 @@
             border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
             display: inline-flex; align-items: center; gap: 6px; transition: var(--transition);
         }
-        .btn-reset-filter:hover { background: #f1f5f9; color: var(--text-dark); }
+        .btn-reset-filter:hover:not(:disabled) { background: #f1f5f9; color: var(--text-dark); }
+        .btn-reset-filter:disabled { opacity: 0.45; cursor: not-allowed; }
 
         /* --- FORMS --- */
         .form-setting { max-width: 880px; }
@@ -377,6 +378,8 @@
             </div>
             <ul class="sidebar-menu">
                 <li onclick="switchMenu('menuDataMahasiswa')"><a href="javascript:void(0)" id="navDataMahasiswa" class="active"><i class="fas fa-database"></i> Data Mahasiswa</a></li>
+                <li onclick="switchMenu('menuBerkasPDM')"><a href="javascript:void(0)" id="navBerkasPDM"><i class="fas fa-file-upload"></i> Berkas Persyaratan PDM</a></li>
+                <li onclick="switchMenu('menuNavigasi')"><a href="javascript:void(0)" id="navNavigasi"><i class="fas fa-bars"></i> Manajemen Menu Beranda</a></li>
                 <li onclick="switchMenu('menuInfra')"><a href="javascript:void(0)" id="navInfra"><i class="fas fa-network-wired"></i> Info Infrastruktur</a></li>
                 <li onclick="switchMenu('menuLab')"><a href="javascript:void(0)" id="navLab"><i class="fas fa-desktop"></i> Halaman Lab Komputer</a></li>
                 <li onclick="switchMenu('menuSupport')"><a href="javascript:void(0)" id="navSupport"><i class="fas fa-headset"></i> Support IT</a></li>
@@ -432,7 +435,6 @@
                         <span id="activeFilterBadge" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;"></span>
                     </div>
                     <div class="card-body">
-                        <!-- Toolbar Pencarian, Jumlah Tampil & Filter Tanggal -->
                         <div class="table-toolbar">
                             <div class="toolbar-group">
                                 <div class="filter-item">
@@ -489,7 +491,6 @@
                             </table>
                         </div>
 
-                        <!-- Pagination Controls -->
                         <div class="pagination-bar">
                             <div class="pagination-info" id="mhsPageInfo">Menampilkan 0 - 0 dari 0 data</div>
                             <div class="pagination-controls">
@@ -497,6 +498,72 @@
                                 <span id="mhsPageNumbers" style="display:inline-flex; gap:5px;"></span>
                                 <button class="page-btn" id="mhsNextBtn" onclick="changeMhsPage(1)">Next <i class="fas fa-chevron-right"></i></button>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MENU BERKAS PERSYARATAN PDM ==================== -->
+            <section id="menuBerkasPDM" class="content-section">
+                <div class="page-header">
+                    <h2>Manajemen Berkas Persyaratan PDM</h2>
+                    <div class="page-header-actions">
+                        <a href="persyaratan pdm.html" target="_blank" class="btn-excel" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Lihat Halaman Publik</a>
+                        <button class="btn-new" onclick="addBerkasRow()"><i class="fas fa-plus"></i> Tambah Berkas</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span><i class="fas fa-folder-open" style="color:var(--primary); margin-right:6px;"></i> Daftar Persyaratan & Upload File PDM</span></div>
+                    <div class="card-body">
+                        <div class="net-info-hint">
+                            <i class="fas fa-info-circle"></i> Anda dapat <b>mengunggah file langsung</b> (PDF/DOC/JPG maks. 1,5 MB) atau menempelkan <b>link Google Drive</b>. Setelah selesai mengubah, klik <b>SIMPAN BERKAS PDM</b>.
+                        </div>
+                        <div class="table-container">
+                            <table style="min-width: 1150px;">
+                                <thead>
+                                    <tr>
+                                        <th style="width:45px;">No</th>
+                                        <th style="width:20%;">Nama Berkas</th>
+                                        <th style="width:12%;">Kategori</th>
+                                        <th style="width:10%;">Sifat</th>
+                                        <th style="width:14%;">Format & Ukuran</th>
+                                        <th style="width:18%;">Keterangan</th>
+                                        <th style="width:20%;">Upload File / Link Drive</th>
+                                        <th style="width:55px; text-align:center;">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="berkasPDMTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="schedule-save-container">
+                            <button class="btn-save-schedule" onclick="saveBerkasPDM()">
+                                <i class="fas fa-cloud-upload-alt"></i> SIMPAN BERKAS PDM
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MENU MANAJEMEN NAVIGASI BERANDA (ALA WORDPRESS) ==================== -->
+            <section id="menuNavigasi" class="content-section">
+                <div class="page-header">
+                    <h2>Manajemen Menu Halaman Beranda</h2>
+                    <div class="page-header-actions">
+                        <button class="btn-reset-filter" onclick="resetMenuBerandaDefault()"><i class="fas fa-undo"></i> Reset Default</button>
+                        <button class="btn-new" onclick="addTopMenuItem()"><i class="fas fa-plus"></i> Tambah Menu Utama</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span><i class="fas fa-sitemap" style="color:var(--primary); margin-right:6px;"></i> Pengaturan Struktur Menu & Dropdown (WordPress Style)</span></div>
+                    <div class="card-body">
+                        <div class="net-info-hint">
+                            <i class="fas fa-info-circle"></i> Atur label, tautan (URL), urutan (<b>↑/↓</b>), status <b>Tampil/Sembunyi</b>, serta sub-menu dropdown yang tampil di navigasi atas <code>index.html</code>. Klik <b>SIMPAN STRUKTUR MENU</b> untuk menerapkan.
+                        </div>
+                        <div id="wpMenuEditorContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+                        <div class="schedule-save-container">
+                            <button class="btn-save-schedule" onclick="saveMenuBeranda()">
+                                <i class="fas fa-save"></i> SIMPAN STRUKTUR MENU
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -764,7 +831,6 @@
                 if (startDate && endDate) {
                     return itemDate >= startDate && itemDate <= endDate;
                 } else if (startDate) {
-                    // Jika hanya "Dari Tanggal" yang diisi, cocokkan tepat pada tanggal tersebut
                     return itemDate === startDate;
                 } else if (endDate) {
                     return itemDate <= endDate;
@@ -821,7 +887,6 @@
         const filtered = getFilteredMahasiswa();
         updateStats(filtered);
 
-        // Info badge filter aktif
         const startDate = document.getElementById("filterDateStart")?.value || "";
         const endDate = document.getElementById("filterDateEnd")?.value || "";
         const badge = document.getElementById("activeFilterBadge");
@@ -894,7 +959,6 @@
             });
         }
 
-        // Update Info & Tombol Pagination
         const infoEl = document.getElementById("mhsPageInfo");
         if (totalItems === 0) {
             infoEl.innerHTML = `Menampilkan <b>0</b> data`;
@@ -905,7 +969,6 @@
         document.getElementById("mhsPrevBtn").disabled = currentMhsPage === 1;
         document.getElementById("mhsNextBtn").disabled = currentMhsPage === totalPages;
 
-        // Render maksimal 5 tombol nomor halaman di tengah
         const pageNumbersEl = document.getElementById("mhsPageNumbers");
         pageNumbersEl.innerHTML = "";
         let startPage = Math.max(1, currentMhsPage - 2);
@@ -953,15 +1016,8 @@
 
         const worksheet = XLSX.utils.json_to_sheet(rows);
         worksheet["!cols"] = [
-            { wch: 5 },  // No
-            { wch: 28 }, // Nama Lengkap
-            { wch: 16 }, // NIM
-            { wch: 15 }, // Keterangan
-            { wch: 22 }, // Dokumen & Status
-            { wch: 30 }, // Catatan
-            { wch: 35 }, // Link Berkas
-            { wch: 15 }, // Tanggal Proses
-            { wch: 15 }  // Status Akhir
+            { wch: 5 }, { wch: 28 }, { wch: 16 }, { wch: 15 },
+            { wch: 22 }, { wch: 30 }, { wch: 35 }, { wch: 15 }, { wch: 15 }
         ];
 
         const workbook = XLSX.utils.book_new();
@@ -1119,6 +1175,8 @@
             loadCMSData(); 
             renderAdminTable();
             renderNetworksTable();
+            loadBerkasPDM();
+            loadMenuBeranda();
         } else { 
             document.getElementById("loginErrorMsg").style.display = 'block'; 
         } 
@@ -1171,6 +1229,16 @@
             let result = await res.json(); 
             dbMahasiswa = result.mahasiswa || []; 
             dbSchedule = result.jadwal || [];
+            if (Array.isArray(result.berkas_pdm) && result.berkas_pdm.length > 0) {
+                dbBerkasPDM = result.berkas_pdm;
+                localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM));
+                renderBerkasPDMTable();
+            }
+            if (Array.isArray(result.menu_beranda) && result.menu_beranda.length > 0) {
+                dbMenuBeranda = result.menu_beranda;
+                localStorage.setItem('dbMenuBeranda_UMK', JSON.stringify(dbMenuBeranda));
+                renderMenuEditor();
+            }
             renderTable(); 
             renderScheduleTable();
         } catch(e) { 
@@ -1204,7 +1272,6 @@
     function updateData(id, field, val) {
         const idx = dbMahasiswa.findIndex(m => m.id === id);
         if (idx !== -1) {
-            // Pertahankan [LINK BERKAS] jika admin hanya mengedit teks catatan
             if (field === 'catatan' && dbMahasiswa[idx].catatan && dbMahasiswa[idx].catatan.includes("[LINK BERKAS]: ")) {
                 const existingLink = dbMahasiswa[idx].catatan.split("[LINK BERKAS]: ")[1].trim();
                 dbMahasiswa[idx].catatan = `${val.trim()} [LINK BERKAS]: ${existingLink}`;
@@ -1287,6 +1354,228 @@
         localStorage.setItem('dbInfra_UMK', JSON.stringify(existing));
         showToast("Daftar SSID WiFi berhasil disimpan & diterapkan!");
     }
+
+    // ==================== CMS BERKAS PERSYARATAN PDM ====================
+    let dbBerkasPDM = [];
+    const DEFAULT_BERKAS_PDM = [
+        { id: 1, nama: "Scan Kartu Tanda Penduduk (KTP)", kategori: "Umum", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Hasil scan asli/berwarna, NIK dan nama harus terlihat jelas.", fileName: "", fileUrl: "" },
+        { id: 2, nama: "Scan Kartu Keluarga (KK)", kategori: "PDM Nama", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "Wajib untuk perubahan nama lengkap atau nama ibu kandung.", fileName: "", fileUrl: "" },
+        { id: 3, nama: "Scan Ijazah Terakhir (SMA/SMK/MA)", kategori: "PDM Nama", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "Acuan penulisan nama dan tanggal lahir di PDDIKTI.", fileName: "", fileUrl: "" },
+        { id: 4, nama: "Scan KTM / KRS Terakhir", kategori: "PDM NIM", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Bukti nomor induk mahasiswa aktif di SIAKAD UMKOE.", fileName: "", fileUrl: "" },
+        { id: 5, nama: "Folder Panduan & Template Berkas PDM", kategori: "Template", sifat: "Opsional", format: "Google Drive", keterangan: "Kumpulan contoh berkas dan formulir resmi PUSDATIN.", fileName: "Buka Folder Drive", fileUrl: "https://drive.google.com/drive/folders/1mBCK6mzDBl3CpZZgyVY8QwAvkaScIXnr?usp=sharing" }
+    ];
+
+    function loadBerkasPDM() {
+        const stored = JSON.parse(localStorage.getItem('dbBerkasPDM_UMK'));
+        dbBerkasPDM = Array.isArray(stored) && stored.length > 0 ? stored : JSON.parse(JSON.stringify(DEFAULT_BERKAS_PDM));
+        renderBerkasPDMTable();
+    }
+
+    function renderBerkasPDMTable() {
+        const tbody = document.getElementById('berkasPDMTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        dbBerkasPDM.forEach((item, idx) => {
+            const hasUploaded = item.fileUrl && item.fileUrl.startsWith('data:');
+            const fileBadge = hasUploaded
+                ? `<div style="font-size:0.74rem; color:#059669; font-weight:700; margin-top:4px;"><i class="fas fa-check-circle"></i> File terunggah: ${escapeAttr(item.fileName)}</div>`
+                : '';
+            tbody.innerHTML += `<tr>
+                <td style="font-weight:700; color:#64748b;">${idx + 1}</td>
+                <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateBerkasField(${item.id}, 'nama', this.value)"></td>
+                <td><select class="inline-select" onchange="updateBerkasField(${item.id}, 'kategori', this.value)">
+                    <option value="Umum" ${item.kategori==='Umum'?'selected':''}>Umum</option>
+                    <option value="PDM Nama" ${item.kategori==='PDM Nama'?'selected':''}>PDM Nama</option>
+                    <option value="PDM NIM" ${item.kategori==='PDM NIM'?'selected':''}>PDM NIM</option>
+                    <option value="Template" ${item.kategori==='Template'?'selected':''}>Template</option>
+                </select></td>
+                <td><select class="inline-select" onchange="updateBerkasField(${item.id}, 'sifat', this.value)">
+                    <option value="Wajib" ${item.sifat==='Wajib'?'selected':''}>Wajib</option>
+                    <option value="Opsional" ${item.sifat==='Opsional'?'selected':''}>Opsional</option>
+                </select></td>
+                <td><input type="text" class="inline-input" value="${escapeAttr(item.format)}" onchange="updateBerkasField(${item.id}, 'format', this.value)"></td>
+                <td><input type="text" class="inline-input" value="${escapeAttr(item.keterangan)}" onchange="updateBerkasField(${item.id}, 'keterangan', this.value)"></td>
+                <td>
+                    <input type="text" class="inline-input" placeholder="Tempel Link Drive / URL..." value="${hasUploaded ? '' : escapeAttr(item.fileUrl)}" onchange="updateBerkasField(${item.id}, 'fileUrl', this.value)" style="margin-bottom:5px;">
+                    <input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleUploadBerkas(${item.id}, this)" style="font-size:0.74rem; width:100%;">
+                    ${fileBadge}
+                </td>
+                <td style="text-align:center;"><button class="btn-delete" onclick="deleteBerkasRow(${item.id})"><i class="fas fa-trash"></i></button></td>
+            </tr>`;
+        });
+    }
+
+    function addBerkasRow() {
+        dbBerkasPDM.unshift({ id: Date.now(), nama: "Berkas Baru", kategori: "Umum", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "", fileName: "", fileUrl: "" });
+        renderBerkasPDMTable();
+    }
+
+    function updateBerkasField(id, field, val) {
+        const idx = dbBerkasPDM.findIndex(b => b.id === id);
+        if (idx !== -1) {
+            dbBerkasPDM[idx][field] = val;
+            if (field === 'fileUrl' && val && !val.startsWith('data:')) {
+                dbBerkasPDM[idx].fileName = 'Lihat / Unduh';
+            }
+        }
+    }
+
+    function handleUploadBerkas(id, inputEl) {
+        const file = inputEl.files[0];
+        if (!file) return;
+        if (file.size > 1.5 * 1024 * 1024) {
+            alert("Ukuran file melebihi 1,5 MB. Silakan kompres PDF terlebih dahulu atau gunakan link Google Drive.");
+            inputEl.value = "";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            const idx = dbBerkasPDM.findIndex(b => b.id === id);
+            if (idx !== -1) {
+                dbBerkasPDM[idx].fileName = file.name;
+                dbBerkasPDM[idx].fileUrl = reader.result;
+                renderBerkasPDMTable();
+                showToast("File siap disimpan! Klik SIMPAN BERKAS PDM.");
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function deleteBerkasRow(id) {
+        if (confirm("Hapus berkas persyaratan ini?")) {
+            dbBerkasPDM = dbBerkasPDM.filter(b => b.id !== id);
+            renderBerkasPDMTable();
+        }
+    }
+
+    async function saveBerkasPDM() {
+        try {
+            localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM));
+            await sendToBackend('saveBerkasPDM', dbBerkasPDM);
+            showToast("Berkas Persyaratan PDM berhasil disimpan!");
+        } catch (e) {
+            showToast("Gagal menyimpan (kapasitas file terlalu besar). Gunakan link Drive.", true);
+        }
+    }
+
+    // ==================== CMS MANAJEMEN MENU BERANDA (ALA WORDPRESS) ====================
+    let dbMenuBeranda = [];
+    const DEFAULT_MENU_BERANDA = [
+        { id: 1, label: "Beranda", url: "#", visible: true, children: [] },
+        { id: 2, label: "Satu Data", url: "javascript:void(0)", visible: true, children: [
+            { id: 21, label: "Persyaratan PDM", icon: "fas fa-file-alt", url: "persyaratan pdm.html", visible: true, children: [
+                { id: 211, label: "Cek Berkas Persyaratan PDM", icon: "fas fa-folder-open", url: "persyaratan pdm.html", visible: true }
+            ]},
+            { id: 22, label: "Data Mahasiswa", icon: "fas fa-users", url: "#", visible: true, children: [] },
+            { id: 23, label: "Data Akademik & Prodi", icon: "fas fa-file-invoice", url: "javascript:void(0)", visible: true, children: [
+                { id: 231, label: "Daftar Program Studi", icon: "fas fa-university", url: "daftar prodi.html", visible: true },
+                { id: 232, label: "Sertifikat Akreditasi", icon: "fas fa-award", url: "https://drive.google.com/drive/folders/18nMqyEkwwL-PXJzEbms1TAVGaNk5d3sF?usp=sharing", visible: true },
+                { id: 233, label: "Kalender Akademik", icon: "fas fa-calendar-alt", url: "#", visible: true }
+            ]}
+        ]},
+        { id: 3, label: "E-Layanan", url: "javascript:void(0)", visible: true, children: [
+            { id: 31, label: "PDM Mahasiswa", icon: "fas fa-user-edit", url: "javascript:void(0)", visible: true, children: [
+                { id: 311, label: "Nama", icon: "fas fa-font", url: "pdm nama.html", visible: true },
+                { id: 312, label: "NIM", icon: "fas fa-id-badge", url: "pdm nim.html", visible: true }
+            ]},
+            { id: 32, label: "Cek Data Mahasiswa", icon: "fas fa-search", url: "cek data mahasiswa.html", visible: true, children: [] },
+            { id: 33, label: "Cek Data Dosen", icon: "fas fa-user-tie", url: "#", visible: true, children: [] },
+            { id: 34, label: "Kompres File PDF", icon: "fas fa-file-pdf", url: "pdf compres split.html", visible: true, children: [] }
+        ]},
+        { id: 4, label: "Infrastruktur", url: "javascript:void(0)", visible: true, children: [
+            { id: 41, label: "Status Jaringan", icon: "fas fa-network-wired", url: "info infrastruktur.html", visible: true, children: [] },
+            { id: 42, label: "Data Center", icon: "fas fa-server", url: "#", visible: true, children: [] },
+            { id: 43, label: "Laboratorium", icon: "fas fa-flask", url: "javascript:void(0)", visible: true, children: [
+                { id: 431, label: "Lab Komputer", icon: "fas fa-desktop", url: "lab komputer.html", visible: true },
+                { id: 432, label: "Lab Bahasa", icon: "fas fa-language", url: "#", visible: true },
+                { id: 433, label: "Lab Biologi", icon: "fas fa-microscope", url: "#", visible: true }
+            ]},
+            { id: 44, label: "Hotspot Area", icon: "fas fa-wifi", url: "hotspot area.html", visible: true, children: [] }
+        ]},
+        { id: 5, label: "Website", url: "javascript:void(0)", visible: true, children: [
+            { id: 51, label: "Website Universitas", icon: "fas fa-globe", url: "https://umkoe.ac.id/", visible: true, children: [] },
+            { id: 52, label: "Website PMB", icon: "fas fa-school-circle-check", url: "https://admisi.umkoe.ac.id/", visible: true, children: [] },
+            { id: 53, label: "Website Fakultas", icon: "fas fa-building", url: "#", visible: true, children: [] },
+            { id: 54, label: "Website Prodi", icon: "fas fa-graduation-cap", url: "#", visible: true, children: [] },
+            { id: 55, label: "Humas & Informasi", icon: "fas fa-bullhorn", url: "#", visible: true, children: [] }
+        ]},
+        { id: 6, label: "Statistik", url: "#", visible: true, children: [] }
+    ];
+
+    function loadMenuBeranda() {
+        const stored = JSON.parse(localStorage.getItem('dbMenuBeranda_UMK'));
+        dbMenuBeranda = Array.isArray(stored) && stored.length > 0 ? stored : JSON.parse(JSON.stringify(DEFAULT_MENU_BERANDA));
+        renderMenuEditor();
+    }
+
+    function renderMenuEditor() {
+        const wrap = document.getElementById('wpMenuEditorContainer');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+
+        dbMenuBeranda.forEach((m, i) => {
+            let subHtml = '';
+            (m.children || []).forEach((sub, j) => {
+                let grandHtml = '';
+                (sub.children || []).forEach((g, k) => {
+                    grandHtml += `
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 0 26px; padding:8px; background:#fff; border:1px dashed #cbd5e1; border-radius:8px;">
+                            <input type="text" class="inline-input" style="flex:1; min-width:140px;" value="${escapeAttr(g.label)}" placeholder="Label Sub-dropdown" onchange="dbMenuBeranda[${i}].children[${j}].children[${k}].label=this.value">
+                            <input type="text" class="inline-input" style="flex:1.3; min-width:160px;" value="${escapeAttr(g.url)}" placeholder="URL / namafile.html" onchange="dbMenuBeranda[${i}].children[${j}].children[${k}].url=this.value">
+                            <button class="btn-reset-filter" onclick="dbMenuBeranda[${i}].children[${j}].children[${k}].visible=!dbMenuBeranda[${i}].children[${j}].children[${k}].visible; renderMenuEditor();" title="Tampil/Sembunyi"><i class="fas ${g.visible!==false?'fa-eye':'fa-eye-slash'}"></i></button>
+                            <button class="btn-delete" onclick="dbMenuBeranda[${i}].children[${j}].children.splice(${k},1); renderMenuEditor();"><i class="fas fa-trash"></i></button>
+                        </div>`;
+                });
+
+                subHtml += `
+                    <div style="margin-top:8px; padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px;">
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span style="font-size:0.75rem; font-weight:700; color:var(--primary);">↳ Dropdown</span>
+                            <input type="text" class="inline-input" style="flex:1; min-width:140px;" value="${escapeAttr(sub.label)}" placeholder="Nama Sub-Menu" onchange="dbMenuBeranda[${i}].children[${j}].label=this.value">
+                            <input type="text" class="inline-input" style="flex:1.2; min-width:150px;" value="${escapeAttr(sub.url)}" placeholder="URL / namafile.html" onchange="dbMenuBeranda[${i}].children[${j}].url=this.value">
+                            <button class="btn-reset-filter" onclick="addGrandMenuItem(${i},${j})" title="Tambah Sub-Dropdown"><i class="fas fa-plus"></i> Sub</button>
+                            <button class="btn-reset-filter" onclick="dbMenuBeranda[${i}].children[${j}].visible=!dbMenuBeranda[${i}].children[${j}].visible; renderMenuEditor();" title="Tampil/Sembunyi"><i class="fas ${sub.visible!==false?'fa-eye':'fa-eye-slash'}"></i></button>
+                            <button class="btn-delete" onclick="dbMenuBeranda[${i}].children.splice(${j},1); renderMenuEditor();"><i class="fas fa-trash"></i></button>
+                        </div>
+                        ${grandHtml}
+                    </div>`;
+            });
+
+            wrap.innerHTML += `
+                <div style="background:#fff; border:1.5px solid ${m.visible!==false?'#cbd5e1':'#fca5a5'}; border-radius:12px; padding:14px;">
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <span style="background:#eef2ff; color:var(--primary); font-weight:800; font-size:0.78rem; padding:5px 10px; border-radius:6px;">#${i+1}</span>
+                        <input type="text" class="inline-input" style="flex:1; min-width:150px; font-weight:700;" value="${escapeAttr(m.label)}" placeholder="Nama Menu Utama" onchange="dbMenuBeranda[${i}].label=this.value">
+                        <input type="text" class="inline-input" style="flex:1.3; min-width:170px;" value="${escapeAttr(m.url)}" placeholder="URL / # / javascript:void(0)" onchange="dbMenuBeranda[${i}].url=this.value">
+                        <button class="btn-reset-filter" onclick="moveTopMenu(${i},-1)" ${i===0?'disabled':''} title="Naik"><i class="fas fa-arrow-up"></i></button>
+                        <button class="btn-reset-filter" onclick="moveTopMenu(${i},1)" ${i===dbMenuBeranda.length-1?'disabled':''} title="Turun"><i class="fas fa-arrow-down"></i></button>
+                        <button class="btn-reset-filter" onclick="addSubMenuItem(${i})"><i class="fas fa-plus"></i> Dropdown</button>
+                        <button class="btn-reset-filter" onclick="dbMenuBeranda[${i}].visible=!dbMenuBeranda[${i}].visible; renderMenuEditor();" title="Tampil/Sembunyi"><i class="fas ${m.visible!==false?'fa-eye':'fa-eye-slash'}"></i></button>
+                        <button class="btn-delete" onclick="if(confirm('Hapus menu utama ini?')){dbMenuBeranda.splice(${i},1);renderMenuEditor();}"><i class="fas fa-trash"></i></button>
+                    </div>
+                    ${subHtml}
+                </div>`;
+        });
+    }
+
+    function addTopMenuItem() { dbMenuBeranda.push({ id: Date.now(), label: "Menu Baru", url: "#", visible: true, children: [] }); renderMenuEditor(); }
+    function addSubMenuItem(i) { (dbMenuBeranda[i].children = dbMenuBeranda[i].children || []).push({ id: Date.now(), label: "Sub Menu Baru", icon: "fas fa-angle-right", url: "#", visible: true, children: [] }); renderMenuEditor(); }
+    function addGrandMenuItem(i, j) { (dbMenuBeranda[i].children[j].children = dbMenuBeranda[i].children[j].children || []).push({ id: Date.now(), label: "Item Baru", icon: "fas fa-circle", url: "#", visible: true }); renderMenuEditor(); }
+    function moveTopMenu(i, dir) { const n = i + dir; if (n < 0 || n >= dbMenuBeranda.length) return; [dbMenuBeranda[i], dbMenuBeranda[n]] = [dbMenuBeranda[n], dbMenuBeranda[i]]; renderMenuEditor(); }
+
+    function resetMenuBerandaDefault() {
+        if (confirm("Kembalikan seluruh menu beranda ke pengaturan awal?")) {
+            dbMenuBeranda = JSON.parse(JSON.stringify(DEFAULT_MENU_BERANDA));
+            renderMenuEditor();
+            saveMenuBeranda();
+        }
+    }
+
+    async function saveMenuBeranda() {
+        localStorage.setItem('dbMenuBeranda_UMK', JSON.stringify(dbMenuBeranda));
+        await sendToBackend('saveMenuBeranda', dbMenuBeranda);
+        showToast("Struktur Menu Beranda berhasil disimpan!");
+    }
     
     // --- UI & NAVIGATION HELPERS ---
     function toggleSidebar() {
@@ -1300,6 +1589,8 @@
         document.getElementById(t).classList.add('active');
         document.getElementById('nav' + t.replace('menu', '')).classList.add('active');
         if (t === 'menuInfra') renderNetworksTable();
+        if (t === 'menuBerkasPDM') renderBerkasPDMTable();
+        if (t === 'menuNavigasi') renderMenuEditor();
         if (window.innerWidth <= 992) {
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('sidebarOverlay').classList.remove('active');
