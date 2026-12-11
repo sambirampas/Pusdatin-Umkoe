@@ -157,6 +157,14 @@
         }
         .btn-excel:hover { background: var(--btn-teal-hover); transform: translateY(-1px); }
 
+        .btn-save-top {
+            background: var(--primary); color: white; border: none; padding: 8px 18px;
+            border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);
+            box-shadow: 0 3px 10px rgba(45, 50, 138, 0.2);
+        }
+        .btn-save-top:hover { background: var(--primary-light); transform: translateY(-1px); }
+
         /* --- STAT CARDS --- */
         .stats-grid {
             display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;
@@ -190,7 +198,7 @@
         }
         .card-body { padding: 20px; }
 
-        /* --- FILTER TOOLBAR MAHASISWA --- */
+        /* --- FILTER TOOLBAR --- */
         .table-toolbar {
             display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
             justify-content: space-between; margin-bottom: 18px; padding: 14px;
@@ -513,10 +521,13 @@
                     </div>
                 </div>
                 <div class="card">
-                    <div class="card-header"><span><i class="fas fa-folder-open" style="color:var(--primary); margin-right:6px;"></i> Daftar Persyaratan & Upload File PDM</span></div>
+                    <div class="card-header">
+                        <span><i class="fas fa-folder-open" style="color:var(--primary); margin-right:6px;"></i> Daftar Persyaratan & Upload File PDM</span>
+                        <button class="btn-save-top" onclick="saveBerkasPDM()"><i class="fas fa-cloud-upload-alt"></i> Simpan Berkas PDM</button>
+                    </div>
                     <div class="card-body">
                         <div class="net-info-hint">
-                            <i class="fas fa-info-circle"></i> Anda dapat <b>mengunggah file langsung</b> (PDF/DOC/JPG/WEBP maks. 1,5 MB) atau menempelkan <b>link file Google Drive</b> (pastikan akses diset ke <i>Siapa saja yang memiliki link</i> agar gambar preview tampil otomatis). Setelah selesai, klik <b>SIMPAN BERKAS PDM</b>.
+                            <i class="fas fa-info-circle"></i> Anda dapat <b>mengunggah file langsung</b> (PDF/DOC/JPG/WEBP maks. 1,5 MB) atau menempelkan <b>link file Google Drive</b> (pastikan akses diset ke <i>Siapa saja yang memiliki link</i> agar gambar preview tampil otomatis). Setelah selesai, klik <b>Simpan Berkas PDM</b>.
                         </div>
                         <div class="table-container">
                             <table style="min-width: 1150px;">
@@ -535,11 +546,6 @@
                                 <tbody id="berkasPDMTableBody"></tbody>
                             </table>
                         </div>
-                        <div class="schedule-save-container">
-                            <button class="btn-save-schedule" onclick="saveBerkasPDM()">
-                                <i class="fas fa-cloud-upload-alt"></i> SIMPAN BERKAS PDM
-                            </button>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -554,11 +560,37 @@
                     </div>
                 </div>
                 <div class="card">
-                    <div class="card-header"><span><i class="fas fa-award" style="color:var(--primary); margin-right:6px;"></i> Daftar Berkas Akreditasi Institusi & Program Studi</span></div>
+                    <div class="card-header">
+                        <span><i class="fas fa-award" style="color:var(--primary); margin-right:6px;"></i> Daftar Berkas Akreditasi Institusi & Program Studi</span>
+                        <button class="btn-save-top" onclick="saveAkreditasi()"><i class="fas fa-cloud-upload-alt"></i> Simpan Berkas</button>
+                    </div>
                     <div class="card-body">
                         <div class="net-info-hint">
                             <i class="fas fa-info-circle"></i> Tempelkan <b>Link File Google Drive</b> (contoh: <code>https://drive.google.com/file/d/.../view</code>) dengan akses <i>Siapa saja yang memiliki link</i> agar gambar pratinjau muncul otomatis di halaman publik. Nama <b>Folder (Institusi / Prodi)</b> yang sama otomatis dikelompokkan ke dalam satu folder.
                         </div>
+
+                        <!-- Toolbar Filter Jumlah Data & Pencarian Akreditasi -->
+                        <div class="table-toolbar" style="margin-bottom: 14px;">
+                            <div class="toolbar-group">
+                                <div class="filter-item">
+                                    <label for="akreditasiPerPageSelect">Tampilkan</label>
+                                    <select id="akreditasiPerPageSelect" class="filter-control" onchange="changeAkreditasiPerPage()">
+                                        <option value="10" selected>10 data</option>
+                                        <option value="50">50 data</option>
+                                        <option value="100">100 data</option>
+                                        <option value="all">Tampilkan Semua</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label for="searchAkreditasi">Cari Dokumen / Folder</label>
+                                    <div class="search-wrap">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchAkreditasi" class="filter-control" placeholder="Cari SK, prodi, peringkat..." oninput="filterAkreditasi()">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <datalist id="daftarFolderProdi">
                             <option value="Perguruan Tinggi">
                             <option value="Antropologi">
@@ -595,10 +627,15 @@
                                 <tbody id="akreditasiTableBody"></tbody>
                             </table>
                         </div>
-                        <div class="schedule-save-container">
-                            <button class="btn-save-schedule" onclick="saveAkreditasi()">
-                                <i class="fas fa-cloud-upload-alt"></i> SIMPAN BERKAS AKREDITASI
-                            </button>
+
+                        <!-- Pagination Bar Akreditasi -->
+                        <div class="pagination-bar">
+                            <div class="pagination-info" id="akreditasiPageInfo">Menampilkan 0 - 0 dari 0 berkas</div>
+                            <div class="pagination-controls">
+                                <button class="page-btn" id="akreditasiPrevBtn" onclick="changeAkreditasiPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                                <span id="akreditasiPageNumbers" style="display:inline-flex; gap:5px;"></span>
+                                <button class="page-btn" id="akreditasiNextBtn" onclick="changeAkreditasiPage(1)">Next <i class="fas fa-chevron-right"></i></button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -800,6 +837,10 @@
     // --- STATE PAGINATION & FILTER MAHASISWA ---
     let currentMhsPage = 1;
     let mhsPerPage = 10;
+
+    // --- STATE PAGINATION & FILTER AKREDITASI ---
+    let currentAkreditasiPage = 1;
+    let akreditasiPerPage = 10;
 
     // --- STATE DAFTAR SSID WIFI ---
     let dbNetworks = [];
@@ -1495,7 +1536,7 @@
                 dbBerkasPDM[idx].fileName = file.name;
                 dbBerkasPDM[idx].fileUrl = reader.result;
                 renderBerkasPDMTable();
-                showToast("File siap disimpan! Klik SIMPAN BERKAS PDM.");
+                showToast("File siap disimpan! Klik Simpan Berkas PDM.");
             }
         };
         reader.readAsDataURL(file);
@@ -1518,7 +1559,7 @@
         }
     }
 
-    // ==================== CMS SERTIFIKAT AKREDITASI ====================
+    // ==================== CMS SERTIFIKAT AKREDITASI (DENGAN PAGINATION & FILTER) ====================
     let dbAkreditasi = [];
     const DEFAULT_AKREDITASI = [
         { id: 1, nama: "SK BAN-PT Akreditasi Institusi UMKOE", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "Sertifikat Akreditasi Perguruan Tinggi UMKOE", fileUrl: "" },
@@ -1535,36 +1576,118 @@
         renderAkreditasiTable();
     }
 
+    function getFilteredAkreditasi() {
+        const kw = (document.getElementById('searchAkreditasi')?.value || '').trim().toLowerCase();
+        if (!kw) return dbAkreditasi;
+        return dbAkreditasi.filter(item =>
+            String(item.nama || '').toLowerCase().includes(kw) ||
+            String(item.folder || '').toLowerCase().includes(kw) ||
+            String(item.peringkat || '').toLowerCase().includes(kw) ||
+            String(item.keterangan || '').toLowerCase().includes(kw)
+        );
+    }
+
+    function filterAkreditasi() {
+        currentAkreditasiPage = 1;
+        renderAkreditasiTable();
+    }
+
+    function changeAkreditasiPerPage() {
+        const val = document.getElementById('akreditasiPerPageSelect').value;
+        akreditasiPerPage = val === 'all' ? 'all' : (parseInt(val, 10) || 10);
+        currentAkreditasiPage = 1;
+        renderAkreditasiTable();
+    }
+
+    function changeAkreditasiPage(dir) {
+        currentAkreditasiPage += dir;
+        renderAkreditasiTable();
+    }
+
+    function goToAkreditasiPage(pageNum) {
+        currentAkreditasiPage = pageNum;
+        renderAkreditasiTable();
+    }
+
     function renderAkreditasiTable() {
         const tbody = document.getElementById('akreditasiTableBody');
         if (!tbody) return;
+
+        const filtered = getFilteredAkreditasi();
+        const totalItems = filtered.length;
+        const limit = akreditasiPerPage === 'all' ? (totalItems || 1) : akreditasiPerPage;
+        const totalPages = Math.ceil(totalItems / limit) || 1;
+        if (currentAkreditasiPage > totalPages) currentAkreditasiPage = totalPages;
+        if (currentAkreditasiPage < 1) currentAkreditasiPage = 1;
+
+        const startIdx = (currentAkreditasiPage - 1) * limit;
+        const endIdx = Math.min(startIdx + limit, totalItems);
+        const pageItems = filtered.slice(startIdx, endIdx);
+
         tbody.innerHTML = '';
-        dbAkreditasi.forEach((item, idx) => {
-            const previewBox = getAdminPreviewHtml(item);
-            tbody.innerHTML += `<tr>
-                <td style="font-weight:700; color:#64748b;">${idx + 1}</td>
-                <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateAkreditasiField(${item.id}, 'nama', this.value)"></td>
-                <td><input type="text" class="inline-input" list="daftarFolderProdi" value="${escapeAttr(item.folder)}" placeholder="cth: Perguruan Tinggi / PAI" onchange="updateAkreditasiField(${item.id}, 'folder', this.value)"></td>
-                <td><select class="inline-select" onchange="updateAkreditasiField(${item.id}, 'peringkat', this.value)">
-                    <option value="Unggul" ${item.peringkat==='Unggul'?'selected':''}>Unggul</option>
-                    <option value="Baik Sekali" ${item.peringkat==='Baik Sekali'?'selected':''}>Baik Sekali</option>
-                    <option value="Baik" ${item.peringkat==='Baik'?'selected':''}>Baik</option>
-                    <option value="A" ${item.peringkat==='A'?'selected':''}>A</option>
-                    <option value="B" ${item.peringkat==='B'?'selected':''}>B</option>
-                    <option value="SK Akreditasi" ${item.peringkat==='SK Akreditasi'?'selected':''}>SK Akreditasi</option>
-                </select></td>
-                <td><input type="text" class="inline-input" value="${escapeAttr(item.keterangan)}" onchange="updateAkreditasiField(${item.id}, 'keterangan', this.value)"></td>
-                <td>
-                    <input type="text" class="inline-input" placeholder="Tempel Link File Google Drive..." value="${escapeAttr(item.fileUrl)}" onchange="updateAkreditasiField(${item.id}, 'fileUrl', this.value); renderAkreditasiTable();">
-                    ${previewBox}
-                </td>
-                <td style="text-align:center;"><button class="btn-delete" onclick="deleteAkreditasiRow(${item.id})"><i class="fas fa-trash"></i></button></td>
-            </tr>`;
-        });
+
+        if (pageItems.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;">Tidak ada berkas akreditasi yang cocok dengan pencarian.</td></tr>`;
+        } else {
+            pageItems.forEach((item, idx) => {
+                const rowNumber = startIdx + idx + 1;
+                const previewBox = getAdminPreviewHtml(item);
+                tbody.innerHTML += `<tr>
+                    <td style="font-weight:700; color:#64748b;">${rowNumber}</td>
+                    <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateAkreditasiField(${item.id}, 'nama', this.value)"></td>
+                    <td><input type="text" class="inline-input" list="daftarFolderProdi" value="${escapeAttr(item.folder)}" placeholder="cth: Perguruan Tinggi / PAI" onchange="updateAkreditasiField(${item.id}, 'folder', this.value)"></td>
+                    <td><select class="inline-select" onchange="updateAkreditasiField(${item.id}, 'peringkat', this.value)">
+                        <option value="Unggul" ${item.peringkat==='Unggul'?'selected':''}>Unggul</option>
+                        <option value="Baik Sekali" ${item.peringkat==='Baik Sekali'?'selected':''}>Baik Sekali</option>
+                        <option value="Baik" ${item.peringkat==='Baik'?'selected':''}>Baik</option>
+                        <option value="A" ${item.peringkat==='A'?'selected':''}>A</option>
+                        <option value="B" ${item.peringkat==='B'?'selected':''}>B</option>
+                        <option value="SK Akreditasi" ${item.peringkat==='SK Akreditasi'?'selected':''}>SK Akreditasi</option>
+                    </select></td>
+                    <td><input type="text" class="inline-input" value="${escapeAttr(item.keterangan)}" onchange="updateAkreditasiField(${item.id}, 'keterangan', this.value)"></td>
+                    <td>
+                        <input type="text" class="inline-input" placeholder="Tempel Link File Google Drive..." value="${escapeAttr(item.fileUrl)}" onchange="updateAkreditasiField(${item.id}, 'fileUrl', this.value); renderAkreditasiTable();">
+                        ${previewBox}
+                    </td>
+                    <td style="text-align:center;"><button class="btn-delete" onclick="deleteAkreditasiRow(${item.id})"><i class="fas fa-trash"></i></button></td>
+                </tr>`;
+            });
+        }
+
+        const infoEl = document.getElementById('akreditasiPageInfo');
+        if (infoEl) {
+            infoEl.innerHTML = totalItems === 0
+                ? `Menampilkan <b>0</b> berkas`
+                : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> berkas (Halaman ${currentAkreditasiPage} / ${totalPages})`;
+        }
+
+        const prevBtn = document.getElementById('akreditasiPrevBtn');
+        const nextBtn = document.getElementById('akreditasiNextBtn');
+        if (prevBtn) prevBtn.disabled = currentAkreditasiPage === 1;
+        if (nextBtn) nextBtn.disabled = currentAkreditasiPage === totalPages;
+
+        const pageNumbersEl = document.getElementById('akreditasiPageNumbers');
+        if (pageNumbersEl) {
+            pageNumbersEl.innerHTML = '';
+            let startPage = Math.max(1, currentAkreditasiPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+            if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
+
+            for (let p = startPage; p <= endPage; p++) {
+                const btn = document.createElement('button');
+                btn.className = `page-btn ${p === currentAkreditasiPage ? 'active-page' : ''}`;
+                btn.innerText = p;
+                btn.onclick = () => goToAkreditasiPage(p);
+                pageNumbersEl.appendChild(btn);
+            }
+        }
     }
 
     function addAkreditasiRow() {
         dbAkreditasi.unshift({ id: Date.now(), nama: "SK Akreditasi Baru", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "", fileUrl: "" });
+        const searchEl = document.getElementById('searchAkreditasi');
+        if (searchEl) searchEl.value = '';
+        currentAkreditasiPage = 1;
         renderAkreditasiTable();
     }
 
