@@ -23,141 +23,204 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        /* Menggunakan overflow-x: clip agar position: sticky bekerja optimal */
-        html, body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; overflow-x: clip; width: 100%; }
 
-        /* --- HEADER --- */
+        /* Kunci tinggi viewport agar seluruh area atas tetap solid saat daftar card di-scroll */
+        html, body {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            height: 100dvh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER (SOLID DI ATAS) --- */
         header {
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            padding: 12px 5%; background: #ffffff; position: fixed; width: 100%; top: 0; left: 0;
-            min-height: 68px; z-index: 1000; border-bottom: 1px solid var(--border-color);
+            padding: 10px 5%; background: #ffffff; width: 100%;
+            min-height: 64px; z-index: 1000; border-bottom: 1px solid var(--border-color);
             box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+            flex-shrink: 0;
         }
         .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; flex: 1; }
-        .logo-box { background: #eef2ff; padding: 7px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .logo-box img { height: 38px; width: auto; display: block; }
+        .logo-box { background: #eef2ff; padding: 6px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .logo-box img { height: 36px; width: auto; display: block; }
         .logo-text { min-width: 0; }
-        .logo-text span { display: block; font-size: 0.68rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.9px; line-height: 1.1; margin-bottom: 2px; }
-        .logo-text b { display: block; font-size: 1.08rem; color: var(--primary); font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .logo-text span { display: block; font-size: 0.66rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.9px; line-height: 1.1; margin-bottom: 2px; }
+        .logo-text b { display: block; font-size: 1.05rem; color: var(--primary); font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .btn-back {
-            text-decoration: none; color: var(--primary); font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; color: var(--primary); font-weight: 700; font-size: 0.84rem;
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 9px 15px; border-radius: 9px; background: #eef2ff;
+            padding: 8px 14px; border-radius: 9px; background: #eef2ff;
             transition: var(--transition); white-space: nowrap; flex-shrink: 0;
         }
         .btn-back:hover { background: var(--primary); color: #ffffff; }
 
-        /* --- HERO --- */
+        /* --- HERO (SOLID, TIDAK IKUT TERGULIR) --- */
         .page-hero {
-            padding: 116px 5% 74px;
+            padding: 24px 5% 52px;
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: #ffffff; text-align: center;
+            flex-shrink: 0;
         }
-        .page-hero h1 { font-size: clamp(1.55rem, 3.8vw, 2.55rem); font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
-        .page-hero p { max-width: 650px; margin: 0 auto; opacity: 0.92; font-size: clamp(0.88rem, 1.5vw, 1.02rem); }
+        .page-hero h1 { font-size: clamp(1.35rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 6px; line-height: 1.2; }
+        .page-hero p { max-width: 650px; margin: 0 auto; opacity: 0.92; font-size: clamp(0.8rem, 1.3vw, 0.95rem); }
 
-        /* --- CONTAINER & MAIN CARD --- */
-        .container { max-width: 1240px; margin: -40px auto 70px; padding: 0 20px; position: relative; z-index: 3; }
+        /* --- CONTAINER UTAMA --- */
+        .container {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            max-width: 1240px;
+            margin: -34px auto 18px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+        }
+
         .card {
-            background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color);
-            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05); padding: 28px; margin-bottom: 24px;
+            flex: 1;
+            min-height: 0;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
-        /* --- TOOLBAR ATAS --- */
+        /* --- BAGIAN ATAS KARTU (SOLID / TIDAK IKUT TERGULIR) --- */
+        .card-fixed-top {
+            flex-shrink: 0;
+            padding: 20px 26px 14px;
+            background: #ffffff;
+            border-bottom: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.07);
+            z-index: 5;
+        }
+
         .toolbar-top {
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-            gap: 14px; margin-bottom: 18px;
+            gap: 12px; margin-bottom: 14px;
         }
-        .section-title { font-size: 1.2rem; color: var(--primary); display: flex; align-items: center; gap: 10px; font-weight: 800; }
-        .search-box { position: relative; width: 100%; max-width: 360px; }
+        .section-title { font-size: 1.12rem; color: var(--primary); display: flex; align-items: center; gap: 9px; font-weight: 800; }
+        .search-box { position: relative; width: 100%; max-width: 340px; }
         .search-box input {
-            width: 100%; padding: 10px 16px 10px 40px; border: 1.5px solid #cbd5e1;
-            border-radius: 12px; font-size: 0.88rem; outline: none; transition: var(--transition);
+            width: 100%; padding: 9px 14px 9px 38px; border: 1.5px solid #cbd5e1;
+            border-radius: 10px; font-size: 0.85rem; outline: none; transition: var(--transition);
             color: var(--text-dark); background: #f8fafc;
         }
         .search-box input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(45, 50, 138, 0.1); }
-        .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
-
-        /* --- BAGIAN 1: PANEL STICKY FOLDER & HEADER BERKAS --- */
-        .sticky-filter-panel {
-            position: sticky;
-            top: 68px; /* Tepat di bawah fixed header */
-            z-index: 90;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(8px);
-            margin: 0 -28px 20px -28px;
-            padding: 14px 28px 14px 28px;
-            border-bottom: 1.5px solid var(--border-color);
-            box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.08);
-        }
+        .search-box i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.88rem; }
 
         .folder-label {
-            font-size: 0.74rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;
-            letter-spacing: 0.7px; margin-bottom: 10px; display: flex; align-items: center; gap: 7px;
+            font-size: 0.72rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 0.7px; margin-bottom: 8px; display: flex; align-items: center; gap: 7px;
         }
         .folders-grid {
-            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
-            padding-bottom: 14px; border-bottom: 1px dashed var(--border-color);
+            display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px;
+            padding-bottom: 12px; border-bottom: 1px dashed var(--border-color);
+            max-height: 118px; overflow-y: auto;
         }
+        .folders-grid::-webkit-scrollbar { width: 5px; height: 5px; }
+        .folders-grid::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+
         .folder-chip {
-            display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
-            background: #f1f5f9; border: 1.5px solid transparent; border-radius: 10px;
-            color: #334155; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+            background: #f1f5f9; border: 1.5px solid transparent; border-radius: 9px;
+            color: #334155; font-size: 0.8rem; font-weight: 700; cursor: pointer;
             transition: var(--transition); user-select: none;
         }
-        .folder-chip i { color: #475569; font-size: 0.92rem; transition: var(--transition); }
+        .folder-chip i { color: #475569; font-size: 0.88rem; transition: var(--transition); }
         .folder-chip .f-count {
-            background: rgba(15, 23, 42, 0.08); color: #475569; font-size: 0.7rem;
-            padding: 1px 7px; border-radius: 12px; font-weight: 700;
+            background: rgba(15, 23, 42, 0.08); color: #475569; font-size: 0.68rem;
+            padding: 1px 6px; border-radius: 10px; font-weight: 700;
         }
         .folder-chip:hover { background: #e2e8f0; color: var(--text-dark); }
         .folder-chip.active {
             background: #eef2ff; border-color: var(--primary); color: var(--primary);
-            box-shadow: 0 3px 10px rgba(45, 50, 138, 0.12);
+            box-shadow: 0 3px 8px rgba(45, 50, 138, 0.12);
         }
         .folder-chip.active i { color: var(--primary); }
         .folder-chip.active .f-count { background: var(--primary); color: #fff; }
 
+        /* --- BARIS BERKAS DOKUMEN + TOMBOL GRID --- */
         .files-header {
             display: flex; justify-content: space-between; align-items: center;
             gap: 12px; flex-wrap: wrap;
         }
-        .files-controls-right {
-            display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        .files-header-left {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
         }
-        .per-page-wrap {
-            display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem;
-            font-weight: 600; color: var(--text-muted);
+        .view-switcher {
+            display: inline-flex; align-items: center; gap: 3px;
+            background: #f1f5f9; padding: 3px; border-radius: 9px;
+            border: 1px solid var(--border-color);
         }
+        .view-btn {
+            background: transparent; border: none; color: #64748b;
+            width: 30px; height: 28px; border-radius: 7px; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; transition: var(--transition);
+        }
+        .view-btn:hover { color: var(--primary); background: rgba(45, 50, 138, 0.08); }
+        .view-btn.active {
+            background: var(--primary); color: #ffffff;
+            box-shadow: 0 2px 6px rgba(45, 50, 138, 0.25);
+        }
+
+        .files-controls-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .per-page-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
         .per-page-select {
-            padding: 6px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
-            background: #f8fafc; color: var(--text-dark); font-size: 0.82rem;
-            font-weight: 700; outline: none; cursor: pointer; transition: var(--transition);
+            padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+            background: #f8fafc; color: var(--text-dark); font-size: 0.8rem;
+            font-weight: 700; outline: none; cursor: pointer;
         }
         .per-page-select:focus { border-color: var(--primary); background: #fff; }
-        .files-count-info { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+        .files-count-info { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
 
-        /* --- BAGIAN 2: FRAME KARTU DOKUMEN (TERKONTROL & SIMETRIS) --- */
-        .docs-frame {
-            min-height: 460px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        /* --- AREA SCROLL INTERNAL KHUSUS KARTU BERKAS --- */
+        .card-scroll-body {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 18px 26px 22px;
+            background: #ffffff;
+            -webkit-overflow-scrolling: touch;
         }
+        .card-scroll-body::-webkit-scrollbar { width: 7px; }
+        .card-scroll-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .card-scroll-body::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* --- MODE TAMPILAN GRID & LIST --- */
         .docs-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 18px;
         }
+        .docs-grid.view-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+        .docs-grid.view-list {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
         .doc-card {
             background: #f8fafc; border: 1.5px solid var(--border-color); border-radius: 14px;
             overflow: hidden; cursor: pointer; transition: var(--transition);
             display: flex; flex-direction: column; padding: 10px;
         }
         .doc-card:hover {
-            background: #ffffff; border-color: var(--primary); transform: translateY(-4px);
-            box-shadow: 0 12px 26px rgba(45, 50, 138, 0.12);
+            background: #ffffff; border-color: var(--primary); transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(45, 50, 138, 0.11);
         }
         .doc-card-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; min-width: 0; }
         .doc-type-icon {
@@ -174,10 +237,11 @@
         }
 
         .doc-thumb-wrap {
-            width: 100%; height: 175px; background: #ffffff; border-radius: 10px;
+            width: 100%; height: 170px; background: #ffffff; border-radius: 10px;
             border: 1px solid #e2e8f0; overflow: hidden; position: relative;
             display: flex; align-items: center; justify-content: center;
         }
+        .docs-grid.view-grid-4 .doc-thumb-wrap { height: 132px; }
         .doc-thumb-wrap img {
             width: 100%; height: 100%; object-fit: cover; object-position: top center;
             display: block; transition: transform 0.3s ease;
@@ -186,10 +250,10 @@
 
         .doc-thumb-fallback {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 8px; color: var(--text-muted); padding: 16px; text-align: center;
+            gap: 6px; color: var(--text-muted); padding: 12px; text-align: center;
         }
-        .doc-thumb-fallback i { font-size: 2.4rem; color: #cbd5e1; }
-        .doc-thumb-fallback span { font-size: 0.76rem; font-weight: 600; }
+        .doc-thumb-fallback i { font-size: 2.2rem; color: #cbd5e1; }
+        .doc-thumb-fallback span { font-size: 0.74rem; font-weight: 600; }
 
         .doc-hover-overlay {
             position: absolute; inset: 0; background: rgba(15, 23, 42, 0.42);
@@ -198,8 +262,8 @@
         }
         .doc-card:hover .doc-hover-overlay { opacity: 1; }
         .doc-hover-pill {
-            background: #ffffff; color: var(--primary); font-size: 0.76rem; font-weight: 800;
-            padding: 7px 14px; border-radius: 25px; display: inline-flex; align-items: center; gap: 6px;
+            background: #ffffff; color: var(--primary); font-size: 0.74rem; font-weight: 800;
+            padding: 6px 13px; border-radius: 25px; display: inline-flex; align-items: center; gap: 6px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.18);
         }
 
@@ -207,32 +271,68 @@
             display: flex; justify-content: space-between; align-items: center; gap: 6px;
             padding: 10px 4px 2px; flex-wrap: wrap;
         }
+        .doc-desc-list { display: none; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
         .badge-prodi {
-            font-size: 0.71rem; font-weight: 700; color: var(--primary); background: #eef2ff;
+            font-size: 0.7rem; font-weight: 700; color: var(--primary); background: #eef2ff;
             padding: 3px 9px; border-radius: 6px; max-width: 65%; white-space: nowrap;
             overflow: hidden; text-overflow: ellipsis;
         }
         .badge-rank {
-            font-size: 0.71rem; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+            font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 6px;
             background: #dcfce7; color: #15803d; white-space: nowrap;
         }
         .badge-rank.sk { background: #e0f2fe; color: #0369a1; }
 
+        /* --- STYLING KHUSUS MODE LIST --- */
+        .docs-grid.view-list .doc-card {
+            flex-direction: row; align-items: center; gap: 14px; padding: 10px 14px;
+        }
+        .docs-grid.view-list .doc-card:hover { transform: translateX(3px); }
+        .docs-grid.view-list .doc-thumb-wrap {
+            width: 78px; height: 56px; flex-shrink: 0; border-radius: 8px; order: 1;
+        }
+        .docs-grid.view-list .doc-thumb-fallback i { font-size: 1.4rem; }
+        .docs-grid.view-list .doc-thumb-fallback span,
+        .docs-grid.view-list .doc-hover-overlay { display: none; }
+        .docs-grid.view-list .doc-card-head {
+            order: 2; flex: 1; flex-direction: column; align-items: flex-start;
+            gap: 2px; padding: 0; min-width: 0;
+        }
+        .docs-grid.view-list .doc-head-row {
+            display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0;
+        }
+        .docs-grid.view-list .doc-desc-list {
+            display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+        }
+        .docs-grid.view-list .doc-card-foot {
+            order: 3; padding: 0; flex-shrink: 0; gap: 8px;
+        }
+        .docs-grid.view-list .badge-prodi { max-width: 180px; }
+
+        .doc-head-row { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+
         .empty-state { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: #94a3b8; }
         .empty-state i { font-size: 2.8rem; margin-bottom: 10px; color: #cbd5e1; display: block; }
 
-        /* --- PAGINATION BAR (GAYA ADMIN) --- */
-        .pagination-bar {
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-            gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color);
+        /* --- FOOTER PAGINATION (SOLID DI BAWAH FRAME) --- */
+        .card-fixed-footer {
+            flex-shrink: 0;
+            padding: 12px 26px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        .pagination-info { font-size: 0.84rem; color: var(--text-muted); font-weight: 500; }
+        .pagination-info { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
         .pagination-info b { color: var(--text-dark); }
         .pagination-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .page-btn {
             background: #fff; border: 1px solid #cbd5e1; color: var(--text-dark);
-            padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.82rem;
-            font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition);
+            padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+            font-weight: 700; display: inline-flex; align-items: center; gap: 5px; transition: var(--transition);
         }
         .page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: #eef2ff; }
         .page-btn.active-page { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -272,9 +372,7 @@
             max-width: 100%; max-height: 64vh; object-fit: contain; border-radius: 10px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.18); background: #fff;
         }
-        .preview-modal-body iframe {
-            width: 100%; height: 64vh; border: none; border-radius: 10px; background: #fff;
-        }
+        .preview-modal-body iframe { width: 100%; height: 64vh; border: none; border-radius: 10px; background: #fff; }
         .preview-placeholder {
             text-align: center; padding: 36px 20px; color: #475569; background: #fff;
             border-radius: 12px; max-width: 420px; width: 100%;
@@ -302,53 +400,60 @@
 
         /* ================= RESPONSIVE TABLET & MOBILE ================= */
         @media (max-width: 992px) {
-            .docs-grid { grid-template-columns: repeat(2, 1fr); }
+            .docs-grid, .docs-grid.view-grid-4 { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
-            header { padding: 10px 14px; min-height: 60px; gap: 10px; }
-            .logo-box { padding: 6px; border-radius: 10px; }
-            .logo-box img { height: 32px; }
-            .logo-container { gap: 10px; }
-            .logo-text span { font-size: 0.6rem; }
-            .logo-text b { font-size: 0.88rem; }
-            .btn-back { width: 38px; height: 38px; padding: 0; border-radius: 9px; font-size: 0.95rem; }
+            header { padding: 8px 14px; min-height: 56px; gap: 10px; }
+            .logo-box { padding: 5px; border-radius: 9px; }
+            .logo-box img { height: 30px; }
+            .logo-container { gap: 9px; }
+            .logo-text span { font-size: 0.58rem; }
+            .logo-text b { font-size: 0.86rem; }
+            .btn-back { width: 36px; height: 36px; padding: 0; border-radius: 9px; font-size: 0.92rem; }
             .btn-back span { display: none; }
 
-            .page-hero { padding: 92px 16px 56px; }
-            .container { margin: -30px auto 48px; padding: 0 12px; }
-            .card { padding: 18px 14px; border-radius: 16px; }
-            .section-title { font-size: 1.05rem; }
+            .page-hero { padding: 14px 14px 36px; }
+            .page-hero p { display: none; }
+            .container { margin: -24px auto 10px; padding: 0 10px; }
+            .card { border-radius: 16px; }
+            .card-fixed-top { padding: 12px 14px 10px; }
+            .toolbar-top { margin-bottom: 10px; gap: 8px; }
+            .section-title { font-size: 0.98rem; }
             .search-box { max-width: 100%; }
-            .search-box input { font-size: 16px; }
+            .search-box input { padding: 8px 12px 8px 34px; font-size: 16px; }
 
-            /* Panel sticky lebih ringkas di HP */
-            .sticky-filter-panel {
-                top: 60px;
-                margin: 0 -14px 16px -14px;
-                padding: 10px 14px 10px 14px;
-            }
             .folders-grid {
-                flex-wrap: nowrap; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px;
+                flex-wrap: nowrap; overflow-x: auto; max-height: none;
+                padding-bottom: 8px; margin-bottom: 8px;
                 -webkit-overflow-scrolling: touch; scrollbar-width: none;
             }
             .folders-grid::-webkit-scrollbar { display: none; }
-            .folder-chip { flex-shrink: 0; padding: 7px 12px; font-size: 0.78rem; }
+            .folder-chip { flex-shrink: 0; padding: 6px 11px; font-size: 0.76rem; }
 
-            .docs-frame { min-height: 320px; }
-            .docs-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .card-scroll-body { padding: 12px 12px 16px; }
+            .docs-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .docs-grid.view-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .doc-card { padding: 8px; border-radius: 12px; }
-            .doc-thumb-wrap { height: 120px; }
+            .doc-thumb-wrap { height: 112px; }
+            .docs-grid.view-grid-4 .doc-thumb-wrap { height: 92px; }
             .doc-title { font-size: 0.78rem; }
             .doc-type-icon { width: 20px; height: 20px; font-size: 0.68rem; }
-            .badge-prodi, .badge-rank { font-size: 0.65rem; padding: 2px 7px; }
+            .badge-prodi, .badge-rank { font-size: 0.64rem; padding: 2px 7px; }
 
-            .pagination-bar { justify-content: center; text-align: center; }
+            .docs-grid.view-list .doc-card { gap: 10px; padding: 8px 10px; }
+            .docs-grid.view-list .doc-thumb-wrap { width: 58px; height: 44px; }
+            .docs-grid.view-list .doc-desc-list { display: none; }
+
+            .card-fixed-footer { padding: 10px 12px; justify-content: center; text-align: center; }
+            .pagination-info { font-size: 0.76rem; }
+            .page-btn { padding: 6px 10px; font-size: 0.76rem; }
+
             .preview-modal-footer { flex-direction: column; align-items: stretch; }
             .modal-actions { width: 100%; }
             .btn-modal-download, .btn-modal-open { flex: 1; justify-content: center; }
         }
-        @media (max-width: 340px) { .docs-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 340px) { .docs-grid, .docs-grid.view-grid-4 { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -369,28 +474,44 @@
     </section>
 
     <div class="container">
-        <div class="card" id="akreditasiCard">
-            <div class="toolbar-top">
-                <h2 class="section-title"><i class="fas fa-award"></i> Dokumen Akreditasi UMKOE</h2>
-                <div class="search-box">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari nama SK, prodi, atau peringkat...">
+        <div class="card">
+            <!-- AREA SOLID (TIDAK IKUT TERGULIR) -->
+            <div class="card-fixed-top">
+                <div class="toolbar-top">
+                    <h2 class="section-title"><i class="fas fa-award"></i> Dokumen Akreditasi UMKOE</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari nama SK, prodi, atau peringkat...">
+                    </div>
                 </div>
-            </div>
 
-            <!-- BAGIAN 1: PANEL STICKY (TETAP STABIL SAAT SCROLL) -->
-            <div class="sticky-filter-panel">
                 <div class="folder-label"><i class="fas fa-folder"></i> Folder Institusi & Program Studi</div>
                 <div class="folders-grid" id="foldersGrid"></div>
 
                 <div class="files-header">
-                    <div class="folder-label" style="margin-bottom:0;"><i class="fas fa-file-pdf"></i> Berkas Dokumen</div>
+                    <div class="files-header-left">
+                        <div class="folder-label" style="margin-bottom:0;"><i class="fas fa-file-pdf"></i> Berkas Dokumen</div>
+                        <!-- Tombol Grid Pengatur Tampilan Card -->
+                        <div class="view-switcher" role="group" aria-label="Atur tampilan kartu">
+                            <button type="button" class="view-btn active" id="btnViewGrid3" onclick="setViewMode('grid-3')" title="Grid Standar (3 Kolom)">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button type="button" class="view-btn" id="btnViewGrid4" onclick="setViewMode('grid-4')" title="Grid Ringkas (4 Kolom)">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button type="button" class="view-btn" id="btnViewList" onclick="setViewMode('list')" title="Tampilan Daftar (List)">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="files-controls-right">
                         <label class="per-page-wrap">
                             Tampilkan:
                             <select id="docsPerPageSelect" class="per-page-select" onchange="changeDocsPerPage()">
                                 <option value="6" selected>6 card</option>
                                 <option value="9">9 card</option>
+                                <option value="12">12 card</option>
                                 <option value="all">Tampilkan Semua</option>
                             </select>
                         </label>
@@ -399,19 +520,20 @@
                 </div>
             </div>
 
-            <!-- BAGIAN 2: FRAME KARTU DOKUMEN & PAGINATION -->
-            <div class="docs-frame" id="docsFrame">
+            <!-- AREA SCROLL KHUSUS DAFTAR CARD FILE -->
+            <div class="card-scroll-body" id="docsScrollBody">
                 <div class="docs-grid" id="docsGrid">
                     <div class="empty-state"><i class="fas fa-spinner fa-spin"></i> Memuat berkas akreditasi...</div>
                 </div>
+            </div>
 
-                <div class="pagination-bar" id="paginationBar">
-                    <div class="pagination-info" id="docsPageInfo">Menampilkan 0 - 0 dari 0 berkas</div>
-                    <div class="pagination-controls">
-                        <button class="page-btn" id="docsPrevBtn" onclick="changeDocsPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
-                        <span id="docsPageNumbers" style="display:inline-flex; gap:5px;"></span>
-                        <button class="page-btn" id="docsNextBtn" onclick="changeDocsPage(1)">Next <i class="fas fa-chevron-right"></i></button>
-                    </div>
+            <!-- FOOTER PAGINATION (SOLID DI BAWAH) -->
+            <div class="card-fixed-footer">
+                <div class="pagination-info" id="docsPageInfo">Menampilkan 0 - 0 dari 0 berkas</div>
+                <div class="pagination-controls">
+                    <button class="page-btn" id="docsPrevBtn" onclick="changeDocsPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                    <span id="docsPageNumbers" style="display:inline-flex; gap:5px;"></span>
+                    <button class="page-btn" id="docsNextBtn" onclick="changeDocsPage(1)">Next <i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
         </div>
@@ -453,11 +575,25 @@
         let allDocs = [];
         let activeFolder = "ALL";
         let currentPage = 1;
-        let docsPerPage = 6; // Default 6 card
+        let docsPerPage = 6;
+        let currentViewMode = localStorage.getItem('akreditasiViewMode') || 'grid-3';
 
         function escapeHtml(str) {
             if (str === undefined || str === null) return "";
             return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            localStorage.setItem('akreditasiViewMode', mode);
+            const grid = document.getElementById('docsGrid');
+            grid.classList.remove('view-grid-4', 'view-list');
+            if (mode === 'grid-4') grid.classList.add('view-grid-4');
+            if (mode === 'list') grid.classList.add('view-list');
+
+            document.getElementById('btnViewGrid3').classList.toggle('active', mode === 'grid-3');
+            document.getElementById('btnViewGrid4').classList.toggle('active', mode === 'grid-4');
+            document.getElementById('btnViewList').classList.toggle('active', mode === 'list');
         }
 
         function parseDriveMeta(urlStr) {
@@ -490,6 +626,7 @@
         }
 
         async function loadAkreditasi() {
+            setViewMode(currentViewMode);
             const localData = JSON.parse(localStorage.getItem('dbAkreditasi_UMK'));
             allDocs = Array.isArray(localData) && localData.length > 0 ? localData : DEFAULT_AKREDITASI;
             renderFolders();
@@ -543,11 +680,13 @@
             currentPage = 1;
             renderFolders();
             renderDocs();
+            document.getElementById('docsScrollBody').scrollTop = 0;
         }
 
         function handleSearch() {
             currentPage = 1;
             renderDocs();
+            document.getElementById('docsScrollBody').scrollTop = 0;
         }
 
         function changeDocsPerPage() {
@@ -555,18 +694,19 @@
             docsPerPage = val === 'all' ? 'all' : (parseInt(val, 10) || 6);
             currentPage = 1;
             renderDocs();
+            document.getElementById('docsScrollBody').scrollTop = 0;
         }
 
         function changeDocsPage(dir) {
             currentPage += dir;
             renderDocs();
-            document.getElementById('akreditasiCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('docsScrollBody').scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function goToDocsPage(pageNum) {
             currentPage = pageNum;
             renderDocs();
-            document.getElementById('akreditasiCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('docsScrollBody').scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function renderDocs() {
@@ -618,8 +758,11 @@
                     grid.innerHTML += `
                         <div class="doc-card" onclick="openDocModal(${item.id})">
                             <div class="doc-card-head">
-                                <div class="doc-type-icon ${typeWrapClass}"><i class="fas ${iconClass}"></i></div>
-                                <div class="doc-title" title="${escapeHtml(item.nama)}">${escapeHtml(item.nama)}</div>
+                                <div class="doc-head-row">
+                                    <div class="doc-type-icon ${typeWrapClass}"><i class="fas ${iconClass}"></i></div>
+                                    <div class="doc-title" title="${escapeHtml(item.nama)}">${escapeHtml(item.nama)}</div>
+                                </div>
+                                <div class="doc-desc-list">${escapeHtml(item.keterangan || 'Dokumen akreditasi resmi UMKOE')}</div>
                             </div>
                             <div class="doc-thumb-wrap">
                                 ${thumbHtml}
@@ -635,11 +778,10 @@
                 });
             }
 
-            // Update Pagination Bar
             const pageInfoEl = document.getElementById('docsPageInfo');
             pageInfoEl.innerHTML = totalItems === 0
                 ? `Menampilkan <b>0</b> berkas`
-                : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> berkas (Halaman ${currentPage} / ${totalPages})`;
+                : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> berkas (Hal ${currentPage}/${totalPages})`;
 
             document.getElementById('docsPrevBtn').disabled = currentPage === 1;
             document.getElementById('docsNextBtn').disabled = currentPage === totalPages;
