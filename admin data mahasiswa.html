@@ -379,6 +379,7 @@
             <ul class="sidebar-menu">
                 <li onclick="switchMenu('menuDataMahasiswa')"><a href="javascript:void(0)" id="navDataMahasiswa" class="active"><i class="fas fa-database"></i> Data Mahasiswa</a></li>
                 <li onclick="switchMenu('menuBerkasPDM')"><a href="javascript:void(0)" id="navBerkasPDM"><i class="fas fa-file-upload"></i> Berkas Persyaratan PDM</a></li>
+                <li onclick="switchMenu('menuAkreditasi')"><a href="javascript:void(0)" id="navAkreditasi"><i class="fas fa-award"></i> Sertifikat Akreditasi</a></li>
                 <li onclick="switchMenu('menuInfra')"><a href="javascript:void(0)" id="navInfra"><i class="fas fa-network-wired"></i> Info Infrastruktur</a></li>
                 <li onclick="switchMenu('menuLab')"><a href="javascript:void(0)" id="navLab"><i class="fas fa-desktop"></i> Halaman Lab Komputer</a></li>
                 <li onclick="switchMenu('menuSupport')"><a href="javascript:void(0)" id="navSupport"><i class="fas fa-headset"></i> Support IT</a></li>
@@ -537,6 +538,66 @@
                         <div class="schedule-save-container">
                             <button class="btn-save-schedule" onclick="saveBerkasPDM()">
                                 <i class="fas fa-cloud-upload-alt"></i> SIMPAN BERKAS PDM
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MENU SERTIFIKAT AKREDITASI ==================== -->
+            <section id="menuAkreditasi" class="content-section">
+                <div class="page-header">
+                    <h2>Manajemen Sertifikat & SK Akreditasi</h2>
+                    <div class="page-header-actions">
+                        <a href="sertifikat akreditasi.html" target="_blank" class="btn-excel" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Lihat Halaman Publik</a>
+                        <button class="btn-new" onclick="addAkreditasiRow()"><i class="fas fa-plus"></i> Tambah Berkas Akreditasi</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><span><i class="fas fa-award" style="color:var(--primary); margin-right:6px;"></i> Daftar Berkas Akreditasi Institusi & Program Studi</span></div>
+                    <div class="card-body">
+                        <div class="net-info-hint">
+                            <i class="fas fa-info-circle"></i> Tempelkan <b>Link File Google Drive</b> (contoh: <code>https://drive.google.com/file/d/.../view</code>) dengan akses <i>Siapa saja yang memiliki link</i> agar gambar pratinjau muncul otomatis di halaman publik. Nama <b>Folder (Institusi / Prodi)</b> yang sama otomatis dikelompokkan ke dalam satu folder.
+                        </div>
+                        <datalist id="daftarFolderProdi">
+                            <option value="Perguruan Tinggi">
+                            <option value="Antropologi">
+                            <option value="Ilmu Politik">
+                            <option value="Ilmu Kesejahteraan Sosial">
+                            <option value="Ilmu Hukum">
+                            <option value="Sosiologi">
+                            <option value="Sosiologi S2">
+                            <option value="Manajemen">
+                            <option value="Akuntansi">
+                            <option value="PGSD">
+                            <option value="Pendidikan Biologi">
+                            <option value="Pendidikan Matematika">
+                            <option value="Pendidikan Sosiologi">
+                            <option value="PBSI">
+                            <option value="PAI">
+                            <option value="Ahwal Al Syakhshiyah">
+                            <option value="Agrobisnis Perikanan">
+                            <option value="PSP">
+                        </datalist>
+                        <div class="table-container">
+                            <table style="min-width: 1120px;">
+                                <thead>
+                                    <tr>
+                                        <th style="width:45px;">No</th>
+                                        <th style="width:22%;">Nama Dokumen / SK</th>
+                                        <th style="width:16%;">Folder (Institusi / Prodi)</th>
+                                        <th style="width:13%;">Peringkat / Jenis</th>
+                                        <th style="width:20%;">Keterangan</th>
+                                        <th style="width:24%;">Link Google Drive</th>
+                                        <th style="width:55px; text-align:center;">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="akreditasiTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="schedule-save-container">
+                            <button class="btn-save-schedule" onclick="saveAkreditasi()">
+                                <i class="fas fa-cloud-upload-alt"></i> SIMPAN BERKAS AKREDITASI
                             </button>
                         </div>
                     </div>
@@ -1150,6 +1211,7 @@
             renderAdminTable();
             renderNetworksTable();
             loadBerkasPDM();
+            loadAkreditasi();
         } else {
             document.getElementById("loginErrorMsg").style.display = 'block';
         }
@@ -1206,6 +1268,11 @@
                 dbBerkasPDM = result.berkas_pdm;
                 localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM));
                 renderBerkasPDMTable();
+            }
+            if (Array.isArray(result.akreditasi) && result.akreditasi.length > 0) {
+                dbAkreditasi = result.akreditasi;
+                localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi));
+                renderAkreditasiTable();
             }
             renderTable();
             renderScheduleTable();
@@ -1323,22 +1390,7 @@
         showToast("Daftar SSID WiFi berhasil disimpan & diterapkan!");
     }
 
-    // ==================== CMS BERKAS PERSYARATAN PDM ====================
-    let dbBerkasPDM = [];
-    const DEFAULT_BERKAS_PDM = [
-        { id: 1, nama: "Scan Kartu Tanda Penduduk (KTP)", kategori: "Umum", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Hasil scan asli/berwarna, NIK dan nama harus terlihat jelas.", fileName: "", fileUrl: "" },
-        { id: 2, nama: "Scan Kartu Keluarga (KK)", kategori: "PDM Nama", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "Wajib untuk perubahan nama lengkap atau nama ibu kandung.", fileName: "", fileUrl: "" },
-        { id: 3, nama: "Scan Ijazah Terakhir (SMA/SMK/MA)", kategori: "PDM Nama", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "Acuan penulisan nama dan tanggal lahir di PDDIKTI.", fileName: "", fileUrl: "" },
-        { id: 4, nama: "Scan KTM / KRS Terakhir", kategori: "PDM NIM", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Bukti nomor induk mahasiswa aktif di SIAKAD UMKOE.", fileName: "", fileUrl: "" },
-        { id: 5, nama: "Folder Panduan & Template Berkas PDM", kategori: "Template", sifat: "Opsional", format: "Google Drive", keterangan: "Kumpulan contoh berkas dan formulir resmi PUSDATIN.", fileName: "Buka Folder Drive", fileUrl: "https://drive.google.com/drive/folders/1mBCK6mzDBl3CpZZgyVY8QwAvkaScIXnr?usp=sharing" }
-    ];
-
-    function loadBerkasPDM() {
-        const stored = JSON.parse(localStorage.getItem('dbBerkasPDM_UMK'));
-        dbBerkasPDM = Array.isArray(stored) && stored.length > 0 ? stored : JSON.parse(JSON.stringify(DEFAULT_BERKAS_PDM));
-        renderBerkasPDMTable();
-    }
-
+    // ==================== HELPER PREVIEW GOOGLE DRIVE / FILE ====================
     function extractDriveFileId(url) {
         if (!url || url.includes('/folders/')) return null;
         const m = String(url).match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -1363,6 +1415,22 @@
             return `<div style="font-size:0.74rem; color:#2d328a; font-weight:700; margin-top:5px;"><i class="fas fa-file-pdf" style="color:#ef4444;"></i> PDF siap dipreview: ${escapeAttr(item.fileName || 'Dokumen PDF')}</div>`;
         }
         return `<div style="font-size:0.74rem; color:#0284c7; font-weight:600; margin-top:5px;"><i class="fas fa-link"></i> Link tersemat</div>`;
+    }
+
+    // ==================== CMS BERKAS PERSYARATAN PDM ====================
+    let dbBerkasPDM = [];
+    const DEFAULT_BERKAS_PDM = [
+        { id: 1, nama: "Scan Kartu Tanda Penduduk (KTP)", kategori: "Umum", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Hasil scan asli/berwarna, NIK dan nama harus terlihat jelas.", fileName: "", fileUrl: "" },
+        { id: 2, nama: "Scan Kartu Keluarga (KK)", kategori: "PDM Nama", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "Wajib untuk perubahan nama lengkap atau nama ibu kandung.", fileName: "", fileUrl: "" },
+        { id: 3, nama: "Scan Ijazah Terakhir (SMA/SMK/MA)", kategori: "PDM Nama", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "Acuan penulisan nama dan tanggal lahir di PDDIKTI.", fileName: "", fileUrl: "" },
+        { id: 4, nama: "Scan KTM / KRS Terakhir", kategori: "PDM NIM", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Bukti nomor induk mahasiswa aktif di SIAKAD UMKOE.", fileName: "", fileUrl: "" },
+        { id: 5, nama: "Folder Panduan & Template Berkas PDM", kategori: "Template", sifat: "Opsional", format: "Google Drive", keterangan: "Kumpulan contoh berkas dan formulir resmi PUSDATIN.", fileName: "Buka Folder Drive", fileUrl: "https://drive.google.com/drive/folders/1mBCK6mzDBl3CpZZgyVY8QwAvkaScIXnr?usp=sharing" }
+    ];
+
+    function loadBerkasPDM() {
+        const stored = JSON.parse(localStorage.getItem('dbBerkasPDM_UMK'));
+        dbBerkasPDM = Array.isArray(stored) && stored.length > 0 ? stored : JSON.parse(JSON.stringify(DEFAULT_BERKAS_PDM));
+        renderBerkasPDMTable();
     }
 
     function renderBerkasPDMTable() {
@@ -1450,6 +1518,74 @@
         }
     }
 
+    // ==================== CMS SERTIFIKAT AKREDITASI ====================
+    let dbAkreditasi = [];
+    const DEFAULT_AKREDITASI = [
+        { id: 1, nama: "SK BAN-PT Akreditasi Institusi UMKOE", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "Sertifikat Akreditasi Perguruan Tinggi UMKOE", fileUrl: "" },
+        { id: 2, nama: "SK Akreditasi Prodi Antropologi Sosial", folder: "Antropologi", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 Antropologi", fileUrl: "" },
+        { id: 3, nama: "SK Akreditasi Prodi Ilmu Politik", folder: "Ilmu Politik", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 Ilmu Politik", fileUrl: "" },
+        { id: 4, nama: "SK Akreditasi Pendidikan Agama Islam", folder: "PAI", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 PAI", fileUrl: "" },
+        { id: 5, nama: "SK Akreditasi Pemanfaatan Sumber Daya Perikanan", folder: "PSP", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 PSP", fileUrl: "" },
+        { id: 6, nama: "SK Akreditasi Magister Sosiologi (S2)", folder: "Sosiologi S2", peringkat: "Baik", keterangan: "SK & Sertifikat Akreditasi S2 Sosiologi", fileUrl: "" }
+    ];
+
+    function loadAkreditasi() {
+        const stored = JSON.parse(localStorage.getItem('dbAkreditasi_UMK'));
+        dbAkreditasi = Array.isArray(stored) && stored.length > 0 ? stored : JSON.parse(JSON.stringify(DEFAULT_AKREDITASI));
+        renderAkreditasiTable();
+    }
+
+    function renderAkreditasiTable() {
+        const tbody = document.getElementById('akreditasiTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        dbAkreditasi.forEach((item, idx) => {
+            const previewBox = getAdminPreviewHtml(item);
+            tbody.innerHTML += `<tr>
+                <td style="font-weight:700; color:#64748b;">${idx + 1}</td>
+                <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateAkreditasiField(${item.id}, 'nama', this.value)"></td>
+                <td><input type="text" class="inline-input" list="daftarFolderProdi" value="${escapeAttr(item.folder)}" placeholder="cth: Perguruan Tinggi / PAI" onchange="updateAkreditasiField(${item.id}, 'folder', this.value)"></td>
+                <td><select class="inline-select" onchange="updateAkreditasiField(${item.id}, 'peringkat', this.value)">
+                    <option value="Unggul" ${item.peringkat==='Unggul'?'selected':''}>Unggul</option>
+                    <option value="Baik Sekali" ${item.peringkat==='Baik Sekali'?'selected':''}>Baik Sekali</option>
+                    <option value="Baik" ${item.peringkat==='Baik'?'selected':''}>Baik</option>
+                    <option value="A" ${item.peringkat==='A'?'selected':''}>A</option>
+                    <option value="B" ${item.peringkat==='B'?'selected':''}>B</option>
+                    <option value="SK Akreditasi" ${item.peringkat==='SK Akreditasi'?'selected':''}>SK Akreditasi</option>
+                </select></td>
+                <td><input type="text" class="inline-input" value="${escapeAttr(item.keterangan)}" onchange="updateAkreditasiField(${item.id}, 'keterangan', this.value)"></td>
+                <td>
+                    <input type="text" class="inline-input" placeholder="Tempel Link File Google Drive..." value="${escapeAttr(item.fileUrl)}" onchange="updateAkreditasiField(${item.id}, 'fileUrl', this.value); renderAkreditasiTable();">
+                    ${previewBox}
+                </td>
+                <td style="text-align:center;"><button class="btn-delete" onclick="deleteAkreditasiRow(${item.id})"><i class="fas fa-trash"></i></button></td>
+            </tr>`;
+        });
+    }
+
+    function addAkreditasiRow() {
+        dbAkreditasi.unshift({ id: Date.now(), nama: "SK Akreditasi Baru", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "", fileUrl: "" });
+        renderAkreditasiTable();
+    }
+
+    function updateAkreditasiField(id, field, val) {
+        const idx = dbAkreditasi.findIndex(a => a.id === id);
+        if (idx !== -1) dbAkreditasi[idx][field] = val;
+    }
+
+    function deleteAkreditasiRow(id) {
+        if (confirm("Hapus berkas akreditasi ini?")) {
+            dbAkreditasi = dbAkreditasi.filter(a => a.id !== id);
+            renderAkreditasiTable();
+        }
+    }
+
+    async function saveAkreditasi() {
+        localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi));
+        await sendToBackend('saveAkreditasi', dbAkreditasi);
+        showToast("Berkas Sertifikat Akreditasi berhasil disimpan!");
+    }
+
     // --- UI & NAVIGATION HELPERS ---
     function toggleSidebar() {
         document.getElementById('sidebar').classList.toggle('open');
@@ -1463,6 +1599,7 @@
         document.getElementById('nav' + t.replace('menu', '')).classList.add('active');
         if (t === 'menuInfra') renderNetworksTable();
         if (t === 'menuBerkasPDM') renderBerkasPDMTable();
+        if (t === 'menuAkreditasi') renderAkreditasiTable();
         if (window.innerWidth <= 992) {
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('sidebarOverlay').classList.remove('active');
