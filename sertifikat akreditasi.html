@@ -24,7 +24,6 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
 
-        /* Kunci tinggi viewport agar seluruh area atas tetap solid saat daftar card di-scroll */
         html, body {
             background: var(--bg-light);
             color: var(--text-dark);
@@ -59,12 +58,15 @@
         }
         .btn-back:hover { background: var(--primary); color: #ffffff; }
 
-        /* --- HERO (SOLID, TIDAK IKUT TERGULIR) --- */
+        /* --- HERO (SOLID, DAPAT DISEMBUNYIKAN) --- */
         .page-hero {
             padding: 24px 5% 52px;
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: #ffffff; text-align: center;
             flex-shrink: 0;
+            max-height: 200px;
+            overflow: hidden;
+            transition: max-height 0.32s ease, padding 0.32s ease, opacity 0.25s ease;
         }
         .page-hero h1 { font-size: clamp(1.35rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 6px; line-height: 1.2; }
         .page-hero p { max-width: 650px; margin: 0 auto; opacity: 0.92; font-size: clamp(0.8rem, 1.3vw, 0.95rem); }
@@ -81,6 +83,7 @@
             z-index: 3;
             display: flex;
             flex-direction: column;
+            transition: margin 0.32s ease;
         }
 
         .card {
@@ -95,7 +98,7 @@
             overflow: hidden;
         }
 
-        /* --- BAGIAN ATAS KARTU (SOLID / TIDAK IKUT TERGULIR) --- */
+        /* --- BAGIAN ATAS KARTU (SOLID) --- */
         .card-fixed-top {
             flex-shrink: 0;
             padding: 20px 26px 14px;
@@ -103,6 +106,34 @@
             border-bottom: 1.5px solid var(--border-color);
             box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.07);
             z-index: 5;
+            transition: padding 0.3s ease;
+        }
+
+        .collapsible-top-area {
+            max-height: 360px;
+            opacity: 1;
+            overflow: hidden;
+            transition: max-height 0.32s ease, opacity 0.25s ease, margin 0.32s ease;
+        }
+
+        /* --- MODE RINGKAS / SEMBUNYIKAN INFO ATAS --- */
+        body.compact-mode .page-hero {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0;
+        }
+        body.compact-mode .container {
+            margin: 14px auto 14px;
+        }
+        body.compact-mode .card-fixed-top {
+            padding: 12px 26px;
+        }
+        body.compact-mode .collapsible-top-area {
+            max-height: 0;
+            opacity: 0;
+            margin: 0;
+            pointer-events: none;
         }
 
         .toolbar-top {
@@ -150,14 +181,59 @@
         .folder-chip.active i { color: var(--primary); }
         .folder-chip.active .f-count { background: var(--primary); color: #fff; }
 
-        /* --- BARIS BERKAS DOKUMEN + TOMBOL GRID --- */
+        /* --- BARIS BERKAS DOKUMEN + TOMBOL GRID + TOMBOL PANAH LIPAT/BUKA --- */
         .files-header {
-            display: flex; justify-content: space-between; align-items: center;
-            gap: 12px; flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
         }
         .files-header-left {
             display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
         }
+        .files-header-center {
+            display: flex; justify-content: center; align-items: center;
+        }
+        .files-controls-right {
+            display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap;
+        }
+
+        /* Tombol Panah Sembunyikan / Tampilkan Info Atas */
+        .btn-toggle-header {
+            background: #eef2ff;
+            color: var(--primary);
+            border: 1.5px solid #c7d2fe;
+            padding: 5px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 2px 6px rgba(45, 50, 138, 0.08);
+        }
+        .btn-toggle-header:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+        .btn-toggle-header i {
+            font-size: 0.85rem;
+            transition: transform 0.3s ease;
+        }
+        body.compact-mode .btn-toggle-header {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        body.compact-mode .btn-toggle-header i {
+            transform: rotate(180deg);
+        }
+
         .view-switcher {
             display: inline-flex; align-items: center; gap: 3px;
             background: #f1f5f9; padding: 3px; border-radius: 9px;
@@ -175,7 +251,6 @@
             box-shadow: 0 2px 6px rgba(45, 50, 138, 0.25);
         }
 
-        .files-controls-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .per-page-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
         .per-page-select {
             padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
@@ -298,9 +373,6 @@
             order: 2; flex: 1; flex-direction: column; align-items: flex-start;
             gap: 2px; padding: 0; min-width: 0;
         }
-        .docs-grid.view-list .doc-head-row {
-            display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0;
-        }
         .docs-grid.view-list .doc-desc-list {
             display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
         }
@@ -416,8 +488,10 @@
             .page-hero { padding: 14px 14px 36px; }
             .page-hero p { display: none; }
             .container { margin: -24px auto 10px; padding: 0 10px; }
+            body.compact-mode .container { margin: 10px auto 10px; }
             .card { border-radius: 16px; }
             .card-fixed-top { padding: 12px 14px 10px; }
+            body.compact-mode .card-fixed-top { padding: 10px 14px; }
             .toolbar-top { margin-bottom: 10px; gap: 8px; }
             .section-title { font-size: 0.98rem; }
             .search-box { max-width: 100%; }
@@ -430,6 +504,16 @@
             }
             .folders-grid::-webkit-scrollbar { display: none; }
             .folder-chip { flex-shrink: 0; padding: 6px 11px; font-size: 0.76rem; }
+
+            .files-header {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px;
+            }
+            .btn-toggle-header span { display: none; }
+            .btn-toggle-header { padding: 5px 12px; }
+            .files-count-info { display: none; }
 
             .card-scroll-body { padding: 12px 12px 16px; }
             .docs-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -477,21 +561,24 @@
         <div class="card">
             <!-- AREA SOLID (TIDAK IKUT TERGULIR) -->
             <div class="card-fixed-top">
-                <div class="toolbar-top">
-                    <h2 class="section-title"><i class="fas fa-award"></i> Dokumen Akreditasi UMKOE</h2>
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari nama SK, prodi, atau peringkat...">
+                <!-- BAGIAN YANG BISA DILIPAT / DISEMBUNYIKAN -->
+                <div class="collapsible-top-area">
+                    <div class="toolbar-top">
+                        <h2 class="section-title"><i class="fas fa-award"></i> Dokumen Akreditasi UMKOE</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari nama SK, prodi, atau peringkat...">
+                        </div>
                     </div>
+
+                    <div class="folder-label"><i class="fas fa-folder"></i> Folder Institusi & Program Studi</div>
+                    <div class="folders-grid" id="foldersGrid"></div>
                 </div>
 
-                <div class="folder-label"><i class="fas fa-folder"></i> Folder Institusi & Program Studi</div>
-                <div class="folders-grid" id="foldersGrid"></div>
-
+                <!-- BARIS KONTROL BERKAS + TOMBOL PANAH LIPAT/BUKA -->
                 <div class="files-header">
                     <div class="files-header-left">
                         <div class="folder-label" style="margin-bottom:0;"><i class="fas fa-file-pdf"></i> Berkas Dokumen</div>
-                        <!-- Tombol Grid Pengatur Tampilan Card -->
                         <div class="view-switcher" role="group" aria-label="Atur tampilan kartu">
                             <button type="button" class="view-btn active" id="btnViewGrid3" onclick="setViewMode('grid-3')" title="Grid Standar (3 Kolom)">
                                 <i class="fas fa-th-large"></i>
@@ -503,6 +590,13 @@
                                 <i class="fas fa-list"></i>
                             </button>
                         </div>
+                    </div>
+
+                    <div class="files-header-center">
+                        <button type="button" class="btn-toggle-header" id="btnToggleTop" onclick="toggleTopInfo()" title="Sembunyikan Info Atas agar kartu terlihat penuh">
+                            <i class="fas fa-chevron-up"></i>
+                            <span id="toggleTopLabel">Sembunyikan Info</span>
+                        </button>
                     </div>
 
                     <div class="files-controls-right">
@@ -581,6 +675,20 @@
         function escapeHtml(str) {
             if (str === undefined || str === null) return "";
             return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+
+        // --- TOGGLE SEMBUNYIKAN / TAMPILKAN INFO ATAS ---
+        function toggleTopInfo() {
+            const isCompact = document.body.classList.toggle('compact-mode');
+            const btn = document.getElementById('btnToggleTop');
+            const label = document.getElementById('toggleTopLabel');
+            if (isCompact) {
+                label.textContent = 'Tampilkan Info';
+                btn.title = 'Tampilkan kembali judul dan daftar folder';
+            } else {
+                label.textContent = 'Sembunyikan Info';
+                btn.title = 'Sembunyikan Info Atas agar kartu terlihat penuh';
+            }
         }
 
         function setViewMode(mode) {
