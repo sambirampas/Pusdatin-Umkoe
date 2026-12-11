@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sertifikat & SK Akreditasi - PUSDATIN UMK</title>
+    <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1PIQb-v4vNSdTQMKLbOejmIp8ttSKpyag&sz=w32">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d328a;
+            --primary-dark: #1a1d5c;
+            --secondary: #5d5fef;
+            --bg-light: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --pdf-red: #ea4335;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        html, body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; width: 100%; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 12px 5%; background: #ffffff; position: fixed; width: 100%; top: 0; left: 0;
+            min-height: 68px; z-index: 1000; border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        }
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; flex: 1; }
+        .logo-box { background: #eef2ff; padding: 7px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .logo-box img { height: 38px; width: auto; display: block; }
+        .logo-text { min-width: 0; }
+        .logo-text span { display: block; font-size: 0.68rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.9px; line-height: 1.1; margin-bottom: 2px; }
+        .logo-text b { display: block; font-size: 1.08rem; color: var(--primary); font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .btn-back {
+            text-decoration: none; color: var(--primary); font-weight: 700; font-size: 0.85rem;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 9px 15px; border-radius: 9px; background: #eef2ff;
+            transition: var(--transition); white-space: nowrap; flex-shrink: 0;
+        }
+        .btn-back:hover { background: var(--primary); color: #ffffff; }
+
+        /* --- HERO --- */
+        .page-hero {
+            padding: 116px 5% 74px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff; text-align: center;
+        }
+        .page-hero h1 { font-size: clamp(1.55rem, 3.8vw, 2.55rem); font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+        .page-hero p { max-width: 650px; margin: 0 auto; opacity: 0.92; font-size: clamp(0.88rem, 1.5vw, 1.02rem); }
+
+        /* --- CONTAINER & MAIN CARD --- */
+        .container { max-width: 1280px; margin: -40px auto 70px; padding: 0 20px; position: relative; z-index: 3; }
+        .card {
+            background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color);
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05); padding: 28px; margin-bottom: 24px;
+        }
+
+        /* --- TOOLBAR PENCARIAN & FILTER --- */
+        .toolbar-top {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            gap: 14px; margin-bottom: 22px;
+        }
+        .section-title { font-size: 1.2rem; color: var(--primary); display: flex; align-items: center; gap: 10px; font-weight: 800; }
+        .search-box { position: relative; width: 100%; max-width: 360px; }
+        .search-box input {
+            width: 100%; padding: 11px 16px 11px 42px; border: 1.5px solid #cbd5e1;
+            border-radius: 12px; font-size: 0.88rem; outline: none; transition: var(--transition);
+            color: var(--text-dark); background: #f8fafc;
+        }
+        .search-box input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(45, 50, 138, 0.1); }
+        .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- FOLDER STRIP (GAYA GOOGLE DRIVE) --- */
+        .folder-label {
+            font-size: 0.76rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 0.7px; margin-bottom: 10px; display: flex; align-items: center; gap: 7px;
+        }
+        .folders-grid {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px;
+            padding-bottom: 22px; border-bottom: 1px solid var(--border-color);
+        }
+        .folder-chip {
+            display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px;
+            background: #f1f5f9; border: 1.5px solid transparent; border-radius: 12px;
+            color: #334155; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+            transition: var(--transition); user-select: none;
+        }
+        .folder-chip i { color: #475569; font-size: 1rem; transition: var(--transition); }
+        .folder-chip .f-count {
+            background: rgba(15, 23, 42, 0.08); color: #475569; font-size: 0.72rem;
+            padding: 1px 7px; border-radius: 12px; font-weight: 700;
+        }
+        .folder-chip:hover { background: #e2e8f0; color: var(--text-dark); }
+        .folder-chip.active {
+            background: #eef2ff; border-color: var(--primary); color: var(--primary);
+            box-shadow: 0 4px 12px rgba(45, 50, 138, 0.12);
+        }
+        .folder-chip.active i { color: var(--primary); }
+        .folder-chip.active .f-count { background: var(--primary); color: #fff; }
+
+        /* --- GRID KARTU DOKUMEN (GAYA GOOGLE DRIVE) --- */
+        .files-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; gap: 10px; flex-wrap: wrap;
+        }
+        .files-count-info { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 18px;
+        }
+        .doc-card {
+            background: #f8fafc; border: 1.5px solid var(--border-color); border-radius: 14px;
+            overflow: hidden; cursor: pointer; transition: var(--transition);
+            display: flex; flex-direction: column; padding: 10px;
+        }
+        .doc-card:hover {
+            background: #ffffff; border-color: var(--primary); transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(45, 50, 138, 0.12);
+        }
+        .doc-card-head {
+            display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px;
+            min-width: 0;
+        }
+        .doc-type-icon {
+            width: 24px; height: 24px; border-radius: 6px; background: #fee2e2;
+            color: var(--pdf-red); display: flex; align-items: center; justify-content: center;
+            font-size: 0.78rem; flex-shrink: 0;
+        }
+        .doc-type-icon.img { background: #e0f2fe; color: #0284c7; }
+        .doc-type-icon.folder { background: #fef3c7; color: #d97706; }
+
+        .doc-title {
+            font-size: 0.84rem; font-weight: 700; color: var(--text-dark);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1;
+        }
+
+        .doc-thumb-wrap {
+            width: 100%; height: 170px; background: #ffffff; border-radius: 10px;
+            border: 1px solid #e2e8f0; overflow: hidden; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .doc-thumb-wrap img {
+            width: 100%; height: 100%; object-fit: cover; object-position: top center;
+            display: block; transition: transform 0.3s ease;
+        }
+        .doc-card:hover .doc-thumb-wrap img { transform: scale(1.03); }
+
+        .doc-thumb-fallback {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 8px; color: var(--text-muted); padding: 16px; text-align: center;
+        }
+        .doc-thumb-fallback i { font-size: 2.4rem; color: #cbd5e1; }
+        .doc-thumb-fallback span { font-size: 0.76rem; font-weight: 600; }
+
+        .doc-hover-overlay {
+            position: absolute; inset: 0; background: rgba(15, 23, 42, 0.42);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: var(--transition);
+        }
+        .doc-card:hover .doc-hover-overlay { opacity: 1; }
+        .doc-hover-pill {
+            background: #ffffff; color: var(--primary); font-size: 0.76rem; font-weight: 800;
+            padding: 7px 14px; border-radius: 25px; display: inline-flex; align-items: center; gap: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        }
+
+        .doc-card-foot {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            padding: 10px 4px 2px; flex-wrap: wrap;
+        }
+        .badge-prodi {
+            font-size: 0.7rem; font-weight: 700; color: var(--primary); background: #eef2ff;
+            padding: 3px 9px; border-radius: 6px; max-width: 65%; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis;
+        }
+        .badge-rank {
+            font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+            background: #dcfce7; color: #15803d; white-space: nowrap;
+        }
+        .badge-rank.sk { background: #e0f2fe; color: #0369a1; }
+
+        .empty-state {
+            grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: #94a3b8;
+        }
+        .empty-state i { font-size: 2.8rem; margin-bottom: 10px; color: #cbd5e1; display: block; }
+
+        /* --- MODAL PREVIEW BESAR --- */
+        .preview-modal {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px); z-index: 3000; align-items: center; justify-content: center;
+            padding: 16px; opacity: 0; transition: opacity 0.22s ease;
+        }
+        .preview-modal.show { display: flex; opacity: 1; }
+        .preview-modal-card {
+            background: #fff; width: 100%; max-width: 900px; max-height: 92vh;
+            border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35); animation: modalPop 0.25s ease;
+        }
+        @keyframes modalPop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .preview-modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        }
+        .preview-modal-header h3 { font-size: 1.02rem; font-weight: 800; line-height: 1.3; }
+        .preview-modal-header p { font-size: 0.78rem; opacity: 0.88; margin-top: 2px; }
+        .btn-close-modal {
+            background: rgba(255, 255, 255, 0.18); border: none; color: #fff; width: 34px; height: 34px;
+            border-radius: 50%; cursor: pointer; font-size: 1rem; flex-shrink: 0; transition: var(--transition);
+        }
+        .btn-close-modal:hover { background: rgba(255, 255, 255, 0.32); transform: rotate(90deg); }
+
+        .preview-modal-body {
+            flex: 1; background: #e2e8f0; overflow: auto; display: flex;
+            align-items: center; justify-content: center; min-height: 360px; max-height: 68vh; padding: 12px;
+        }
+        .preview-modal-body img {
+            max-width: 100%; max-height: 64vh; object-fit: contain; border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18); background: #fff;
+        }
+        .preview-modal-body iframe {
+            width: 100%; height: 64vh; border: none; border-radius: 10px; background: #fff;
+        }
+        .preview-placeholder {
+            text-align: center; padding: 36px 20px; color: #475569; background: #fff;
+            border-radius: 12px; max-width: 420px; width: 100%;
+        }
+        .preview-placeholder i { font-size: 3rem; color: var(--primary); margin-bottom: 12px; display: block; }
+
+        .preview-modal-footer {
+            padding: 14px 22px; background: #f8fafc; border-top: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .modal-meta-info { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
+        .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-modal-download {
+            background: var(--success); color: #fff; text-decoration: none; padding: 10px 20px;
+            border-radius: 10px; font-size: 0.86rem; font-weight: 700; display: inline-flex;
+            align-items: center; gap: 8px; transition: var(--transition);
+        }
+        .btn-modal-download:hover { background: #059669; transform: translateY(-1px); }
+        .btn-modal-open {
+            background: #eef2ff; color: var(--primary); text-decoration: none; padding: 10px 16px;
+            border-radius: 10px; font-size: 0.85rem; font-weight: 700; display: inline-flex;
+            align-items: center; gap: 7px; transition: var(--transition);
+        }
+        .btn-modal-open:hover { background: var(--primary); color: #fff; }
+
+        /* ================= RESPONSIVE MOBILE (HP) ================= */
+        @media (max-width: 768px) {
+            header { padding: 10px 14px; min-height: 60px; gap: 10px; }
+            .logo-box { padding: 6px; border-radius: 10px; }
+            .logo-box img { height: 32px; }
+            .logo-container { gap: 10px; }
+            .logo-text span { font-size: 0.6rem; }
+            .logo-text b { font-size: 0.88rem; }
+            .btn-back { width: 38px; height: 38px; padding: 0; border-radius: 9px; font-size: 0.95rem; }
+            .btn-back span { display: none; }
+
+            .page-hero { padding: 92px 16px 56px; }
+            .container { margin: -30px auto 48px; padding: 0 12px; }
+            .card { padding: 18px 14px; border-radius: 16px; }
+            .section-title { font-size: 1.05rem; }
+            .search-box { max-width: 100%; }
+            .search-box input { font-size: 16px; }
+
+            .folders-grid {
+                flex-wrap: nowrap; overflow-x: auto; padding-bottom: 14px; margin-bottom: 18px;
+                -webkit-overflow-scrolling: touch; scrollbar-width: none;
+            }
+            .folders-grid::-webkit-scrollbar { display: none; }
+            .folder-chip { flex-shrink: 0; padding: 8px 13px; font-size: 0.8rem; }
+
+            .docs-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .doc-card { padding: 8px; border-radius: 12px; }
+            .doc-thumb-wrap { height: 120px; }
+            .doc-title { font-size: 0.78rem; }
+            .doc-type-icon { width: 20px; height: 20px; font-size: 0.68rem; }
+            .badge-prodi, .badge-rank { font-size: 0.65rem; padding: 2px 7px; }
+
+            .preview-modal-footer { flex-direction: column; align-items: stretch; }
+            .modal-actions { width: 100%; }
+            .btn-modal-download, .btn-modal-open { flex: 1; justify-content: center; }
+        }
+        @media (max-width: 340px) { .docs-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <div class="logo-box"><img src="https://umkoe.ac.id/wp-content/uploads/2025/07/Logo-UMKOE-Warna-1.png" alt="Logo UMK"></div>
+            <div class="logo-text"><span>PUSDATIN</span><b>Universitas Muhammadiyah Kupang</b></div>
+        </a>
+        <a href="index.html" class="btn-back" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+            <i class="fas fa-arrow-left"></i> <span>Kembali ke Beranda</span>
+        </a>
+    </header>
+
+    <section class="page-hero">
+        <h1>Sertifikat & SK Akreditasi</h1>
+        <p>Arsip resmi Sertifikat dan SK Akreditasi Perguruan Tinggi serta Program Studi Universitas Muhammadiyah Kupang</p>
+    </section>
+
+    <div class="container">
+        <div class="card">
+            <div class="toolbar-top">
+                <h2 class="section-title"><i class="fas fa-award"></i> Dokumen Akreditasi UMKOE</h2>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" oninput="renderDocs()" placeholder="Cari nama SK, prodi, atau peringkat...">
+                </div>
+            </div>
+
+            <!-- Baris Folder Kategori / Program Studi -->
+            <div class="folder-label"><i class="fas fa-folder"></i> Folder Institusi & Program Studi</div>
+            <div class="folders-grid" id="foldersGrid"></div>
+
+            <!-- Daftar Kartu Preview Dokumen -->
+            <div class="files-header">
+                <div class="folder-label" style="margin-bottom:0;"><i class="fas fa-file-pdf"></i> Berkas Dokumen</div>
+                <div class="files-count-info" id="filesCountInfo">Menampilkan 0 berkas</div>
+            </div>
+            <div class="docs-grid" id="docsGrid">
+                <div class="empty-state"><i class="fas fa-spinner fa-spin"></i> Memuat berkas akreditasi...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PREVIEW BESAR & DOWNLOAD -->
+    <div class="preview-modal" id="previewModal" onclick="if(event.target.id==='previewModal') closePreviewModal()">
+        <div class="preview-modal-card">
+            <div class="preview-modal-header">
+                <div>
+                    <h3 id="modalTitle">Preview Dokumen</h3>
+                    <p id="modalSub">Program Studi • Peringkat</p>
+                </div>
+                <button class="btn-close-modal" onclick="closePreviewModal()" title="Tutup"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="preview-modal-body" id="modalPreviewBody"></div>
+            <div class="preview-modal-footer">
+                <div class="modal-meta-info" id="modalNote">Klik Download untuk mengunduh berkas resmi.</div>
+                <div class="modal-actions">
+                    <a href="#" id="modalOpenLink" target="_blank" rel="noopener" class="btn-modal-open"><i class="fas fa-external-link-alt"></i> Buka di Drive</a>
+                    <a href="#" id="modalDownloadBtn" class="btn-modal-download"><i class="fas fa-download"></i> Download Berkas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGz5YxurtaxYI5OmmgCqBniyqhvxNZ9ETDDftk0LyZzpc1YXtsJzy8JrRMicJEz1bm/exec";
+
+        // Data contoh awal (bisa langsung diganti/ditambah melalui Dashboard Admin -> Sertifikat Akreditasi)
+        const DEFAULT_AKREDITASI = [
+            { id: 1, nama: "SK BAN-PT Akreditasi Institusi UMKOE", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "Sertifikat Akreditasi Perguruan Tinggi Universitas Muhammadiyah Kupang", fileUrl: "" },
+            { id: 2, nama: "SK Akreditasi Prodi Antropologi Sosial", folder: "Antropologi", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 Antropologi Sosial", fileUrl: "" },
+            { id: 3, nama: "SK Akreditasi Prodi Ilmu Politik", folder: "Ilmu Politik", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 Ilmu Politik", fileUrl: "" },
+            { id: 4, nama: "SK Akreditasi Pendidikan Agama Islam", folder: "PAI", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 PAI", fileUrl: "" },
+            { id: 5, nama: "SK Akreditasi Pemanfaatan Sumber Daya Perikanan", folder: "PSP", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 PSP", fileUrl: "" },
+            { id: 6, nama: "SK Akreditasi Magister Sosiologi (S2)", folder: "Sosiologi S2", peringkat: "Baik", keterangan: "SK & Sertifikat Akreditasi S2 Sosiologi", fileUrl: "" }
+        ];
+
+        let allDocs = [];
+        let activeFolder = "ALL";
+
+        function escapeHtml(str) {
+            if (str === undefined || str === null) return "";
+            return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+
+        function parseDriveMeta(urlStr) {
+            const url = (urlStr || "").trim();
+            if (!url) return null;
+
+            const isFolder = url.includes('/folders/');
+            const m = !isFolder && (url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/));
+            const driveId = m ? m[1] : null;
+
+            if (driveId) {
+                return {
+                    type: 'drive',
+                    thumbUrl: `https://drive.google.com/thumbnail?id=${driveId}&sz=w500`,
+                    previewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+                    downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`,
+                    openUrl: url
+                };
+            }
+
+            if (/\.(jpe?g|png|webp|gif)(\?.*)?$/i.test(url)) {
+                return { type: 'image', thumbUrl: url, previewUrl: url, downloadUrl: url, openUrl: url };
+            }
+
+            if (/\.pdf(\?.*)?$/i.test(url)) {
+                return { type: 'pdf', thumbUrl: null, previewUrl: url, downloadUrl: url, openUrl: url };
+            }
+
+            return { type: isFolder ? 'folder' : 'link', thumbUrl: null, previewUrl: url, downloadUrl: url, openUrl: url };
+        }
+
+        async function loadAkreditasi() {
+            const localData = JSON.parse(localStorage.getItem('dbAkreditasi_UMK'));
+            allDocs = Array.isArray(localData) && localData.length > 0 ? localData : DEFAULT_AKREDITASI;
+            renderFolders();
+            renderDocs();
+
+            try {
+                const res = await fetch(SCRIPT_URL + "?ts=" + Date.now());
+                const result = await res.json();
+                if (Array.isArray(result.akreditasi) && result.akreditasi.length > 0) {
+                    allDocs = result.akreditasi;
+                    localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(allDocs));
+                    renderFolders();
+                    renderDocs();
+                }
+            } catch (e) {}
+        }
+
+        function renderFolders() {
+            const wrap = document.getElementById('foldersGrid');
+            const counts = {};
+            allDocs.forEach(d => {
+                const f = (d.folder || 'Umum').trim();
+                counts[f] = (counts[f] || 0) + 1;
+            });
+
+            const folderNames = Object.keys(counts).sort((a, b) => {
+                if (a.toLowerCase() === 'perguruan tinggi') return -1;
+                if (b.toLowerCase() === 'perguruan tinggi') return 1;
+                return a.localeCompare(b);
+            });
+
+            let html = `
+                <button class="folder-chip ${activeFolder === 'ALL' ? 'active' : ''}" onclick="selectFolder('ALL')">
+                    <i class="fas fa-layer-group"></i> Semua Berkas <span class="f-count">${allDocs.length}</span>
+                </button>`;
+
+            folderNames.forEach(name => {
+                const isAct = activeFolder === name ? 'active' : '';
+                const icon = name.toLowerCase() === 'perguruan tinggi' ? 'fa-university' : 'fa-folder';
+                html += `
+                    <button class="folder-chip ${isAct}" onclick="selectFolder('${escapeHtml(name).replace(/'/g, "\\'")}')">
+                        <i class="fas ${icon}"></i> ${escapeHtml(name)} <span class="f-count">${counts[name]}</span>
+                    </button>`;
+            });
+
+            wrap.innerHTML = html;
+        }
+
+        function selectFolder(folderName) {
+            activeFolder = folderName;
+            renderFolders();
+            renderDocs();
+        }
+
+        function renderDocs() {
+            const grid = document.getElementById('docsGrid');
+            const kw = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = allDocs.filter(item => {
+                const matchFolder = activeFolder === 'ALL' || (item.folder || 'Umum').trim() === activeFolder;
+                const matchKw = !kw ||
+                    (item.nama || '').toLowerCase().includes(kw) ||
+                    (item.folder || '').toLowerCase().includes(kw) ||
+                    (item.peringkat || '').toLowerCase().includes(kw) ||
+                    (item.keterangan || '').toLowerCase().includes(kw);
+                return matchFolder && matchKw;
+            });
+
+            document.getElementById('filesCountInfo').textContent = `Menampilkan ${filtered.length} berkas`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><i class="fas fa-folder-open"></i> Belum ada berkas akreditasi yang cocok dengan pencarian Anda.</div>`;
+                return;
+            }
+
+            grid.innerHTML = '';
+            filtered.forEach(item => {
+                const meta = parseDriveMeta(item.fileUrl);
+                let iconClass = 'fa-file-pdf', typeWrapClass = '';
+                if (meta && meta.type === 'image') { iconClass = 'fa-file-image'; typeWrapClass = 'img'; }
+                else if (meta && meta.type === 'folder') { iconClass = 'fa-folder'; typeWrapClass = 'folder'; }
+
+                let thumbHtml = `<div class="doc-thumb-fallback"><i class="fas fa-file-pdf"></i><span>${meta ? 'Klik untuk Preview' : 'Link belum disematkan'}</span></div>`;
+                if (meta && meta.thumbUrl) {
+                    thumbHtml = `<img src="${escapeHtml(meta.thumbUrl)}" alt="${escapeHtml(item.nama)}" loading="lazy" onerror="this.outerHTML='<div class=\\'doc-thumb-fallback\\'><i class=\\'fas fa-file-pdf\\' style=\\'color:#ea4335;\\'></i><span>Klik untuk Preview</span></div>'">`;
+                } else if (meta && meta.type === 'folder') {
+                    thumbHtml = `<div class="doc-thumb-fallback"><i class="fas fa-folder-open" style="color:#f59e0b;"></i><span>Folder Google Drive</span></div>`;
+                }
+
+                const rankText = item.peringkat || 'SK Akreditasi';
+                const rankClass = rankText.toLowerCase().includes('sk') ? 'sk' : '';
+
+                grid.innerHTML += `
+                    <div class="doc-card" onclick="openDocModal(${item.id})">
+                        <div class="doc-card-head">
+                            <div class="doc-type-icon ${typeWrapClass}"><i class="fas ${iconClass}"></i></div>
+                            <div class="doc-title" title="${escapeHtml(item.nama)}">${escapeHtml(item.nama)}</div>
+                        </div>
+                        <div class="doc-thumb-wrap">
+                            ${thumbHtml}
+                            <div class="doc-hover-overlay">
+                                <span class="doc-hover-pill"><i class="fas fa-eye"></i> Preview & Unduh</span>
+                            </div>
+                        </div>
+                        <div class="doc-card-foot">
+                            <span class="badge-prodi" title="${escapeHtml(item.folder || 'Umum')}">${escapeHtml(item.folder || 'Umum')}</span>
+                            <span class="badge-rank ${rankClass}">${escapeHtml(rankText)}</span>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function openDocModal(id) {
+            const item = allDocs.find(d => d.id === id);
+            if (!item) return;
+
+            const meta = parseDriveMeta(item.fileUrl);
+            document.getElementById('modalTitle').textContent = item.nama || 'Dokumen Akreditasi';
+            document.getElementById('modalSub').textContent = `${item.folder || 'Umum'} • ${item.peringkat || 'Akreditasi'}`;
+            document.getElementById('modalNote').textContent = item.keterangan || 'Klik tombol Download untuk menyimpan berkas akreditasi.';
+
+            const body = document.getElementById('modalPreviewBody');
+            const openBtn = document.getElementById('modalOpenLink');
+            const dlBtn = document.getElementById('modalDownloadBtn');
+
+            if (!meta) {
+                body.innerHTML = `<div class="preview-placeholder"><i class="fas fa-clock"></i><h4 style="margin-bottom:6px;">Berkas Belum Tersedia</h4><p style="font-size:0.85rem;">Admin PUSDATIN belum menyematkan link file untuk dokumen ini.</p></div>`;
+                openBtn.style.display = 'none';
+                dlBtn.style.display = 'none';
+            } else {
+                openBtn.style.display = 'inline-flex';
+                dlBtn.style.display = 'inline-flex';
+                openBtn.href = meta.openUrl;
+                dlBtn.href = meta.downloadUrl;
+                dlBtn.setAttribute('target', '_blank');
+                dlBtn.setAttribute('rel', 'noopener');
+
+                if (meta.type === 'image') {
+                    body.innerHTML = `<img src="${escapeHtml(meta.previewUrl)}" alt="${escapeHtml(item.nama)}">`;
+                } else if (meta.type === 'drive' || meta.type === 'pdf') {
+                    body.innerHTML = `<iframe src="${escapeHtml(meta.previewUrl)}" allow="autoplay"></iframe>`;
+                } else if (meta.type === 'folder') {
+                    body.innerHTML = `<div class="preview-placeholder"><i class="fas fa-folder-open" style="color:#f59e0b;"></i><h4 style="margin-bottom:6px;">Folder Google Drive</h4><p style="font-size:0.85rem;">Tautan ini berupa folder. Klik <b>Buka di Drive</b> untuk melihat seluruh berkas di dalamnya.</p></div>`;
+                    dlBtn.style.display = 'none';
+                } else {
+                    body.innerHTML = `<div class="preview-placeholder"><i class="fas fa-file-download"></i><h4 style="margin-bottom:6px;">${escapeHtml(item.nama)}</h4><p style="font-size:0.85rem;">Klik tombol di bawah untuk membuka atau mengunduh berkas.</p></div>`;
+                }
+            }
+
+            document.getElementById('previewModal').classList.add('show');
+        }
+
+        function closePreviewModal() {
+            document.getElementById('previewModal').classList.remove('show');
+            document.getElementById('modalPreviewBody').innerHTML = '';
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closePreviewModal();
+        });
+
+        window.addEventListener('load', loadAkreditasi);
+    </script>
+</body>
+</html>
