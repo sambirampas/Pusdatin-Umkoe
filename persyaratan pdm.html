@@ -9,103 +9,51 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #2d328a;
-            --primary-dark: #1a1d5c;
-            --secondary: #5d5fef;
-            --bg-light: #f1f5f9;
-            --text-dark: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
+            --primary: #2d328a; --primary-dark: #1a1d5c; --secondary: #5d5fef;
+            --bg-light: #f1f5f9; --text-dark: #0f172a; --text-muted: #64748b;
+            --border-color: #e2e8f0; --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
             --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
         html, body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; width: 100%; }
 
-        /* --- HEADER (Selaras dengan Portal PUSDATIN) --- */
-        header {
-            display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            padding: 12px 5%; background: #ffffff; position: fixed; width: 100%; top: 0; left: 0;
-            min-height: 68px; z-index: 1000; border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-        }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 5%; background: #ffffff; position: fixed; width: 100%; top: 0; left: 0; min-height: 68px; z-index: 1000; border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04); }
         .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; flex: 1; }
         .logo-box { background: #eef2ff; padding: 7px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .logo-box img { height: 38px; width: auto; display: block; }
         .logo-text { min-width: 0; }
         .logo-text span { display: block; font-size: 0.68rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.9px; line-height: 1.1; margin-bottom: 2px; }
         .logo-text b { display: block; font-size: 1.08rem; color: var(--primary); font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .btn-back {
-            text-decoration: none; color: var(--primary); font-weight: 700; font-size: 0.85rem;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 9px 15px; border-radius: 9px; background: #eef2ff;
-            transition: var(--transition); white-space: nowrap; flex-shrink: 0;
-        }
+        .btn-back { text-decoration: none; color: var(--primary); font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 15px; border-radius: 9px; background: #eef2ff; transition: var(--transition); white-space: nowrap; flex-shrink: 0; }
         .btn-back:hover { background: var(--primary); color: #ffffff; }
 
-        /* --- HERO --- */
-        .page-hero {
-            padding: 118px 5% 74px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white; text-align: center; position: relative;
-        }
+        .page-hero { padding: 118px 5% 74px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; text-align: center; position: relative; }
         .page-hero h1 { font-size: clamp(1.6rem, 3.8vw, 2.6rem); font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
         .page-hero p { max-width: 640px; margin: 0 auto; opacity: 0.92; font-size: clamp(0.88rem, 1.5vw, 1.04rem); }
 
-        /* --- LAYOUT --- */
         .container { max-width: 1200px; margin: -40px auto 70px; padding: 0 20px; position: relative; z-index: 3; }
-        .card {
-            background: #ffffff; border-radius: 20px; border: 1px solid var(--border-color);
-            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05); padding: 30px; margin-bottom: 24px;
-        }
+        .card { background: #ffffff; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05); padding: 30px; margin-bottom: 24px; }
         .section-title { font-size: 1.22rem; color: var(--primary); display: flex; align-items: center; gap: 10px; font-weight: 800; }
 
-        .info-banner {
-            background: #eff6ff; border-left: 4px solid var(--primary); padding: 14px 18px;
-            border-radius: 10px; font-size: 0.86rem; color: #1e3a8a; margin-bottom: 22px;
-            display: flex; align-items: flex-start; gap: 12px;
-        }
+        .info-banner { background: #eff6ff; border-left: 4px solid var(--primary); padding: 14px 18px; border-radius: 10px; font-size: 0.86rem; color: #1e3a8a; margin-bottom: 22px; display: flex; align-items: flex-start; gap: 12px; }
         .info-banner i { margin-top: 3px; font-size: 1.05rem; color: var(--primary); }
 
-        /* --- CONTROLS --- */
         .header-with-btn { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
         .controls-wrapper { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
         .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-        .filter-select {
-            padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; outline: none;
-            color: var(--text-dark); background: #f8fafc; font-weight: 600; font-size: 0.86rem; cursor: pointer;
-        }
+        .filter-select { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; outline: none; color: var(--text-dark); background: #f8fafc; font-weight: 600; font-size: 0.86rem; cursor: pointer; }
         .filter-select:focus { border-color: var(--primary); background: #fff; }
-
         .search-box { position: relative; width: 100%; max-width: 340px; }
-        .search-box input {
-            width: 100%; padding: 11px 14px 11px 40px; border: 1px solid #cbd5e1;
-            border-radius: 10px; font-size: 0.88rem; outline: none; transition: var(--transition);
-            color: var(--text-dark); background: #f8fafc;
-        }
+        .search-box input { width: 100%; padding: 11px 14px 11px 40px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.88rem; outline: none; transition: var(--transition); color: var(--text-dark); background: #f8fafc; }
         .search-box input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(45, 50, 138, 0.1); }
         .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
-
-        .btn-print {
-            background: var(--primary); color: white; border: none; padding: 10px 18px;
-            border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);
-        }
+        .btn-print { background: var(--primary); color: white; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
         .btn-print:hover { background: var(--secondary); transform: translateY(-2px); }
 
-        /* --- TABLE --- */
         .table-responsive { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-color); }
-        table { width: 100%; border-collapse: collapse; min-width: 860px; background: #fff; }
-        th {
-            background: #f8fafc; padding: 14px 15px; text-align: left; font-size: 0.78rem;
-            color: var(--primary); font-weight: 700; border-bottom: 1.5px solid var(--border-color);
-            text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap;
-        }
+        table { width: 100%; border-collapse: collapse; min-width: 900px; background: #fff; }
+        th { background: #f8fafc; padding: 14px 15px; text-align: left; font-size: 0.78rem; color: var(--primary); font-weight: 700; border-bottom: 1.5px solid var(--border-color); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
         td { padding: 14px 15px; border-bottom: 1px solid #f1f5f9; font-size: 0.87rem; color: #334155; vertical-align: middle; }
         tbody tr:hover { background: #f8fafc; }
 
@@ -114,32 +62,59 @@
         .badge-opsional { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
         .badge-kat { background: #eef2ff; color: var(--primary); border: 1px solid #c7d2fe; }
 
-        .btn-file {
-            display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
-            border-radius: 8px; background: var(--success); color: #fff; text-decoration: none;
-            font-size: 0.78rem; font-weight: 700; transition: var(--transition); white-space: nowrap;
-        }
-        .btn-file:hover { background: #059669; transform: translateY(-1px); }
-        .btn-file-none { font-size: 0.78rem; color: #94a3b8; font-style: italic; }
+        .preview-cell { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+        .mini-preview-card { width: 112px; height: 74px; border-radius: 10px; overflow: hidden; border: 1.5px solid #cbd5e1; background: #f8fafc; position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06); }
+        .mini-preview-card:hover { transform: translateY(-2px) scale(1.03); border-color: var(--primary); box-shadow: 0 6px 14px rgba(45, 50, 138, 0.16); }
+        .mini-preview-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .mini-preview-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--primary); font-size: 0.68rem; font-weight: 700; padding: 6px; text-align: center; }
+        .mini-preview-fallback i { font-size: 1.45rem; }
+        .mini-preview-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; gap: 4px; opacity: 0; transition: var(--transition); }
+        .mini-preview-card:hover .mini-preview-overlay { opacity: 1; }
 
+        .btn-file-link { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 7px; background: #eef2ff; color: var(--primary); text-decoration: none; font-size: 0.74rem; font-weight: 700; transition: var(--transition); white-space: nowrap; }
+        .btn-file-link:hover { background: var(--primary); color: #fff; }
+        .btn-file-none { font-size: 0.78rem; color: #94a3b8; font-style: italic; }
         .text-center { text-align: center; }
 
-        /* --- PAGINATION --- */
-        .pagination-container {
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-            gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-color);
-        }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 16px; }
+        .doc-gallery-card { background: #fff; border: 1.5px solid var(--border-color); border-radius: 14px; overflow: hidden; cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+        .doc-gallery-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 12px 24px rgba(45, 50, 138, 0.12); }
+        .doc-gallery-thumb { height: 135px; background: #f1f5f9; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border-color); }
+        .doc-gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .doc-gallery-thumb .zoom-pill { position: absolute; bottom: 8px; right: 8px; background: rgba(15, 23, 42, 0.72); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px; }
+        .doc-gallery-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+        .doc-gallery-title { font-size: 0.88rem; font-weight: 800; color: var(--text-dark); line-height: 1.3; }
+        .doc-gallery-meta { font-size: 0.74rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+
+        .pagination-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-color); }
         .pagination-controls { display: flex; align-items: center; gap: 10px; }
-        .pagination-container button {
-            background: #fff; color: var(--primary); border: 1px solid #cbd5e1;
-            padding: 8px 15px; border-radius: 9px; font-weight: 700; font-size: 0.83rem;
-            cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
-        }
+        .pagination-container button { background: #fff; color: var(--primary); border: 1px solid #cbd5e1; padding: 8px 15px; border-radius: 9px; font-weight: 700; font-size: 0.83rem; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px; }
         .pagination-container button:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
         .pagination-container button:disabled { opacity: 0.4; cursor: not-allowed; }
         #pageInfo { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
 
-        /* ================= RESPONSIVE MOBILE (HP) ================= */
+        .preview-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(5px); z-index: 3000; align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity 0.22s ease; }
+        .preview-modal.show { display: flex; opacity: 1; }
+        .preview-modal-card { background: #fff; width: 100%; max-width: 860px; max-height: 92vh; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35); animation: modalPop 0.25s ease; }
+        @keyframes modalPop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .preview-modal-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .preview-modal-header h3 { font-size: 1.02rem; font-weight: 800; line-height: 1.3; }
+        .preview-modal-header p { font-size: 0.76rem; opacity: 0.88; margin-top: 2px; }
+        .btn-close-modal { background: rgba(255, 255, 255, 0.18); border: none; color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem; flex-shrink: 0; transition: var(--transition); }
+        .btn-close-modal:hover { background: rgba(255, 255, 255, 0.32); transform: rotate(90deg); }
+        .preview-modal-body { flex: 1; background: #e2e8f0; overflow: auto; display: flex; align-items: center; justify-content: center; min-height: 320px; max-height: 64vh; padding: 14px; }
+        .preview-modal-body img { max-width: 100%; max-height: 60vh; object-fit: contain; border-radius: 10px; box-shadow: 0 8px 25px rgba(0,0,0,0.18); background: #fff; }
+        .preview-modal-body iframe { width: 100%; height: 60vh; border: none; border-radius: 10px; background: #fff; }
+        .preview-modal-placeholder { text-align: center; padding: 36px 20px; color: #475569; background: #fff; border-radius: 12px; max-width: 420px; width: 100%; }
+        .preview-modal-placeholder i { font-size: 3rem; color: var(--primary); margin-bottom: 12px; display: block; }
+        .preview-modal-footer { padding: 14px 22px; background: #f8fafc; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .modal-note { font-size: 0.8rem; color: var(--text-muted); max-width: 420px; }
+        .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-modal-download { background: var(--success); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
+        .btn-modal-download:hover { background: #059669; transform: translateY(-1px); }
+        .btn-modal-open { background: #eef2ff; color: var(--primary); text-decoration: none; padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; transition: var(--transition); }
+        .btn-modal-open:hover { background: var(--primary); color: #fff; }
+
         @media (max-width: 768px) {
             header { padding: 10px 14px; min-height: 60px; gap: 10px; }
             .logo-box { padding: 6px; border-radius: 10px; }
@@ -149,48 +124,41 @@
             .logo-text b { font-size: 0.88rem; }
             .btn-back { width: 38px; height: 38px; padding: 0; border-radius: 9px; font-size: 0.95rem; }
             .btn-back span { display: none; }
-
             .page-hero { padding: 92px 16px 56px; }
             .container { margin: -30px auto 48px; padding: 0 12px; }
             .card { padding: 18px 14px; border-radius: 16px; }
             .section-title { font-size: 1.05rem; }
             .btn-print { padding: 8px 13px; font-size: 0.78rem; }
-
             .controls-wrapper { flex-direction: column; align-items: stretch; gap: 10px; }
             .filter-group { width: 100%; }
             .filter-select { flex: 1; }
             .search-box { max-width: 100%; }
             .search-box input { font-size: 16px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .doc-gallery-thumb { height: 105px; }
+            .doc-gallery-body { padding: 10px; }
+            .doc-gallery-title { font-size: 0.8rem; }
 
-            /* Transformasi Tabel ke Card View di HP */
             .table-responsive { border: none; overflow: visible; border-radius: 0; }
             table, thead, tbody, th, td, tr { display: block; min-width: 0; }
             thead { display: none; }
-            tbody tr {
-                background: #ffffff; border: 1px solid var(--border-color);
-                border-radius: 12px; padding: 14px; margin-bottom: 12px;
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            }
-            tbody td {
-                display: flex; justify-content: space-between; align-items: center; gap: 12px;
-                padding: 7px 0; border-bottom: 1px dashed #e2e8f0;
-                text-align: right; font-size: 0.84rem;
-            }
+            tbody tr { background: #ffffff; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+            tbody td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px dashed #e2e8f0; text-align: right; font-size: 0.84rem; }
             tbody td:last-child { border-bottom: none; padding-bottom: 0; }
-            tbody td::before {
-                content: attr(data-label); font-weight: 700; color: var(--text-muted);
-                font-size: 0.72rem; text-transform: uppercase; text-align: left; flex-shrink: 0;
-            }
+            tbody td::before { content: attr(data-label); font-weight: 700; color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; text-align: left; flex-shrink: 0; }
             tbody td.col-empty { display: block; text-align: center; border: none; padding: 24px 10px; }
             tbody td.col-empty::before { display: none; }
             .text-center { text-align: right; }
-
+            .preview-cell { align-items: flex-end; }
             .pagination-container { justify-content: center; flex-direction: column; gap: 10px; text-align: center; }
+            .preview-modal-footer { flex-direction: column; align-items: stretch; }
+            .modal-actions { width: 100%; }
+            .btn-modal-download, .btn-modal-open { flex: 1; justify-content: center; }
         }
 
         @media print {
             body { background: #fff; }
-            header, .page-hero, .btn-back, .btn-print, .controls-wrapper, .pagination-container, .info-banner { display: none !important; }
+            header, .page-hero, .btn-back, .btn-print, .controls-wrapper, .pagination-container, .info-banner, #gallerySection, .preview-modal { display: none !important; }
             .container { margin: 0; padding: 0; max-width: 100%; }
             .card { box-shadow: none; border: none; padding: 0; }
             .table-responsive { border: none; overflow: visible; }
@@ -213,34 +181,35 @@
 
     <section class="page-hero">
         <h1>Berkas Persyaratan PDM</h1>
-        <p>Daftar dokumen resmi dan format berkas untuk Pemutakhiran Data Mandiri (PDM) Mahasiswa Universitas Muhammadiyah Kupang</p>
+        <p>Daftar dokumen resmi, pratinjau berkas, dan panduan untuk Pemutakhiran Data Mandiri (PDM) Mahasiswa Universitas Muhammadiyah Kupang</p>
     </section>
 
     <div class="container">
+        <div class="card" id="gallerySection" style="display:none;">
+            <div class="header-with-btn" style="margin-bottom:6px;">
+                <h2 class="section-title"><i class="fas fa-images"></i> Preview Contoh & Template Berkas</h2>
+                <span style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Klik kartu untuk memperbesar & mengunduh</span>
+            </div>
+            <div class="gallery-grid" id="berkasGalleryGrid"></div>
+        </div>
+
         <div class="card" id="tabel-pdm">
             <div class="header-with-btn">
                 <h2 class="section-title"><i class="fas fa-file-alt"></i> Daftar Berkas & Panduan PDM</h2>
                 <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Cetak Daftar</button>
             </div>
-
             <div class="info-banner">
                 <i class="fas fa-info-circle"></i>
                 <div>Pastikan seluruh berkas hasil scan terbaca jelas (tidak buram/terpotong). Jika ukuran file PDF melebihi batas, gunakan layanan <a href="pdf compres split.html" style="color:var(--primary); font-weight:700;">Kompres File PDF</a> sebelum mengunggah.</div>
             </div>
-
             <div class="controls-wrapper">
                 <div class="filter-group">
                     <select id="filterKategori" class="filter-select" onchange="filterData()">
-                        <option value="ALL">Semua Kategori</option>
-                        <option value="Umum">Umum (Semua PDM)</option>
-                        <option value="PDM Nama">PDM Nama</option>
-                        <option value="PDM NIM">PDM NIM</option>
-                        <option value="Template">Template / Formulir</option>
+                        <option value="ALL">Semua Kategori</option><option value="Umum">Umum (Semua PDM)</option>
+                        <option value="PDM Nama">PDM Nama</option><option value="PDM NIM">PDM NIM</option><option value="Template">Template / Formulir</option>
                     </select>
                     <select id="lengthSelect" class="filter-select" onchange="changeLength()">
-                        <option value="10">10 data</option>
-                        <option value="25">25 data</option>
-                        <option value="50">50 data</option>
+                        <option value="10">10 data</option><option value="25">25 data</option><option value="50">50 data</option>
                     </select>
                 </div>
                 <div class="search-box">
@@ -253,18 +222,12 @@
                 <table>
                     <thead>
                         <tr>
-                            <th class="text-center" style="width: 55px;">No</th>
-                            <th>Nama Berkas / Dokumen</th>
-                            <th>Kategori</th>
-                            <th class="text-center">Sifat</th>
-                            <th>Format & Ukuran</th>
-                            <th>Keterangan</th>
-                            <th class="text-center">Unduh / Lihat</th>
+                            <th class="text-center" style="width:55px;">No</th><th>Nama Berkas / Dokumen</th><th>Kategori</th>
+                            <th class="text-center">Sifat</th><th>Format & Ukuran</th><th>Keterangan</th>
+                            <th class="text-center" style="width:150px;">Preview & Link</th>
                         </tr>
                     </thead>
-                    <tbody id="tbodyBerkas">
-                        <tr><td colspan="7" class="col-empty" style="text-align:center; padding:35px;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas persyaratan...</td></tr>
-                    </tbody>
+                    <tbody id="tbodyBerkas"><tr><td colspan="7" class="col-empty" style="text-align:center; padding:35px;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas persyaratan...</td></tr></tbody>
                 </table>
             </div>
 
@@ -278,8 +241,25 @@
         </div>
     </div>
 
+    <div class="preview-modal" id="previewModal" onclick="if(event.target.id==='previewModal') closePreviewModal()">
+        <div class="preview-modal-card">
+            <div class="preview-modal-header">
+                <div><h3 id="modalTitle">Preview Berkas</h3><p id="modalSub">Kategori & Format</p></div>
+                <button class="btn-close-modal" onclick="closePreviewModal()" title="Tutup"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="preview-modal-body" id="modalPreviewBody"></div>
+            <div class="preview-modal-footer">
+                <div class="modal-note" id="modalNote"></div>
+                <div class="modal-actions">
+                    <a href="#" id="modalOpenLink" target="_blank" rel="noopener" class="btn-modal-open"><i class="fas fa-external-link-alt"></i> Buka Link</a>
+                    <a href="#" id="modalDownloadBtn" class="btn-modal-download"><i class="fas fa-download"></i> Download Berkas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGz5YxurtaxYI5OmmgCqBniyqhvxNZ9ETDDftk0LyZzpc1YXtsJzy8JrRMicJEz1bm/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl_3eSaAA6rdKlv5HLM_3wG0ov8fVLneqX7k_arWka0BhZ6Pz1uTC5WYaKFohTQx6ncg/exec";
 
         const DEFAULT_BERKAS_PDM = [
             { id: 1, nama: "Scan Kartu Tanda Penduduk (KTP)", kategori: "Umum", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Hasil scan asli/berwarna, NIK dan nama harus terlihat jelas.", fileName: "", fileUrl: "" },
@@ -289,63 +269,97 @@
             { id: 5, nama: "Folder Panduan & Template Berkas PDM", kategori: "Template", sifat: "Opsional", format: "Google Drive", keterangan: "Kumpulan contoh berkas dan formulir resmi dari PUSDATIN.", fileName: "Buka Folder Drive", fileUrl: "https://drive.google.com/drive/folders/1mBCK6mzDBl3CpZZgyVY8QwAvkaScIXnr?usp=sharing" }
         ];
 
-        let allBerkas = [];
-        let filteredData = [];
-        let currentPage = 1;
-        let recordsPerPage = 10;
+        let allBerkas = [], filteredData = [], currentPage = 1, recordsPerPage = 10;
 
-        function escapeHtml(str) {
-            if (str === undefined || str === null) return "";
-            return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        function escapeHtml(str) { return (str === undefined || str === null) ? "" : String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+        function parseFileMeta(item) {
+            const url = (item.fileUrl || "").trim();
+            if (!url) return null;
+            const isFolder = url.includes('/folders/');
+            const driveMatch = !isFolder && (url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/));
+            const driveId = driveMatch ? driveMatch[1] : null;
+
+            if (driveId) {
+                return {
+                    type: 'drive',
+                    thumbUrl: `https://drive.google.com/thumbnail?id=${driveId}&sz=w400`,
+                    largePreviewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+                    downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`,
+                    openUrl: url, isDataUrl: false
+                };
+            }
+            if (url.startsWith('data:image/') || /\.(jpe?g|png|webp|gif|bmp)(\?.*)?$/i.test(url)) {
+                return { type: 'image', thumbUrl: url, largePreviewUrl: url, downloadUrl: url, openUrl: url, isDataUrl: url.startsWith('data:') };
+            }
+            if (url.startsWith('data:application/pdf') || /\.pdf(\?.*)?$/i.test(url)) {
+                return { type: 'pdf', thumbUrl: null, largePreviewUrl: url, downloadUrl: url, openUrl: url, isDataUrl: url.startsWith('data:') };
+            }
+            return { type: isFolder ? 'folder' : 'link', thumbUrl: null, largePreviewUrl: url, downloadUrl: url, openUrl: url, isDataUrl: url.startsWith('data:') };
+        }
+
+        function buildThumbMarkup(meta, itemName) {
+            if (meta.thumbUrl) return `<img src="${escapeHtml(meta.thumbUrl)}" alt="${escapeHtml(itemName)}" onerror="this.outerHTML='<div class=\\'mini-preview-fallback\\'><i class=\\'fas fa-file-alt\\'></i><span>Lihat Berkas</span></div>'">`;
+            if (meta.type === 'pdf') return `<div class="mini-preview-fallback"><i class="fas fa-file-pdf" style="color:#ef4444;"></i><span>Dokumen PDF</span></div>`;
+            if (meta.type === 'folder') return `<div class="mini-preview-fallback"><i class="fas fa-folder-open" style="color:#f59e0b;"></i><span>Folder Drive</span></div>`;
+            return `<div class="mini-preview-fallback"><i class="fas fa-file-alt" style="color:var(--primary);"></i><span>Lampiran File</span></div>`;
         }
 
         async function loadBerkas() {
-            // 1. Cek data lokal dulu agar tampil instan
             const localData = JSON.parse(localStorage.getItem('dbBerkasPDM_UMK'));
             allBerkas = Array.isArray(localData) && localData.length > 0 ? localData : DEFAULT_BERKAS_PDM;
             filterData();
 
-            // 2. Sinkronkan dari Google Apps Script (jika backend sudah menyediakan key 'berkas_pdm')
             try {
-                const res = await fetch(SCRIPT_URL + "?ts=" + Date.now());
+                const res = await fetch(SCRIPT_URL + "?type=cms&ts=" + Date.now());
                 const result = await res.json();
                 if (Array.isArray(result.berkas_pdm) && result.berkas_pdm.length > 0) {
                     allBerkas = result.berkas_pdm;
                     localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(allBerkas));
                     filterData();
                 }
-            } catch (e) { /* Gunakan data lokal/default jika offline */ }
+            } catch (e) {}
         }
 
-        function changeLength() {
-            recordsPerPage = parseInt(document.getElementById('lengthSelect').value, 10) || 10;
-            currentPage = 1;
-            renderTable();
-        }
+        function changeLength() { recordsPerPage = parseInt(document.getElementById('lengthSelect').value, 10) || 10; currentPage = 1; renderTable(); }
 
         function filterData() {
             const kw = document.getElementById('searchInput').value.toLowerCase().trim();
             const kat = document.getElementById('filterKategori').value;
             filteredData = allBerkas.filter(item => {
                 const matchKat = kat === 'ALL' || (item.kategori || '').toLowerCase() === kat.toLowerCase();
-                const matchKw = !kw ||
-                    (item.nama || '').toLowerCase().includes(kw) ||
-                    (item.keterangan || '').toLowerCase().includes(kw) ||
-                    (item.kategori || '').toLowerCase().includes(kw);
+                const matchKw = !kw || (item.nama || '').toLowerCase().includes(kw) || (item.keterangan || '').toLowerCase().includes(kw) || (item.kategori || '').toLowerCase().includes(kw);
                 return matchKat && matchKw;
             });
             currentPage = 1;
+            renderGallery();
             renderTable();
+        }
+
+        function renderGallery() {
+            const section = document.getElementById('gallerySection'), grid = document.getElementById('berkasGalleryGrid');
+            const withFiles = filteredData.filter(item => item.fileUrl && item.fileUrl.trim() !== "");
+            if (withFiles.length === 0) { section.style.display = 'none'; return; }
+            section.style.display = 'block';
+            grid.innerHTML = '';
+            withFiles.forEach(item => {
+                const meta = parseFileMeta(item);
+                grid.innerHTML += `
+                    <div class="doc-gallery-card" onclick="openPreviewById(${item.id})">
+                        <div class="doc-gallery-thumb">${buildThumbMarkup(meta, item.nama)}<span class="zoom-pill"><i class="fas fa-search-plus"></i> Preview</span></div>
+                        <div class="doc-gallery-body">
+                            <div class="doc-gallery-title">${escapeHtml(item.nama)}</div>
+                            <div class="doc-gallery-meta"><span>${escapeHtml(item.kategori || 'Umum')}</span><span style="color:var(--primary); font-weight:700;">Klik & Unduh</span></div>
+                        </div>
+                    </div>`;
+            });
         }
 
         function renderTable() {
             const tbody = document.getElementById('tbodyBerkas');
-            const totalItems = filteredData.length;
-            const totalPages = Math.ceil(totalItems / recordsPerPage) || 1;
+            const totalItems = filteredData.length, totalPages = Math.ceil(totalItems / recordsPerPage) || 1;
             if (currentPage > totalPages) currentPage = totalPages;
-
-            const startIdx = (currentPage - 1) * recordsPerPage;
-            const endIdx = Math.min(startIdx + recordsPerPage, totalItems);
+            const startIdx = (currentPage - 1) * recordsPerPage, endIdx = Math.min(startIdx + recordsPerPage, totalItems);
             const items = filteredData.slice(startIdx, endIdx);
 
             tbody.innerHTML = '';
@@ -354,40 +368,57 @@
             } else {
                 items.forEach((item, idx) => {
                     const sifatClass = item.sifat === 'Wajib' ? 'badge-wajib' : 'badge-opsional';
-                    let fileAction = `<span class="btn-file-none">Tidak ada lampiran</span>`;
-                    if (item.fileUrl) {
-                        const isDataUrl = item.fileUrl.startsWith('data:');
-                        const dlAttr = isDataUrl ? `download="${escapeHtml(item.fileName || item.nama)}"` : `target="_blank" rel="noopener"`;
-                        const icon = isDataUrl ? 'fa-download' : 'fa-external-link-alt';
-                        const label = isDataUrl ? 'Unduh Berkas' : (item.fileName || 'Lihat / Unduh');
-                        fileAction = `<a href="${escapeHtml(item.fileUrl)}" ${dlAttr} class="btn-file"><i class="fas ${icon}"></i> ${escapeHtml(label)}</a>`;
+                    const meta = parseFileMeta(item);
+                    let fileAction = `<span class="btn-file-none">Belum ada lampiran</span>`;
+                    if (meta) {
+                        const dlAttr = meta.isDataUrl ? `download="${escapeHtml(item.fileName || item.nama)}"` : `target="_blank" rel="noopener"`;
+                        fileAction = `<div class="preview-cell"><div class="mini-preview-card" onclick="openPreviewById(${item.id})" title="Klik untuk melihat versi besar">${buildThumbMarkup(meta, item.nama)}<div class="mini-preview-overlay"><i class="fas fa-search-plus"></i> Perbesar</div></div><a href="${escapeHtml(meta.openUrl)}" ${dlAttr} class="btn-file-link"><i class="fas fa-external-link-alt"></i> Buka Link</a></div>`;
                     }
-
-                    tbody.innerHTML += `
-                        <tr>
-                            <td data-label="No" class="text-center" style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
-                            <td data-label="Nama Berkas"><strong style="color:var(--text-dark);">${escapeHtml(item.nama)}</strong></td>
-                            <td data-label="Kategori"><span class="badge badge-kat">${escapeHtml(item.kategori || 'Umum')}</span></td>
-                            <td data-label="Sifat" class="text-center"><span class="badge ${sifatClass}">${escapeHtml(item.sifat || 'Wajib')}</span></td>
-                            <td data-label="Format">${escapeHtml(item.format || '-')}</td>
-                            <td data-label="Keterangan" style="font-size:0.83rem;">${escapeHtml(item.keterangan || '-')}</td>
-                            <td data-label="Berkas" class="text-center">${fileAction}</td>
-                        </tr>`;
+                    tbody.innerHTML += `<tr>
+                        <td data-label="No" class="text-center" style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
+                        <td data-label="Nama Berkas"><strong style="color:var(--text-dark);">${escapeHtml(item.nama)}</strong></td>
+                        <td data-label="Kategori"><span class="badge badge-kat">${escapeHtml(item.kategori || 'Umum')}</span></td>
+                        <td data-label="Sifat" class="text-center"><span class="badge ${sifatClass}">${escapeHtml(item.sifat || 'Wajib')}</span></td>
+                        <td data-label="Format">${escapeHtml(item.format || '-')}</td>
+                        <td data-label="Keterangan" style="font-size:0.83rem;">${escapeHtml(item.keterangan || '-')}</td>
+                        <td data-label="Preview & Link" class="text-center">${fileAction}</td>
+                    </tr>`;
                 });
             }
 
-            document.getElementById('pageInfo').innerText = totalItems === 0
-                ? 'Menampilkan 0 data'
-                : `Menampilkan ${startIdx + 1} - ${endIdx} dari ${totalItems} berkas (Hal ${currentPage}/${totalPages})`;
+            document.getElementById('pageInfo').innerText = totalItems === 0 ? 'Menampilkan 0 data' : `Menampilkan ${startIdx + 1} - ${endIdx} dari ${totalItems} berkas (Hal ${currentPage}/${totalPages})`;
             document.getElementById('prevBtn').disabled = currentPage === 1;
             document.getElementById('nextBtn').disabled = currentPage === totalPages;
         }
 
-        function changePage(dir) {
-            currentPage += dir;
-            renderTable();
-            document.getElementById('tabel-pdm').scrollIntoView({ behavior: 'smooth' });
+        function openPreviewById(id) {
+            const item = allBerkas.find(b => b.id === id); if (!item) return;
+            const meta = parseFileMeta(item); if (!meta) return;
+
+            document.getElementById('modalTitle').textContent = item.nama || 'Preview Berkas';
+            document.getElementById('modalSub').textContent = `${item.kategori || 'Umum'} • ${item.format || '-'}`;
+            document.getElementById('modalNote').textContent = item.keterangan || 'Klik tombol Download untuk menyimpan berkas ke perangkat Anda.';
+
+            const body = document.getElementById('modalPreviewBody');
+            if (meta.type === 'image') body.innerHTML = `<img src="${escapeHtml(meta.largePreviewUrl)}" alt="${escapeHtml(item.nama)}">`;
+            else if (meta.type === 'drive' || meta.type === 'pdf') body.innerHTML = `<iframe src="${escapeHtml(meta.largePreviewUrl)}" allow="autoplay"></iframe>`;
+            else if (meta.type === 'folder') body.innerHTML = `<div class="preview-modal-placeholder"><i class="fas fa-folder-open" style="color:#f59e0b;"></i><h4 style="margin-bottom:6px; color:var(--text-dark);">Folder Google Drive</h4><p style="font-size:0.85rem;">Tautan ini berupa folder. Klik tombol <b>Buka Link</b> di bawah untuk melihat seluruh isi folder.</p></div>`;
+            else body.innerHTML = `<div class="preview-modal-placeholder"><i class="fas fa-file-download"></i><h4 style="margin-bottom:6px; color:var(--text-dark);">${escapeHtml(item.nama)}</h4><p style="font-size:0.85rem;">Klik tombol di bawah untuk membuka atau mengunduh berkas.</p></div>`;
+
+            const openBtn = document.getElementById('modalOpenLink'), dlBtn = document.getElementById('modalDownloadBtn');
+            if (meta.isDataUrl) {
+                openBtn.style.display = 'none';
+                dlBtn.href = meta.downloadUrl; dlBtn.setAttribute('download', item.fileName || item.nama || 'berkas-pdm'); dlBtn.removeAttribute('target');
+            } else {
+                openBtn.style.display = 'inline-flex'; openBtn.href = meta.openUrl;
+                dlBtn.href = meta.downloadUrl; dlBtn.setAttribute('target', '_blank'); dlBtn.setAttribute('rel', 'noopener'); dlBtn.removeAttribute('download');
+            }
+            document.getElementById('previewModal').classList.add('show');
         }
+
+        function closePreviewModal() { document.getElementById('previewModal').classList.remove('show'); document.getElementById('modalPreviewBody').innerHTML = ''; }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closePreviewModal(); });
+        function changePage(dir) { currentPage += dir; renderTable(); document.getElementById('tabel-pdm').scrollIntoView({ behavior: 'smooth' }); }
 
         window.addEventListener('load', loadBerkas);
     </script>
