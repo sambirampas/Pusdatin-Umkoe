@@ -655,7 +655,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGz5YxurtaxYI5OmmgCqBniyqhvxNZ9ETDDftk0LyZzpc1YXtsJzy8JrRMicJEz1bm/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl_3eSaAA6rdKlv5HLM_3wG0ov8fVLneqX7k_arWka0BhZ6Pz1uTC5WYaKFohTQx6ncg/exec";
 
         const DEFAULT_AKREDITASI = [
             { id: 1, nama: "SK BAN-PT Akreditasi Institusi UMKOE", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "Sertifikat Akreditasi Perguruan Tinggi Universitas Muhammadiyah Kupang", fileUrl: "" },
@@ -741,7 +741,7 @@
             renderDocs();
 
             try {
-                const res = await fetch(SCRIPT_URL + "?ts=" + Date.now());
+                const res = await fetch(SCRIPT_URL + "?type=cms&ts=" + Date.now());
                 const result = await res.json();
                 if (Array.isArray(result.akreditasi) && result.akreditasi.length > 0) {
                     allDocs = result.akreditasi;
