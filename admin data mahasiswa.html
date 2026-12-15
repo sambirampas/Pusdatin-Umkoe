@@ -23,12 +23,7 @@
         body { background-color: var(--bg-body); color: var(--text-dark); height: 100vh; overflow: hidden; display: flex; }
 
         /* --- LOGIN PAGE --- */
-        #loginPage {
-            position: fixed; inset: 0;
-            background: linear-gradient(135deg, rgba(45, 50, 138, 0.88), rgba(15, 23, 42, 0.85)),
-                        url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80') center/cover;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; padding: 20px;
-        }
+        #loginPage { position: fixed; inset: 0; background: linear-gradient(135deg, rgba(45, 50, 138, 0.88), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; padding: 20px; }
         .login-box { background: rgba(255, 255, 255, 0.98); padding: 40px 36px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); text-align: center; position: relative; z-index: 2; }
         .login-logo { width: 64px; height: 64px; margin: 0 auto 14px; background: #eef2ff; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.8rem; }
         .login-header h2 { color: var(--text-dark); font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
@@ -58,6 +53,12 @@
         .sidebar-menu a:hover { background: var(--sidebar-hover); color: #fff; }
         .sidebar-menu a.active { background: var(--primary); color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(45, 50, 138, 0.35); }
         .sidebar-menu i { width: 20px; text-align: center; font-size: 0.95rem; }
+
+        /* --- BADGE NOTIFIKASI SURAT DI SIDEBAR --- */
+        .sidebar-notif-badge { margin-left: auto; background: #ef4444; color: #ffffff; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.45); animation: notifPulse 2s infinite; }
+        .sidebar-notif-badge i { width: auto !important; font-size: 0.72rem !important; }
+        @keyframes notifPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
         .main-wrapper { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
 
         /* --- TOPBAR --- */
@@ -160,54 +161,39 @@
         .net-info-hint { background: #eff6ff; border-left: 4px solid var(--primary); padding: 12px 14px; font-size: 0.82rem; color: #334155; border-radius: 6px; margin-bottom: 14px; }
         .net-info-hint b { color: var(--primary); }
 
-        /* --- MODAL CEK & DOWNLOAD BERKAS MASUK PDM --- */
+        /* --- STATUS & MODAL BERKAS MASUK PDM --- */
         .badge-tipe { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
         .badge-satuan { background: #eef2ff; color: var(--primary); }
         .badge-link { background: #ecfeff; color: #0e7490; }
         .badge-zip { background: #fef3c7; color: #b45309; }
 
-        .pdm-modal-overlay {
-            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(4px); z-index: 9500; align-items: center; justify-content: center; padding: 16px;
-        }
+        tr.row-belum-proses { background: #fffbeb; }
+        tr.row-belum-proses:hover { background: #fef3c7 !important; }
+        tr.row-sudah-proses { background: #ffffff; opacity: 0.82; }
+        tr.row-sudah-proses:hover { opacity: 1; }
+
+        .btn-status-belum { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 11px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
+        .btn-status-belum:hover { background: #dc2626; color: #fff; }
+        .btn-status-sudah { background: #ecfdf5; color: #059669; border: 1px solid #6ee7b7; padding: 6px 11px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
+        .btn-status-sudah:hover { background: #059669; color: #fff; }
+
+        .pdm-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); z-index: 9500; align-items: center; justify-content: center; padding: 16px; }
         .pdm-modal-overlay.show { display: flex; }
-        .pdm-modal-box {
-            background: #fff; width: 100%; max-width: 720px; max-height: 88vh; border-radius: 16px;
-            overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
-        }
-        .pdm-modal-head {
-            background: linear-gradient(135deg, var(--primary), #1a1d5c); color: #fff;
-            padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-        }
+        .pdm-modal-box { background: #fff; width: 100%; max-width: 720px; max-height: 88vh; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+        .pdm-modal-head { background: linear-gradient(135deg, var(--primary), #1a1d5c); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .pdm-modal-head h3 { font-size: 1rem; font-weight: 800; }
         .pdm-modal-head p { font-size: 0.78rem; opacity: 0.88; margin-top: 2px; }
-        .pdm-modal-close {
-            background: rgba(255,255,255,0.18); border: none; color: #fff; width: 34px; height: 34px;
-            border-radius: 50%; cursor: pointer; font-size: 1rem;
-        }
+        .pdm-modal-close { background: rgba(255,255,255,0.18); border: none; color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
         .pdm-modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; background: #f8fafc; }
-        .pdm-file-row {
-            display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            background: #fff; border: 1px solid var(--border-color); border-radius: 10px;
-            padding: 12px 14px; margin-bottom: 10px; flex-wrap: wrap;
-        }
+        .pdm-file-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; flex-wrap: wrap; }
         .pdm-file-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
         .pdm-file-info i { font-size: 1.35rem; color: #ef4444; flex-shrink: 0; }
         .pdm-file-name { font-weight: 700; font-size: 0.86rem; color: var(--text-dark); word-break: break-all; }
         .pdm-file-size { font-size: 0.74rem; color: var(--text-muted); }
         .pdm-file-actions { display: flex; gap: 8px; flex-shrink: 0; }
-        .btn-mini-preview {
-            background: #eef2ff; color: var(--primary); padding: 6px 12px; border-radius: 7px;
-            font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-        }
-        .btn-mini-download {
-            background: var(--btn-teal); color: #fff; padding: 6px 12px; border-radius: 7px;
-            font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-        }
-        .pdm-modal-foot {
-            padding: 12px 20px; background: #fff; border-top: 1px solid var(--border-color);
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-        }
+        .btn-mini-preview { background: #eef2ff; color: var(--primary); padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-mini-download { background: var(--btn-teal); color: #fff; padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+        .pdm-modal-foot { padding: 12px 20px; background: #fff; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
         #toast { visibility: hidden; min-width: 260px; background-color: var(--btn-teal); color: #fff; text-align: center; border-radius: 10px; padding: 13px 20px; position: fixed; z-index: 9999; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
         #toast.show { visibility: visible; animation: fadein 0.3s, fadeout 0.4s 2.4s; }
@@ -215,20 +201,8 @@
         @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
 
         @media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 992px) {
-            .btn-menu-toggle { display: inline-flex; }
-            .sidebar { position: fixed; left: -275px; top: 0; bottom: 0; box-shadow: 4px 0 25px rgba(0,0,0,0.2); }
-            .sidebar.open { left: 0; }
-            .form-row { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 640px) {
-            .content-section { padding: 16px; }
-            .stats-grid { grid-template-columns: 1fr; }
-            .topbar { padding: 10px 16px; }
-            .topbar-right span { display: none; }
-            .search-wrap input, .filter-item, .toolbar-group { width: 100%; }
-            .pagination-bar { justify-content: center; text-align: center; }
-        }
+        @media (max-width: 992px) { .btn-menu-toggle { display: inline-flex; } .sidebar { position: fixed; left: -275px; top: 0; bottom: 0; box-shadow: 4px 0 25px rgba(0,0,0,0.2); } .sidebar.open { left: 0; } .form-row { grid-template-columns: 1fr; } }
+        @media (max-width: 640px) { .content-section { padding: 16px; } .stats-grid { grid-template-columns: 1fr; } .topbar { padding: 10px 16px; } .topbar-right span { display: none; } .search-wrap input, .filter-item, .toolbar-group { width: 100%; } .pagination-bar { justify-content: center; text-align: center; } }
     </style>
 </head>
 <body>
@@ -258,7 +232,15 @@
             </div>
             <ul class="sidebar-menu">
                 <li onclick="switchMenu('menuDataMahasiswa')"><a href="javascript:void(0)" id="navDataMahasiswa" class="active"><i class="fas fa-database"></i> Data Mahasiswa</a></li>
-                <li onclick="switchMenu('menuBerkasMasuk')"><a href="javascript:void(0)" id="navBerkasMasuk"><i class="fas fa-inbox"></i> Berkas Masuk PDM</a></li>
+                <li onclick="switchMenu('menuBerkasMasuk')">
+                    <a href="javascript:void(0)" id="navBerkasMasuk">
+                        <i class="fas fa-inbox"></i>
+                        <span style="flex:1;">Berkas Masuk PDM</span>
+                        <span id="pdmNotifBadge" class="sidebar-notif-badge" style="display:none;" title="Berkas PDM baru belum diproses">
+                            <i class="fas fa-envelope"></i> <span id="pdmNotifCount">0</span>
+                        </span>
+                    </a>
+                </li>
                 <li onclick="switchMenu('menuBerkasPDM')"><a href="javascript:void(0)" id="navBerkasPDM"><i class="fas fa-file-upload"></i> Berkas Persyaratan PDM</a></li>
                 <li onclick="switchMenu('menuAkreditasi')"><a href="javascript:void(0)" id="navAkreditasi"><i class="fas fa-award"></i> Sertifikat Akreditasi</a></li>
                 <li onclick="switchMenu('menuInfra')"><a href="javascript:void(0)" id="navInfra"><i class="fas fa-network-wired"></i> Info Infrastruktur</a></li>
@@ -352,7 +334,6 @@
                         <button class="btn-new" onclick="loadRekapBerkasMasuk(true)"><i class="fas fa-sync-alt"></i> Muat Ulang Data</button>
                     </div>
                 </div>
-
                 <div class="card">
                     <div class="card-header">
                         <span><i class="fas fa-inbox" style="color:var(--primary); margin-right:6px;"></i> Daftar Kiriman File Perubahan Data Mahasiswa (Nama / NIM)</span>
@@ -364,46 +345,38 @@
                                 <div class="filter-item">
                                     <label for="berkasMasukPerPage">Tampilkan</label>
                                     <select id="berkasMasukPerPage" class="filter-control" onchange="changeBerkasMasukPerPage()">
-                                        <option value="10" selected>10 data</option>
-                                        <option value="50">50 data</option>
-                                        <option value="100">100 data</option>
-                                        <option value="all">Tampilkan Semua</option>
+                                        <option value="10" selected>10 data</option><option value="50">50 data</option><option value="100">100 data</option><option value="all">Tampilkan Semua</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label for="filterStatusMasuk">Status Proses</label>
+                                    <select id="filterStatusMasuk" class="filter-control" onchange="filterBerkasMasuk()">
+                                        <option value="ALL">Semua Status</option><option value="Belum Diproses">Baru / Belum Diproses</option><option value="Sudah Diproses">Sudah Diproses</option>
                                     </select>
                                 </div>
                                 <div class="filter-item">
                                     <label for="filterTipeMasuk">Tipe Upload</label>
                                     <select id="filterTipeMasuk" class="filter-control" onchange="filterBerkasMasuk()">
-                                        <option value="ALL">Semua Tipe</option>
-                                        <option value="SATUAN">SATUAN</option>
-                                        <option value="LINK">LINK</option>
-                                        <option value="ZIP">ZIP</option>
+                                        <option value="ALL">Semua Tipe</option><option value="SATUAN">SATUAN</option><option value="LINK">LINK</option><option value="ZIP">ZIP</option>
                                     </select>
                                 </div>
                                 <div class="filter-item">
                                     <label for="searchBerkasMasuk">Cari Nama / NIM</label>
-                                    <div class="search-wrap">
-                                        <i class="fas fa-search"></i>
-                                        <input type="text" id="searchBerkasMasuk" class="filter-control" placeholder="Ketik Nama atau NIM..." oninput="filterBerkasMasuk()">
-                                    </div>
+                                    <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchBerkasMasuk" class="filter-control" placeholder="Ketik Nama atau NIM..." oninput="filterBerkasMasuk()"></div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="table-container">
-                            <table style="min-width: 960px;">
+                            <table style="min-width: 1050px;">
                                 <thead>
                                     <tr>
-                                        <th style="width:50px;">No</th>
-                                        <th style="width:16%;">Tanggal Kirim</th>
-                                        <th style="width:14%;">NIM</th>
-                                        <th style="width:26%;">Nama Mahasiswa</th>
-                                        <th style="width:10%; text-align:center;">Tipe</th>
-                                        <th style="width:30%; text-align:center;">Aksi Berkas</th>
+                                        <th style="width:45px;">No</th><th style="width:14%;">Tanggal Kirim</th><th style="width:12%;">NIM</th>
+                                        <th style="width:22%;">Nama Mahasiswa</th><th style="width:9%; text-align:center;">Tipe</th>
+                                        <th style="width:16%; text-align:center;">Status Proses</th><th style="width:24%; text-align:center;">Aksi Berkas</th>
                                     </tr>
                                 </thead>
-                                <tbody id="berkasMasukTableBody">
-                                    <tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas masuk...</td></tr>
-                                </tbody>
+                                <tbody id="berkasMasukTableBody"><tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas masuk...</td></tr></tbody>
                             </table>
                         </div>
 
@@ -434,9 +407,7 @@
                         <button class="btn-save-top" onclick="saveBerkasPDM()"><i class="fas fa-cloud-upload-alt"></i> Simpan Berkas PDM</button>
                     </div>
                     <div class="card-body">
-                        <div class="net-info-hint">
-                            <i class="fas fa-info-circle"></i> Tempelkan <b>link file Google Drive</b> (akses <i>Siapa saja yang memiliki link</i>) agar tampil di semua HP mahasiswa. Setelah selesai, klik <b>Simpan Berkas PDM</b>.
-                        </div>
+                        <div class="net-info-hint"><i class="fas fa-info-circle"></i> Tempelkan <b>link file Google Drive</b> (akses <i>Siapa saja yang memiliki link</i>) agar tampil di semua HP mahasiswa. Setelah selesai, klik <b>Simpan Berkas PDM</b>.</div>
                         <div class="table-container">
                             <table style="min-width: 1150px;">
                                 <thead>
@@ -468,16 +439,13 @@
                         <button class="btn-save-top" onclick="saveAkreditasi()"><i class="fas fa-cloud-upload-alt"></i> Simpan Berkas</button>
                     </div>
                     <div class="card-body">
-                        <div class="net-info-hint">
-                            <i class="fas fa-info-circle"></i> Tempelkan <b>Link File Google Drive</b> (contoh: <code>https://drive.google.com/file/d/.../view</code>) dengan akses <i>Siapa saja yang memiliki link</i> agar gambar pratinjau muncul otomatis di semua perangkat.
-                        </div>
+                        <div class="net-info-hint"><i class="fas fa-info-circle"></i> Tempelkan <b>Link File Google Drive</b> (contoh: <code>https://drive.google.com/file/d/.../view</code>) dengan akses <i>Siapa saja yang memiliki link</i> agar gambar pratinjau muncul otomatis di semua perangkat.</div>
                         <div class="table-toolbar" style="margin-bottom: 14px;">
                             <div class="toolbar-group">
                                 <div class="filter-item">
                                     <label for="akreditasiPerPageSelect">Tampilkan</label>
                                     <select id="akreditasiPerPageSelect" class="filter-control" onchange="changeAkreditasiPerPage()">
-                                        <option value="10" selected>10 data</option><option value="50">50 data</option>
-                                        <option value="100">100 data</option><option value="all">Tampilkan Semua</option>
+                                        <option value="10" selected>10 data</option><option value="50">50 data</option><option value="100">100 data</option><option value="all">Tampilkan Semua</option>
                                     </select>
                                 </div>
                                 <div class="filter-item">
@@ -651,10 +619,7 @@
     <div class="pdm-modal-overlay" id="pdmFilesModal" onclick="if(event.target.id==='pdmFilesModal') closePdmFilesModal()">
         <div class="pdm-modal-box">
             <div class="pdm-modal-head">
-                <div>
-                    <h3 id="pdmModalTitle">Berkas Mahasiswa</h3>
-                    <p id="pdmModalSub">NIM • Tanggal</p>
-                </div>
+                <div><h3 id="pdmModalTitle">Berkas Mahasiswa</h3><p id="pdmModalSub">NIM • Tanggal</p></div>
                 <button class="pdm-modal-close" onclick="closePdmFilesModal()"><i class="fas fa-times"></i></button>
             </div>
             <div class="pdm-modal-body" id="pdmModalBody"></div>
@@ -697,23 +662,18 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function getKetClass(val) {
-        if (val === 'Disetujui') return 'st-success';
-        if (val === 'Ditolak') return 'st-danger';
-        if (val === 'Diusulkan') return 'st-info';
-        if (val === 'Ditangguhkan') return 'st-warning';
-        return '';
-    }
+    function getKetClass(val) { return val === 'Disetujui' ? 'st-success' : (val === 'Ditolak' ? 'st-danger' : (val === 'Diusulkan' ? 'st-info' : (val === 'Ditangguhkan' ? 'st-warning' : ''))); }
     function getDocClass(val) { return val === 'Valid' ? 'st-success' : (val === 'Tidak valid' ? 'st-danger' : 'st-warning'); }
     function getStatusClass(val) { return val === 'Selesai' ? 'st-success' : 'st-warning'; }
+    function escapeAttr(str) { return (str === undefined || str === null) ? "" : String(str).replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+    // --- FILTER & TABEL MAHASISWA ---
     function getFilteredMahasiswa() {
-        const keyword = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+        const kw = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
         const startDate = document.getElementById("filterDateStart")?.value || "";
         const endDate = document.getElementById("filterDateEnd")?.value || "";
         return dbMahasiswa.filter(item => {
-            const matchText = !keyword || String(item.nama || "").toLowerCase().includes(keyword) || String(item.nim || "").toLowerCase().includes(keyword);
-            if (!matchText) return false;
+            if (kw && !String(item.nama || "").toLowerCase().includes(kw) && !String(item.nim || "").toLowerCase().includes(kw)) return false;
             if (startDate || endDate) {
                 const itemDate = normalizeDate(item.tgl);
                 if (!itemDate) return false;
@@ -726,8 +686,7 @@
     }
 
     function updateStats(dataList) {
-        const total = dataList.length;
-        const selesai = dataList.filter(i => i.status === 'Selesai').length;
+        const total = dataList.length, selesai = dataList.filter(i => i.status === 'Selesai').length;
         document.getElementById("statTotal").innerText = total;
         document.getElementById("statSelesai").innerText = selesai;
         document.getElementById("statBelum").innerText = total - selesai;
@@ -738,100 +697,77 @@
     function changeEntriesPerPage() { mhsPerPage = parseInt(document.getElementById("entriesPerPage").value, 10) || 10; currentMhsPage = 1; renderTable(); }
     function resetFilters() { document.getElementById("searchInput").value = ""; document.getElementById("filterDateStart").value = ""; document.getElementById("filterDateEnd").value = ""; currentMhsPage = 1; renderTable(); }
     function changeMhsPage(dir) { currentMhsPage += dir; renderTable(); }
-    function goToMhsPage(pageNum) { currentMhsPage = pageNum; renderTable(); }
+    function goToMhsPage(p) { currentMhsPage = p; renderTable(); }
 
     function renderTable() {
-        const tbody = document.getElementById("tableBody");
-        const filtered = getFilteredMahasiswa();
+        const tbody = document.getElementById("tableBody"), filtered = getFilteredMahasiswa();
         updateStats(filtered);
+        const startDate = document.getElementById("filterDateStart")?.value || "", endDate = document.getElementById("filterDateEnd")?.value || "";
+        document.getElementById("activeFilterBadge").innerHTML = (startDate && endDate) ? `<i class="fas fa-calendar-check"></i> Filter: ${startDate} s/d ${endDate}` : (startDate ? `<i class="fas fa-calendar-day"></i> Filter Tanggal: ${startDate}` : "");
 
-        const startDate = document.getElementById("filterDateStart")?.value || "";
-        const endDate = document.getElementById("filterDateEnd")?.value || "";
-        const badge = document.getElementById("activeFilterBadge");
-        badge.innerHTML = (startDate && endDate) ? `<i class="fas fa-calendar-check"></i> Filter: ${startDate} s/d ${endDate}` : (startDate ? `<i class="fas fa-calendar-day"></i> Filter Tanggal: ${startDate}` : "");
-
-        const totalItems = filtered.length;
-        const totalPages = Math.ceil(totalItems / mhsPerPage) || 1;
+        const totalItems = filtered.length, totalPages = Math.ceil(totalItems / mhsPerPage) || 1;
         if (currentMhsPage > totalPages) currentMhsPage = totalPages;
         if (currentMhsPage < 1) currentMhsPage = 1;
-
-        const startIdx = (currentMhsPage - 1) * mhsPerPage;
-        const endIdx = Math.min(startIdx + mhsPerPage, totalItems);
-        const pageItems = filtered.slice(startIdx, endIdx);
+        const startIdx = (currentMhsPage - 1) * mhsPerPage, endIdx = Math.min(startIdx + mhsPerPage, totalItems), pageItems = filtered.slice(startIdx, endIdx);
 
         tbody.innerHTML = "";
-        if (pageItems.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:32px; color:#64748b;"><i class="fas fa-folder-open" style="font-size:1.5rem; margin-bottom:8px; display:block; opacity:0.5;"></i> Tidak ada data mahasiswa yang cocok dengan pencarian atau filter tanggal.</td></tr>`;
+        if (!pageItems.length) {
+            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:32px; color:#64748b;">Tidak ada data mahasiswa yang cocok dengan pencarian atau filter tanggal.</td></tr>`;
         } else {
             pageItems.forEach((item, idx) => {
                 let catText = item.catatan || "", linkBtn = "";
                 if (catText.includes("[LINK BERKAS]: ")) {
-                    const urlParts = catText.split("[LINK BERKAS]: ");
-                    catText = urlParts[0].trim();
-                    linkBtn = `<a href="${escapeAttr(urlParts[1].trim())}" target="_blank" style="display:inline-flex; align-items:center; gap:5px; margin-top:5px; padding:4px 9px; font-size:0.74rem; font-weight:600; background:var(--primary); color:white; border-radius:6px; text-decoration:none;"><i class="fas fa-folder-open"></i> Buka File</a>`;
+                    const p = catText.split("[LINK BERKAS]: "); catText = p[0].trim();
+                    linkBtn = `<a href="${escapeAttr(p[1].trim())}" target="_blank" style="display:inline-flex; align-items:center; gap:5px; margin-top:5px; padding:4px 9px; font-size:0.74rem; font-weight:600; background:var(--primary); color:white; border-radius:6px; text-decoration:none;"><i class="fas fa-folder-open"></i> Buka File</a>`;
                 }
                 tbody.innerHTML += `<tr>
                     <td style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
                     <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateData(${item.id}, 'nama', this.value)"></td>
                     <td><input type="text" class="inline-input" value="${escapeAttr(item.nim)}" onchange="updateData(${item.id}, 'nim', this.value)"></td>
                     <td><select class="inline-select ${getKetClass(item.ket)}" onchange="updateData(${item.id}, 'ket', this.value)">
-                        <option value="Draft" ${item.ket==='Draft'?'selected':''}>Draft</option>
-                        <option value="Diusulkan" ${item.ket==='Diusulkan'?'selected':''}>Diusulkan</option>
-                        <option value="Disetujui" ${item.ket==='Disetujui'?'selected':''}>Disetujui</option>
-                        <option value="Ditolak" ${item.ket==='Ditolak'?'selected':''}>Ditolak</option>
+                        <option value="Draft" ${item.ket==='Draft'?'selected':''}>Draft</option><option value="Diusulkan" ${item.ket==='Diusulkan'?'selected':''}>Diusulkan</option>
+                        <option value="Disetujui" ${item.ket==='Disetujui'?'selected':''}>Disetujui</option><option value="Ditolak" ${item.ket==='Ditolak'?'selected':''}>Ditolak</option>
                         <option value="Ditangguhkan" ${item.ket==='Ditangguhkan'?'selected':''}>Ditangguhkan</option>
                     </select></td>
                     <td><select class="inline-select ${getDocClass(item.doc)}" onchange="updateData(${item.id}, 'doc', this.value)">
                         <option value="Dokumen belum diperiksa" ${item.doc==='Dokumen belum diperiksa'?'selected':''}>Belum Diperiksa</option>
-                        <option value="Valid" ${item.doc==='Valid'?'selected':''}>Valid</option>
-                        <option value="Tidak valid" ${item.doc==='Tidak valid'?'selected':''}>Tidak Valid</option>
+                        <option value="Valid" ${item.doc==='Valid'?'selected':''}>Valid</option><option value="Tidak valid" ${item.doc==='Tidak valid'?'selected':''}>Tidak Valid</option>
                     </select></td>
                     <td><input type="text" class="inline-input" value="${escapeAttr(catText)}" onchange="updateData(${item.id}, 'catatan', this.value)">${linkBtn}</td>
                     <td><input type="date" class="inline-date" value="${normalizeDate(item.tgl)}" onchange="updateData(${item.id}, 'tgl', this.value)"></td>
                     <td><select class="inline-select ${getStatusClass(item.status)}" onchange="updateData(${item.id}, 'status', this.value)">
-                        <option value="Belum selesai" ${item.status==='Belum selesai'?'selected':''}>Belum Selesai</option>
-                        <option value="Selesai" ${item.status==='Selesai'?'selected':''}>Selesai</option>
+                        <option value="Belum selesai" ${item.status==='Belum selesai'?'selected':''}>Belum Selesai</option><option value="Selesai" ${item.status==='Selesai'?'selected':''}>Selesai</option>
                     </select></td>
                     <td style="text-align:center;"><button class="btn-delete" onclick="deleteRow(${item.id})" title="Hapus Baris"><i class="fas fa-trash"></i></button></td>
                 </tr>`;
             });
         }
-
-        document.getElementById("mhsPageInfo").innerHTML = totalItems === 0 ? `Menampilkan <b>0</b> data` : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> data (Halaman ${currentMhsPage} / ${totalPages})`;
+        document.getElementById("mhsPageInfo").innerHTML = !totalItems ? `Menampilkan <b>0</b> data` : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> data (Halaman ${currentMhsPage} / ${totalPages})`;
         document.getElementById("mhsPrevBtn").disabled = currentMhsPage === 1;
         document.getElementById("mhsNextBtn").disabled = currentMhsPage === totalPages;
-
-        const pageNumbersEl = document.getElementById("mhsPageNumbers");
-        pageNumbersEl.innerHTML = "";
-        let startPage = Math.max(1, currentMhsPage - 2), endPage = Math.min(totalPages, startPage + 4);
-        if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
-        for (let p = startPage; p <= endPage; p++) {
-            const btn = document.createElement("button");
-            btn.className = `page-btn ${p === currentMhsPage ? 'active-page' : ''}`;
-            btn.innerText = p; btn.onclick = () => goToMhsPage(p);
-            pageNumbersEl.appendChild(btn);
-        }
+        const pn = document.getElementById("mhsPageNumbers"); pn.innerHTML = "";
+        let sp = Math.max(1, currentMhsPage - 2), ep = Math.min(totalPages, sp + 4); if (ep - sp < 4) sp = Math.max(1, ep - 4);
+        for (let p = sp; p <= ep; p++) { const b = document.createElement("button"); b.className = `page-btn ${p === currentMhsPage ? 'active-page' : ''}`; b.innerText = p; b.onclick = () => goToMhsPage(p); pn.appendChild(b); }
     }
 
     function exportToExcel() {
-        const dataToExport = getFilteredMahasiswa();
-        if (dataToExport.length === 0) return showToast("Tidak ada data untuk diexport!", true);
-        const rows = dataToExport.map((item, idx) => {
+        const data = getFilteredMahasiswa();
+        if (!data.length) return showToast("Tidak ada data untuk diexport!", true);
+        const rows = data.map((item, idx) => {
             let catText = item.catatan || "", linkBerkas = "-";
             if (catText.includes("[LINK BERKAS]: ")) { const p = catText.split("[LINK BERKAS]: "); catText = p[0].trim(); linkBerkas = p[1].trim(); }
             return { "No": idx + 1, "Nama Lengkap": item.nama || "", "NIM": item.nim || "", "Keterangan": item.ket || "", "Dokumen & Status": item.doc || "", "Catatan": catText, "Link Berkas": linkBerkas, "Tanggal Proses": normalizeDate(item.tgl) || "-", "Status Akhir": item.status || "" };
         });
         const ws = XLSX.utils.json_to_sheet(rows);
         ws["!cols"] = [{ wch: 5 }, { wch: 28 }, { wch: 16 }, { wch: 15 }, { wch: 22 }, { wch: 30 }, { wch: 35 }, { wch: 15 }, { wch: 15 }];
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Rekap PDM Mahasiswa");
+        const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Rekap PDM Mahasiswa");
         XLSX.writeFile(wb, `Rekap_PDM_PUSDATIN_UMK_${new Date().toISOString().split('T')[0]}.xlsx`);
         showToast(`Berhasil mengexport ${rows.length} data ke Excel!`);
     }
 
+    // --- JADWAL & SSID ---
     function renderScheduleTable() {
-        const tbody = document.getElementById("scheduleTableBody");
-        tbody.innerHTML = "";
+        const tbody = document.getElementById("scheduleTableBody"); tbody.innerHTML = "";
         const start = (currentAdminSchedulePage - 1) * adminSchedulePerPage;
         dbSchedule.slice(start, start + adminSchedulePerPage).forEach(item => {
             tbody.innerHTML += `<tr>
@@ -847,19 +783,17 @@
                 <td><button class="btn-delete" onclick="deleteSchedule(${item.id})"><i class="fas fa-trash"></i></button></td>
             </tr>`;
         });
-        const totalPages = Math.ceil(dbSchedule.length / adminSchedulePerPage) || 1;
-        document.getElementById("adminPageInfo").innerText = `Halaman ${currentAdminSchedulePage} / ${totalPages}`;
+        const tp = Math.ceil(dbSchedule.length / adminSchedulePerPage) || 1;
+        document.getElementById("adminPageInfo").innerText = `Halaman ${currentAdminSchedulePage} / ${tp}`;
         document.getElementById("adminPrevBtn").disabled = currentAdminSchedulePage === 1;
-        document.getElementById("adminNextBtn").disabled = currentAdminSchedulePage === totalPages;
+        document.getElementById("adminNextBtn").disabled = currentAdminSchedulePage === tp;
     }
 
     function renderNetworksTable() {
-        const tbody = document.getElementById("networksTableBody");
-        if (!tbody) return;
+        const tbody = document.getElementById("networksTableBody"); if (!tbody) return;
         tbody.innerHTML = "";
-        const start = (currentNetPage - 1) * netPerPage;
-        const paginated = dbNetworks.slice(start, start + netPerPage);
-        if (paginated.length > 0) {
+        const start = (currentNetPage - 1) * netPerPage, paginated = dbNetworks.slice(start, start + netPerPage);
+        if (paginated.length) {
             paginated.forEach(item => {
                 tbody.innerHTML += `<tr>
                     <td><input type="text" class="inline-input" value="${escapeAttr(item.name)}" onchange="updateNetwork(${item.id}, 'name', this.value)"></td>
@@ -882,33 +816,27 @@
                 </tr>`;
             });
         } else {
-            tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:20px; color:#999;">Belum ada SSID. Klik "Tambah SSID" untuk menambah jaringan.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:20px; color:#999;">Belum ada SSID. Klik "Tambah SSID".</td></tr>`;
         }
-        const totalPages = Math.ceil(dbNetworks.length / netPerPage) || 1;
-        document.getElementById("netPageInfo").innerText = `Halaman ${currentNetPage} / ${totalPages}`;
+        const tp = Math.ceil(dbNetworks.length / netPerPage) || 1;
+        document.getElementById("netPageInfo").innerText = `Halaman ${currentNetPage} / ${tp}`;
         document.getElementById("netPrevBtn").disabled = currentNetPage === 1;
-        document.getElementById("netNextBtn").disabled = currentNetPage === totalPages;
+        document.getElementById("netNextBtn").disabled = currentNetPage === tp;
     }
-
-    function escapeAttr(str) { return (str === undefined || str === null) ? "" : String(str).replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
     // --- AUTH & AKUN ---
     let adminAccounts = [];
     function initAuth() {
-        let storedAccounts = localStorage.getItem('adminAccounts_UMK');
-        if (!storedAccounts) {
-            adminAccounts = [{ id: Date.now(), user: 'admin_umk', pass: 'Pusdatin2026!' }];
-            localStorage.setItem('adminAccounts_UMK', JSON.stringify(adminAccounts));
-        } else {
-            adminAccounts = JSON.parse(storedAccounts);
-        }
+        let s = localStorage.getItem('adminAccounts_UMK');
+        if (!s) { adminAccounts = [{ id: Date.now(), user: 'admin_umk', pass: 'Pusdatin2026!' }]; localStorage.setItem('adminAccounts_UMK', JSON.stringify(adminAccounts)); }
+        else { adminAccounts = JSON.parse(s); }
     }
     initAuth();
 
     function togglePasswordVisibility() {
-        const input = document.getElementById("passwordInput"), icon = document.getElementById("togglePassIcon");
-        if (input.type === "password") { input.type = "text"; icon.classList.replace("fa-eye", "fa-eye-slash"); }
-        else { input.type = "password"; icon.classList.replace("fa-eye-slash", "fa-eye"); }
+        const i = document.getElementById("passwordInput"), ic = document.getElementById("togglePassIcon");
+        if (i.type === "password") { i.type = "text"; ic.classList.replace("fa-eye", "fa-eye-slash"); }
+        else { i.type = "password"; ic.classList.replace("fa-eye-slash", "fa-eye"); }
     }
 
     function handleLogin(e) {
@@ -919,59 +847,38 @@
             document.getElementById('dashboardPage').style.display = 'flex';
             loadCMSData(); renderAdminTable(); renderNetworksTable(); loadBerkasPDM(); loadAkreditasi();
             fetchFromSheet();
+            loadRekapBerkasMasuk(false);
         } else {
             document.getElementById("loginErrorMsg").style.display = 'block';
         }
     }
 
     function renderAdminTable() {
-        const tbody = document.getElementById("adminTableBody");
-        tbody.innerHTML = "";
+        const tbody = document.getElementById("adminTableBody"); tbody.innerHTML = "";
         adminAccounts.forEach((acc, idx) => {
-            tbody.innerHTML += `<tr>
-                <td>${idx + 1}</td>
-                <td><input type="text" class="inline-input" value="${escapeAttr(acc.user)}" onchange="updateAdmin(${acc.id}, 'user', this.value)"></td>
-                <td><input type="text" class="inline-input" value="${escapeAttr(acc.pass)}" onchange="updateAdmin(${acc.id}, 'pass', this.value)"></td>
-                <td><button class="btn-delete" onclick="deleteAdmin(${acc.id})"><i class="fas fa-trash"></i> Hapus</button></td>
-            </tr>`;
+            tbody.innerHTML += `<tr><td>${idx + 1}</td><td><input type="text" class="inline-input" value="${escapeAttr(acc.user)}" onchange="updateAdmin(${acc.id}, 'user', this.value)"></td><td><input type="text" class="inline-input" value="${escapeAttr(acc.pass)}" onchange="updateAdmin(${acc.id}, 'pass', this.value)"></td><td><button class="btn-delete" onclick="deleteAdmin(${acc.id})"><i class="fas fa-trash"></i> Hapus</button></td></tr>`;
         });
     }
     function addNewAdminRow() { adminAccounts.push({ id: Date.now(), user: 'admin_baru', pass: 'password123' }); renderAdminTable(); }
-    function updateAdmin(id, field, val) { const i = adminAccounts.findIndex(a => a.id === id); if (i !== -1) adminAccounts[i][field] = val; }
+    function updateAdmin(id, f, v) { const i = adminAccounts.findIndex(a => a.id === id); if (i !== -1) adminAccounts[i][f] = v; }
     function deleteAdmin(id) { if (adminAccounts.length === 1) return alert("Harus tersisa minimal 1 akun!"); if (confirm("Hapus akun ini?")) { adminAccounts = adminAccounts.filter(a => a.id !== id); renderAdminTable(); } }
     function saveAdminAccounts() { localStorage.setItem('adminAccounts_UMK', JSON.stringify(adminAccounts)); showToast("Manajemen Akun berhasil disimpan!"); }
 
-    // --- FETCH & SINKRONISASI GOOGLE APPS SCRIPT ---
+    // --- FETCH & SINKRONISASI ---
     async function fetchFromSheet() {
         try {
             let res = await fetch(SCRIPT_URL + "?ts=" + Date.now());
             let result = await res.json();
-            dbMahasiswa = result.mahasiswa || [];
-            dbSchedule = result.jadwal || [];
-            renderTable();
-            renderScheduleTable();
-        } catch (e) {
-            console.error("Error Fetch:", e);
-            showToast("Gagal memuat data mahasiswa dari server!", true);
-        }
+            dbMahasiswa = result.mahasiswa || []; dbSchedule = result.jadwal || [];
+            renderTable(); renderScheduleTable();
+        } catch (e) { showToast("Gagal memuat data mahasiswa dari server!", true); }
 
-        // Ambil data CMS (Akreditasi & Berkas PDM) dari CMS_SCRIPT_URL
         try {
             let cmsRes = await fetch(CMS_SCRIPT_URL + "?type=cms&ts=" + Date.now());
             let cmsData = await cmsRes.json();
-            if (Array.isArray(cmsData.berkas_pdm) && cmsData.berkas_pdm.length > 0) {
-                dbBerkasPDM = cmsData.berkas_pdm;
-                localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM));
-                renderBerkasPDMTable();
-            }
-            if (Array.isArray(cmsData.akreditasi) && cmsData.akreditasi.length > 0) {
-                dbAkreditasi = cmsData.akreditasi;
-                localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi));
-                renderAkreditasiTable();
-            }
-        } catch (err) {
-            console.error("Error CMS Fetch:", err);
-        }
+            if (Array.isArray(cmsData.berkas_pdm) && cmsData.berkas_pdm.length > 0) { dbBerkasPDM = cmsData.berkas_pdm; localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM)); renderBerkasPDMTable(); }
+            if (Array.isArray(cmsData.akreditasi) && cmsData.akreditasi.length > 0) { dbAkreditasi = cmsData.akreditasi; localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi)); renderAkreditasiTable(); }
+        } catch (err) {}
     }
 
     async function sendToBackend(action, dataObj = null, id = null) {
@@ -981,66 +888,39 @@
         if (dataObj) params.append('data', JSON.stringify(dataObj));
         if (id) params.append('id', id);
 
-        const targetUrl = (action === 'saveAkreditasi' || action === 'saveBerkasPDM') ? CMS_SCRIPT_URL : SCRIPT_URL;
+        const targetUrl = (action === 'saveAkreditasi' || action === 'saveBerkasPDM' || action === 'updateStatusPdm') ? CMS_SCRIPT_URL : SCRIPT_URL;
         try {
-            await fetch(targetUrl, {
-                method: 'POST', mode: 'no-cors',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: params.toString()
-            });
+            await fetch(targetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() });
             showToast("Sinkron Berhasil!");
-        } catch (e) {
-            console.error("Error Koneksi:", e);
-            showToast("Koneksi Gagal!", true);
-        }
+        } catch (e) { showToast("Koneksi Gagal!", true); }
     }
 
-    // --- CRUD MAHASISWA, JADWAL, SSID ---
     function updateData(id, field, val) {
         const idx = dbMahasiswa.findIndex(m => m.id === id);
         if (idx !== -1) {
             if (field === 'catatan' && dbMahasiswa[idx].catatan && dbMahasiswa[idx].catatan.includes("[LINK BERKAS]: ")) {
-                const existingLink = dbMahasiswa[idx].catatan.split("[LINK BERKAS]: ")[1].trim();
-                dbMahasiswa[idx].catatan = `${val.trim()} [LINK BERKAS]: ${existingLink}`;
+                dbMahasiswa[idx].catatan = `${val.trim()} [LINK BERKAS]: ${dbMahasiswa[idx].catatan.split("[LINK BERKAS]: ")[1].trim()}`;
             } else { dbMahasiswa[idx][field] = val; }
             sendToBackend('edit', dbMahasiswa[idx]); renderTable();
         }
     }
-    function addNewRow() {
-        const newData = { id: Date.now(), nama: "Nama Baru", nim: "0000", ket: "Draft", doc: "Dokumen belum diperiksa", catatan: "", tgl: new Date().toISOString().split('T')[0], status: "Belum selesai" };
-        dbMahasiswa.unshift(newData); currentMhsPage = 1; renderTable(); sendToBackend('add', newData);
-    }
+    function addNewRow() { const n = { id: Date.now(), nama: "Nama Baru", nim: "0000", ket: "Draft", doc: "Dokumen belum diperiksa", catatan: "", tgl: new Date().toISOString().split('T')[0], status: "Belum selesai" }; dbMahasiswa.unshift(n); currentMhsPage = 1; renderTable(); sendToBackend('add', n); }
     function deleteRow(id) { if (confirm("Hapus data mahasiswa ini?")) { dbMahasiswa = dbMahasiswa.filter(m => m.id !== id); renderTable(); sendToBackend('delete', null, id); } }
 
     async function saveScheduleToLocal() { await sendToBackend('saveSchedule', dbSchedule); setTimeout(fetchFromSheet, 2000); }
     function changeAdminPage(dir) { currentAdminSchedulePage += dir; renderScheduleTable(); }
     function addScheduleRow() { dbSchedule.unshift({ id: Date.now(), hari: "Senin", waktu: "08:00", matkul: "", prodi: "", dosen: "" }); currentAdminSchedulePage = 1; renderScheduleTable(); }
-    function updateSchedule(id, field, val) { const i = dbSchedule.findIndex(s => s.id === id); if (i !== -1) dbSchedule[i][field] = val; }
+    function updateSchedule(id, f, v) { const i = dbSchedule.findIndex(s => s.id === id); if (i !== -1) dbSchedule[i][f] = v; }
     function deleteSchedule(id) { if (confirm("Hapus baris jadwal ini?")) { dbSchedule = dbSchedule.filter(s => s.id !== id); renderScheduleTable(); } }
 
     function changeNetworkPage(dir) { currentNetPage += dir; renderNetworksTable(); }
     function addNetworkRow() { dbNetworks.unshift({ id: Date.now(), name: "SSID-BARU", area: "Area Belum Diset", status: "Online", exp: 80, uptime: "0h 1m", clients: 0, up: "0 Mbps", down: "0 Mbps", security: "WPA2" }); currentNetPage = 1; renderNetworksTable(); }
-    function updateNetwork(id, field, val) {
-        const idx = dbNetworks.findIndex(n => n.id === id);
-        if (idx !== -1) {
-            if (field === 'exp' || field === 'clients') { val = parseInt(val, 10) || 0; if (field === 'exp') val = Math.max(0, Math.min(100, val)); if (field === 'clients') val = Math.max(0, val); }
-            dbNetworks[idx][field] = val;
-        }
-    }
+    function updateNetwork(id, f, v) { const i = dbNetworks.findIndex(n => n.id === id); if (i !== -1) { if (f === 'exp' || f === 'clients') { v = parseInt(v, 10) || 0; if (f === 'exp') v = Math.max(0, Math.min(100, v)); if (f === 'clients') v = Math.max(0, v); } dbNetworks[i][f] = v; } }
     function deleteNetwork(id) { if (confirm("Hapus SSID ini?")) { dbNetworks = dbNetworks.filter(n => n.id !== id); renderNetworksTable(); } }
-    function saveNetworksToLocal() {
-        if (!dbNetworks.length) return showToast("Daftar SSID kosong!", true);
-        const existing = JSON.parse(localStorage.getItem('dbInfra_UMK')) || {};
-        existing.networks = dbNetworks; localStorage.setItem('dbInfra_UMK', JSON.stringify(existing));
-        showToast("Daftar SSID WiFi berhasil disimpan!");
-    }
+    function saveNetworksToLocal() { if (!dbNetworks.length) return showToast("Daftar SSID kosong!", true); const ex = JSON.parse(localStorage.getItem('dbInfra_UMK')) || {}; ex.networks = dbNetworks; localStorage.setItem('dbInfra_UMK', JSON.stringify(ex)); showToast("Daftar SSID WiFi berhasil disimpan!"); }
 
     // --- HELPER PREVIEW ---
-    function extractDriveFileId(url) {
-        if (!url || url.includes('/folders/')) return null;
-        const m = String(url).match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        return m ? m[1] : null;
-    }
+    function extractDriveFileId(url) { if (!url || url.includes('/folders/')) return null; const m = String(url).match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/); return m ? m[1] : null; }
     function getAdminPreviewHtml(item) {
         if (!item.fileUrl) return '';
         const url = item.fileUrl.trim(), driveId = extractDriveFileId(url);
@@ -1054,7 +934,7 @@
         return `<div style="font-size:0.74rem; color:#0284c7; font-weight:600; margin-top:5px;"><i class="fas fa-link"></i> Link tersemat</div>`;
     }
 
-    // ==================== CMS BERKAS PERSYARATAN PDM ====================
+    // --- CMS BERKAS PERSYARATAN PDM ---
     let dbBerkasPDM = [];
     const DEFAULT_BERKAS_PDM = [
         { id: 1, nama: "Scan Kartu Tanda Penduduk (KTP)", kategori: "Umum", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Hasil scan asli/berwarna, NIK dan nama harus terlihat jelas.", fileName: "", fileUrl: "" },
@@ -1063,60 +943,30 @@
         { id: 4, nama: "Scan KTM / KRS Terakhir", kategori: "PDM NIM", sifat: "Wajib", format: "PDF / JPG (Maks. 1 MB)", keterangan: "Bukti nomor induk mahasiswa aktif di SIAKAD UMKOE.", fileName: "", fileUrl: "" },
         { id: 5, nama: "Folder Panduan & Template Berkas PDM", kategori: "Template", sifat: "Opsional", format: "Google Drive", keterangan: "Kumpulan contoh berkas dan formulir resmi PUSDATIN.", fileName: "Buka Folder Drive", fileUrl: "https://drive.google.com/drive/folders/1mBCK6mzDBl3CpZZgyVY8QwAvkaScIXnr?usp=sharing" }
     ];
-
-    function loadBerkasPDM() {
-        const stored = JSON.parse(localStorage.getItem('dbBerkasPDM_UMK'));
-        dbBerkasPDM = Array.isArray(stored) && stored.length > 0 ? stored : JSON.parse(JSON.stringify(DEFAULT_BERKAS_PDM));
-        renderBerkasPDMTable();
-    }
-
+    function loadBerkasPDM() { const s = JSON.parse(localStorage.getItem('dbBerkasPDM_UMK')); dbBerkasPDM = Array.isArray(s) && s.length ? s : JSON.parse(JSON.stringify(DEFAULT_BERKAS_PDM)); renderBerkasPDMTable(); }
     function renderBerkasPDMTable() {
-        const tbody = document.getElementById('berkasPDMTableBody');
-        if (!tbody) return;
-        tbody.innerHTML = '';
+        const tbody = document.getElementById('berkasPDMTableBody'); if (!tbody) return; tbody.innerHTML = '';
         dbBerkasPDM.forEach((item, idx) => {
-            const hasUploaded = item.fileUrl && item.fileUrl.startsWith('data:');
+            const up = item.fileUrl && item.fileUrl.startsWith('data:');
             tbody.innerHTML += `<tr>
                 <td style="font-weight:700; color:#64748b;">${idx + 1}</td>
                 <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateBerkasField(${item.id}, 'nama', this.value)"></td>
-                <td><select class="inline-select" onchange="updateBerkasField(${item.id}, 'kategori', this.value)">
-                    <option value="Umum" ${item.kategori==='Umum'?'selected':''}>Umum</option><option value="PDM Nama" ${item.kategori==='PDM Nama'?'selected':''}>PDM Nama</option>
-                    <option value="PDM NIM" ${item.kategori==='PDM NIM'?'selected':''}>PDM NIM</option><option value="Template" ${item.kategori==='Template'?'selected':''}>Template</option>
-                </select></td>
-                <td><select class="inline-select" onchange="updateBerkasField(${item.id}, 'sifat', this.value)">
-                    <option value="Wajib" ${item.sifat==='Wajib'?'selected':''}>Wajib</option><option value="Opsional" ${item.sifat==='Opsional'?'selected':''}>Opsional</option>
-                </select></td>
+                <td><select class="inline-select" onchange="updateBerkasField(${item.id}, 'kategori', this.value)"><option value="Umum" ${item.kategori==='Umum'?'selected':''}>Umum</option><option value="PDM Nama" ${item.kategori==='PDM Nama'?'selected':''}>PDM Nama</option><option value="PDM NIM" ${item.kategori==='PDM NIM'?'selected':''}>PDM NIM</option><option value="Template" ${item.kategori==='Template'?'selected':''}>Template</option></select></td>
+                <td><select class="inline-select" onchange="updateBerkasField(${item.id}, 'sifat', this.value)"><option value="Wajib" ${item.sifat==='Wajib'?'selected':''}>Wajib</option><option value="Opsional" ${item.sifat==='Opsional'?'selected':''}>Opsional</option></select></td>
                 <td><input type="text" class="inline-input" value="${escapeAttr(item.format)}" onchange="updateBerkasField(${item.id}, 'format', this.value)"></td>
                 <td><input type="text" class="inline-input" value="${escapeAttr(item.keterangan)}" onchange="updateBerkasField(${item.id}, 'keterangan', this.value)"></td>
-                <td>
-                    <input type="text" class="inline-input" placeholder="Tempel Link File Drive / Gambar / PDF..." value="${hasUploaded ? '' : escapeAttr(item.fileUrl)}" onchange="updateBerkasField(${item.id}, 'fileUrl', this.value); renderBerkasPDMTable();" style="margin-bottom:5px;">
-                    <input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp" onchange="handleUploadBerkas(${item.id}, this)" style="font-size:0.74rem; width:100%;">
-                    ${getAdminPreviewHtml(item)}
-                </td>
+                <td><input type="text" class="inline-input" placeholder="Tempel Link File Drive..." value="${up ? '' : escapeAttr(item.fileUrl)}" onchange="updateBerkasField(${item.id}, 'fileUrl', this.value); renderBerkasPDMTable();" style="margin-bottom:5px;"><input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp" onchange="handleUploadBerkas(${item.id}, this)" style="font-size:0.74rem; width:100%;">${getAdminPreviewHtml(item)}</td>
                 <td style="text-align:center;"><button class="btn-delete" onclick="deleteBerkasRow(${item.id})"><i class="fas fa-trash"></i></button></td>
             </tr>`;
         });
     }
-
     function addBerkasRow() { dbBerkasPDM.unshift({ id: Date.now(), nama: "Berkas Baru", kategori: "Umum", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "", fileName: "", fileUrl: "" }); renderBerkasPDMTable(); }
-    function updateBerkasField(id, field, val) {
-        const idx = dbBerkasPDM.findIndex(b => b.id === id);
-        if (idx !== -1) { dbBerkasPDM[idx][field] = val; if (field === 'fileUrl' && val && !val.startsWith('data:')) dbBerkasPDM[idx].fileName = 'Lihat / Unduh'; }
-    }
-    function handleUploadBerkas(id, inputEl) {
-        const file = inputEl.files[0]; if (!file) return;
-        if (file.size > 1.5 * 1024 * 1024) { alert("Ukuran file melebihi 1,5 MB. Gunakan link Google Drive."); inputEl.value = ""; return; }
-        const reader = new FileReader();
-        reader.onload = () => { const i = dbBerkasPDM.findIndex(b => b.id === id); if (i !== -1) { dbBerkasPDM[i].fileName = file.name; dbBerkasPDM[i].fileUrl = reader.result; renderBerkasPDMTable(); showToast("File siap disimpan! Klik Simpan Berkas PDM."); } };
-        reader.readAsDataURL(file);
-    }
+    function updateBerkasField(id, f, v) { const i = dbBerkasPDM.findIndex(b => b.id === id); if (i !== -1) { dbBerkasPDM[i][f] = v; if (f === 'fileUrl' && v && !v.startsWith('data:')) dbBerkasPDM[i].fileName = 'Lihat / Unduh'; } }
+    function handleUploadBerkas(id, el) { const file = el.files[0]; if (!file) return; if (file.size > 1.5 * 1024 * 1024) { alert("Ukuran file melebihi 1,5 MB. Gunakan link Google Drive."); el.value = ""; return; } const r = new FileReader(); r.onload = () => { const i = dbBerkasPDM.findIndex(b => b.id === id); if (i !== -1) { dbBerkasPDM[i].fileName = file.name; dbBerkasPDM[i].fileUrl = r.result; renderBerkasPDMTable(); showToast("File siap disimpan!"); } }; r.readAsDataURL(file); }
     function deleteBerkasRow(id) { if (confirm("Hapus berkas persyaratan ini?")) { dbBerkasPDM = dbBerkasPDM.filter(b => b.id !== id); renderBerkasPDMTable(); } }
-    async function saveBerkasPDM() {
-        try { localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM)); await sendToBackend('saveBerkasPDM', dbBerkasPDM); showToast("Berkas Persyaratan PDM berhasil disimpan ke Spreadsheet!"); }
-        catch (e) { showToast("Gagal menyimpan! Gunakan link Google Drive.", true); }
-    }
+    async function saveBerkasPDM() { try { localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM)); await sendToBackend('saveBerkasPDM', dbBerkasPDM); showToast("Berkas Persyaratan PDM berhasil disimpan!"); } catch (e) { showToast("Gagal menyimpan! Gunakan link Google Drive.", true); } }
 
-    // ==================== CMS SERTIFIKAT AKREDITASI ====================
+    // --- CMS SERTIFIKAT AKREDITASI ---
     let dbAkreditasi = [];
     const DEFAULT_AKREDITASI = [
         { id: 1, nama: "SK BAN-PT Akreditasi Institusi UMKOE", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "Sertifikat Akreditasi Perguruan Tinggi UMKOE", fileUrl: "" },
@@ -1126,202 +976,159 @@
         { id: 5, nama: "SK Akreditasi Pemanfaatan Sumber Daya Perikanan", folder: "PSP", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 PSP", fileUrl: "" },
         { id: 6, nama: "SK Akreditasi Magister Sosiologi (S2)", folder: "Sosiologi S2", peringkat: "Baik", keterangan: "SK & Sertifikat Akreditasi S2 Sosiologi", fileUrl: "" }
     ];
-
-    function loadAkreditasi() {
-        const stored = JSON.parse(localStorage.getItem('dbAkreditasi_UMK'));
-        dbAkreditasi = Array.isArray(stored) && stored.length > 0 ? stored : JSON.parse(JSON.stringify(DEFAULT_AKREDITASI));
-        renderAkreditasiTable();
-    }
-    function getFilteredAkreditasi() {
-        const kw = (document.getElementById('searchAkreditasi')?.value || '').trim().toLowerCase();
-        if (!kw) return dbAkreditasi;
-        return dbAkreditasi.filter(i => String(i.nama||'').toLowerCase().includes(kw) || String(i.folder||'').toLowerCase().includes(kw) || String(i.peringkat||'').toLowerCase().includes(kw) || String(i.keterangan||'').toLowerCase().includes(kw));
-    }
+    function loadAkreditasi() { const s = JSON.parse(localStorage.getItem('dbAkreditasi_UMK')); dbAkreditasi = Array.isArray(s) && s.length ? s : JSON.parse(JSON.stringify(DEFAULT_AKREDITASI)); renderAkreditasiTable(); }
+    function getFilteredAkreditasi() { const kw = (document.getElementById('searchAkreditasi')?.value || '').trim().toLowerCase(); return !kw ? dbAkreditasi : dbAkreditasi.filter(i => String(i.nama||'').toLowerCase().includes(kw) || String(i.folder||'').toLowerCase().includes(kw) || String(i.peringkat||'').toLowerCase().includes(kw) || String(i.keterangan||'').toLowerCase().includes(kw)); }
     function filterAkreditasi() { currentAkreditasiPage = 1; renderAkreditasiTable(); }
     function changeAkreditasiPerPage() { const v = document.getElementById('akreditasiPerPageSelect').value; akreditasiPerPage = v === 'all' ? 'all' : (parseInt(v, 10) || 10); currentAkreditasiPage = 1; renderAkreditasiTable(); }
-    function changeAkreditasiPage(dir) { currentAkreditasiPage += dir; renderAkreditasiTable(); }
+    function changeAkreditasiPage(d) { currentAkreditasiPage += d; renderAkreditasiTable(); }
     function goToAkreditasiPage(p) { currentAkreditasiPage = p; renderAkreditasiTable(); }
-
     function renderAkreditasiTable() {
-        const tbody = document.getElementById('akreditasiTableBody');
-        if (!tbody) return;
-        const filtered = getFilteredAkreditasi(), totalItems = filtered.length;
-        const limit = akreditasiPerPage === 'all' ? (totalItems || 1) : akreditasiPerPage;
-        const totalPages = Math.ceil(totalItems / limit) || 1;
-        if (currentAkreditasiPage > totalPages) currentAkreditasiPage = totalPages;
-        if (currentAkreditasiPage < 1) currentAkreditasiPage = 1;
-
-        const startIdx = (currentAkreditasiPage - 1) * limit, endIdx = Math.min(startIdx + limit, totalItems);
-        const pageItems = filtered.slice(startIdx, endIdx);
+        const tbody = document.getElementById('akreditasiTableBody'); if (!tbody) return;
+        const filtered = getFilteredAkreditasi(), totalItems = filtered.length, limit = akreditasiPerPage === 'all' ? (totalItems || 1) : akreditasiPerPage, totalPages = Math.ceil(totalItems / limit) || 1;
+        if (currentAkreditasiPage > totalPages) currentAkreditasiPage = totalPages; if (currentAkreditasiPage < 1) currentAkreditasiPage = 1;
+        const startIdx = (currentAkreditasiPage - 1) * limit, endIdx = Math.min(startIdx + limit, totalItems), pageItems = filtered.slice(startIdx, endIdx);
         tbody.innerHTML = '';
+        if (!pageItems.length) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;">Tidak ada berkas akreditasi yang cocok.</td></tr>`;
+        else pageItems.forEach((item, idx) => {
+            tbody.innerHTML += `<tr>
+                <td style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
+                <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateAkreditasiField(${item.id}, 'nama', this.value)"></td>
+                <td><input type="text" class="inline-input" list="daftarFolderProdi" value="${escapeAttr(item.folder)}" placeholder="cth: Perguruan Tinggi / PAI" onchange="updateAkreditasiField(${item.id}, 'folder', this.value)"></td>
+                <td><select class="inline-select" onchange="updateAkreditasiField(${item.id}, 'peringkat', this.value)"><option value="Unggul" ${item.peringkat==='Unggul'?'selected':''}>Unggul</option><option value="Baik Sekali" ${item.peringkat==='Baik Sekali'?'selected':''}>Baik Sekali</option><option value="Baik" ${item.peringkat==='Baik'?'selected':''}>Baik</option><option value="A" ${item.peringkat==='A'?'selected':''}>A</option><option value="B" ${item.peringkat==='B'?'selected':''}>B</option><option value="SK Akreditasi" ${item.peringkat==='SK Akreditasi'?'selected':''}>SK Akreditasi</option></select></td>
+                <td><input type="text" class="inline-input" value="${escapeAttr(item.keterangan)}" onchange="updateAkreditasiField(${item.id}, 'keterangan', this.value)"></td>
+                <td><input type="text" class="inline-input" placeholder="Tempel Link File Google Drive..." value="${escapeAttr(item.fileUrl)}" onchange="updateAkreditasiField(${item.id}, 'fileUrl', this.value); renderAkreditasiTable();">${getAdminPreviewHtml(item)}</td>
+                <td style="text-align:center;"><button class="btn-delete" onclick="deleteAkreditasiRow(${item.id})"><i class="fas fa-trash"></i></button></td>
+            </tr>`;
+        });
+        document.getElementById('akreditasiPageInfo').innerHTML = !totalItems ? `Menampilkan <b>0</b> berkas` : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> berkas (Halaman ${currentAkreditasiPage} / ${totalPages})`;
+        document.getElementById('akreditasiPrevBtn').disabled = currentAkreditasiPage === 1; document.getElementById('akreditasiNextBtn').disabled = currentAkreditasiPage === totalPages;
+        const pn = document.getElementById('akreditasiPageNumbers'); pn.innerHTML = '';
+        let sp = Math.max(1, currentAkreditasiPage - 2), ep = Math.min(totalPages, sp + 4); if (ep - sp < 4) sp = Math.max(1, ep - 4);
+        for (let p = sp; p <= ep; p++) { const b = document.createElement('button'); b.className = `page-btn ${p === currentAkreditasiPage ? 'active-page' : ''}`; b.innerText = p; b.onclick = () => goToAkreditasiPage(p); pn.appendChild(b); }
+    }
+    function addAkreditasiRow() { dbAkreditasi.unshift({ id: Date.now(), nama: "SK Akreditasi Baru", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "", fileUrl: "" }); if (document.getElementById('searchAkreditasi')) document.getElementById('searchAkreditasi').value = ''; currentAkreditasiPage = 1; renderAkreditasiTable(); }
+    function updateAkreditasiField(id, f, v) { const i = dbAkreditasi.findIndex(a => a.id === id); if (i !== -1) dbAkreditasi[i][f] = v; }
+    function deleteAkreditasiRow(id) { if (confirm("Hapus berkas akreditasi ini?")) { dbAkreditasi = dbAkreditasi.filter(a => a.id !== id); renderAkreditasiTable(); } }
+    async function saveAkreditasi() { localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi)); await sendToBackend('saveAkreditasi', dbAkreditasi); showToast("Berkas Sertifikat Akreditasi berhasil disimpan!"); }
 
-        if (pageItems.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;">Tidak ada berkas akreditasi yang cocok.</td></tr>`;
+    // ==================== BERKAS MASUK PDM + NOTIFIKASI SURAT ====================
+    function updatePdmNotifBadge() {
+        const belumCount = dbBerkasMasuk.filter(item => item.status !== 'Sudah Diproses').length;
+        const badge = document.getElementById('pdmNotifBadge');
+        const countEl = document.getElementById('pdmNotifCount');
+        if (!badge || !countEl) return;
+        if (belumCount > 0) {
+            countEl.innerText = belumCount;
+            badge.style.display = 'inline-flex';
         } else {
-            pageItems.forEach((item, idx) => {
-                tbody.innerHTML += `<tr>
-                    <td style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
-                    <td><input type="text" class="inline-input" value="${escapeAttr(item.nama)}" onchange="updateAkreditasiField(${item.id}, 'nama', this.value)"></td>
-                    <td><input type="text" class="inline-input" list="daftarFolderProdi" value="${escapeAttr(item.folder)}" placeholder="cth: Perguruan Tinggi / PAI" onchange="updateAkreditasiField(${item.id}, 'folder', this.value)"></td>
-                    <td><select class="inline-select" onchange="updateAkreditasiField(${item.id}, 'peringkat', this.value)">
-                        <option value="Unggul" ${item.peringkat==='Unggul'?'selected':''}>Unggul</option><option value="Baik Sekali" ${item.peringkat==='Baik Sekali'?'selected':''}>Baik Sekali</option>
-                        <option value="Baik" ${item.peringkat==='Baik'?'selected':''}>Baik</option><option value="A" ${item.peringkat==='A'?'selected':''}>A</option>
-                        <option value="B" ${item.peringkat==='B'?'selected':''}>B</option><option value="SK Akreditasi" ${item.peringkat==='SK Akreditasi'?'selected':''}>SK Akreditasi</option>
-                    </select></td>
-                    <td><input type="text" class="inline-input" value="${escapeAttr(item.keterangan)}" onchange="updateAkreditasiField(${item.id}, 'keterangan', this.value)"></td>
-                    <td><input type="text" class="inline-input" placeholder="Tempel Link File Google Drive..." value="${escapeAttr(item.fileUrl)}" onchange="updateAkreditasiField(${item.id}, 'fileUrl', this.value); renderAkreditasiTable();">${getAdminPreviewHtml(item)}</td>
-                    <td style="text-align:center;"><button class="btn-delete" onclick="deleteAkreditasiRow(${item.id})"><i class="fas fa-trash"></i></button></td>
-                </tr>`;
-            });
-        }
-
-        document.getElementById('akreditasiPageInfo').innerHTML = totalItems === 0 ? `Menampilkan <b>0</b> berkas` : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> berkas (Halaman ${currentAkreditasiPage} / ${totalPages})`;
-        document.getElementById('akreditasiPrevBtn').disabled = currentAkreditasiPage === 1;
-        document.getElementById('akreditasiNextBtn').disabled = currentAkreditasiPage === totalPages;
-
-        const pageNumbersEl = document.getElementById('akreditasiPageNumbers');
-        pageNumbersEl.innerHTML = '';
-        let startPage = Math.max(1, currentAkreditasiPage - 2), endPage = Math.min(totalPages, startPage + 4);
-        if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
-        for (let p = startPage; p <= endPage; p++) {
-            const btn = document.createElement('button');
-            btn.className = `page-btn ${p === currentAkreditasiPage ? 'active-page' : ''}`;
-            btn.innerText = p; btn.onclick = () => goToAkreditasiPage(p);
-            pageNumbersEl.appendChild(btn);
+            badge.style.display = 'none';
         }
     }
 
-    function addAkreditasiRow() { dbAkreditasi.unshift({ id: Date.now(), nama: "SK Akreditasi Baru", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "", fileUrl: "" }); if (document.getElementById('searchAkreditasi')) document.getElementById('searchAkreditasi').value = ''; currentAkreditasiPage = 1; renderAkreditasiTable(); }
-    function updateAkreditasiField(id, field, val) { const i = dbAkreditasi.findIndex(a => a.id === id); if (i !== -1) dbAkreditasi[i][field] = val; }
-    function deleteAkreditasiRow(id) { if (confirm("Hapus berkas akreditasi ini?")) { dbAkreditasi = dbAkreditasi.filter(a => a.id !== id); renderAkreditasiTable(); } }
-    async function saveAkreditasi() { localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi)); await sendToBackend('saveAkreditasi', dbAkreditasi); showToast("Berkas Sertifikat Akreditasi berhasil disimpan ke Spreadsheet!"); }
+    function toggleStatusPdm(index) {
+        const item = dbBerkasMasuk[index];
+        if (!item) return;
+        item.status = (item.status === 'Sudah Diproses') ? 'Belum Diproses' : 'Sudah Diproses';
+        updatePdmNotifBadge();
+        renderBerkasMasukTable();
+        sendToBackend('updateStatusPdm', { row: item.row, nim: item.nim, status: item.status });
+    }
 
-    // ==================== BERKAS MASUK PDM MAHASISWA ====================
     async function loadRekapBerkasMasuk(showNotif) {
         const tbody = document.getElementById('berkasMasukTableBody');
-        if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Mengambil data dari Google Sheets...</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Mengambil data dari Google Sheets...</td></tr>`;
         try {
             const res = await fetch(CMS_SCRIPT_URL + "?type=rekap_pdm&ts=" + Date.now());
             const json = await res.json();
             dbBerkasMasuk = Array.isArray(json.data) ? json.data : [];
             currentBerkasMasukPage = 1;
+            updatePdmNotifBadge();
             renderBerkasMasukTable();
             if (showNotif) showToast(`Berhasil memuat ${dbBerkasMasuk.length} kiriman PDM!`);
         } catch (err) {
-            if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#ef4444;">Gagal memuat data. Pastikan Code.gs sudah di-deploy ulang.</td></tr>`;
+            if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#ef4444;">Gagal memuat data. Pastikan Code.gs sudah di-deploy ulang.</td></tr>`;
         }
     }
 
     function getFilteredBerkasMasuk() {
         const kw = (document.getElementById('searchBerkasMasuk')?.value || '').trim().toLowerCase();
         const tipe = document.getElementById('filterTipeMasuk')?.value || 'ALL';
+        const statusFilter = document.getElementById('filterStatusMasuk')?.value || 'ALL';
         return dbBerkasMasuk.filter(item => {
+            const st = item.status === 'Sudah Diproses' ? 'Sudah Diproses' : 'Belum Diproses';
+            const matchStatus = statusFilter === 'ALL' || st === statusFilter;
             const matchTipe = tipe === 'ALL' || String(item.tipe || '').toUpperCase() === tipe;
             const matchKw = !kw || String(item.nama || '').toLowerCase().includes(kw) || String(item.nim || '').toLowerCase().includes(kw);
-            return matchTipe && matchKw;
+            return matchStatus && matchTipe && matchKw;
         });
     }
 
     function filterBerkasMasuk() { currentBerkasMasukPage = 1; renderBerkasMasukTable(); }
-    function changeBerkasMasukPerPage() {
-        const v = document.getElementById('berkasMasukPerPage').value;
-        berkasMasukPerPage = v === 'all' ? 'all' : (parseInt(v, 10) || 10);
-        currentBerkasMasukPage = 1; renderBerkasMasukTable();
-    }
+    function changeBerkasMasukPerPage() { const v = document.getElementById('berkasMasukPerPage').value; berkasMasukPerPage = v === 'all' ? 'all' : (parseInt(v, 10) || 10); currentBerkasMasukPage = 1; renderBerkasMasukTable(); }
     function changeBerkasMasukPage(dir) { currentBerkasMasukPage += dir; renderBerkasMasukTable(); }
     function goToBerkasMasukPage(p) { currentBerkasMasukPage = p; renderBerkasMasukTable(); }
 
     function renderBerkasMasukTable() {
-        const tbody = document.getElementById('berkasMasukTableBody');
-        if (!tbody) return;
-        const filtered = getFilteredBerkasMasuk();
-        const totalItems = filtered.length;
-        document.getElementById('berkasMasukTotalBadge').innerText = `${totalItems} kiriman`;
+        const tbody = document.getElementById('berkasMasukTableBody'); if (!tbody) return;
+        const filtered = getFilteredBerkasMasuk(), totalItems = filtered.length;
+        const belumTotal = dbBerkasMasuk.filter(i => i.status !== 'Sudah Diproses').length;
+        document.getElementById('berkasMasukTotalBadge').innerText = `${totalItems} kiriman (${belumTotal} belum diproses)`;
 
-        const limit = berkasMasukPerPage === 'all' ? (totalItems || 1) : berkasMasukPerPage;
-        const totalPages = Math.ceil(totalItems / limit) || 1;
-        if (currentBerkasMasukPage > totalPages) currentBerkasMasukPage = totalPages;
-        if (currentBerkasMasukPage < 1) currentBerkasMasukPage = 1;
-
-        const startIdx = (currentBerkasMasukPage - 1) * limit;
-        const endIdx = Math.min(startIdx + limit, totalItems);
-        const pageItems = filtered.slice(startIdx, endIdx);
+        const limit = berkasMasukPerPage === 'all' ? (totalItems || 1) : berkasMasukPerPage, totalPages = Math.ceil(totalItems / limit) || 1;
+        if (currentBerkasMasukPage > totalPages) currentBerkasMasukPage = totalPages; if (currentBerkasMasukPage < 1) currentBerkasMasukPage = 1;
+        const startIdx = (currentBerkasMasukPage - 1) * limit, endIdx = Math.min(startIdx + limit, totalItems), pageItems = filtered.slice(startIdx, endIdx);
 
         tbody.innerHTML = '';
-        if (pageItems.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;">Tidak ada kiriman berkas PDM yang cocok.</td></tr>`;
+        if (!pageItems.length) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;">Tidak ada kiriman berkas PDM yang cocok.</td></tr>`;
         } else {
             pageItems.forEach((item, idx) => {
                 const tUpper = String(item.tipe || '').toUpperCase();
                 const badgeCls = tUpper === 'ZIP' ? 'badge-zip' : (tUpper === 'LINK' ? 'badge-link' : 'badge-satuan');
                 const realIdx = dbBerkasMasuk.indexOf(item);
+                const isDone = item.status === 'Sudah Diproses';
+                const rowClass = isDone ? 'row-sudah-proses' : 'row-belum-proses';
+
+                const statusBtnHtml = isDone
+                    ? `<button class="btn-status-sudah" onclick="toggleStatusPdm(${realIdx})" title="Klik untuk ubah kembali ke Belum Diproses"><i class="fas fa-check-circle"></i> Sudah Diproses</button>`
+                    : `<button class="btn-status-belum" onclick="toggleStatusPdm(${realIdx})" title="Klik untuk tandai Sudah Diproses"><i class="fas fa-envelope"></i> Baru / Belum</button>`;
 
                 let aksiHtml = '';
                 if (item.folderId) {
-                    aksiHtml = `
-                        <button class="btn-excel" style="padding:6px 12px; font-size:0.78rem;" onclick="openPdmFilesModal(${realIdx})">
-                            <i class="fas fa-download"></i> Cek & Download File
-                        </button>
-                        <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;" title="Buka Folder di Google Drive">
-                            <i class="fas fa-external-link-alt"></i>
-                        </a>`;
+                    aksiHtml = `<button class="btn-excel" style="padding:6px 12px; font-size:0.78rem;" onclick="openPdmFilesModal(${realIdx})"><i class="fas fa-download"></i> Cek & Download</button><a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;" title="Buka Folder di Google Drive"><i class="fas fa-external-link-alt"></i></a>`;
                 } else if (item.fileId) {
-                    aksiHtml = `
-                        <a href="https://drive.google.com/uc?export=download&id=${escapeAttr(item.fileId)}" target="_blank" rel="noopener" class="btn-excel" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;">
-                            <i class="fas fa-download"></i> Download File
-                        </a>
-                        <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;">
-                            <i class="fas fa-eye"></i>
-                        </a>`;
+                    aksiHtml = `<a href="https://drive.google.com/uc?export=download&id=${escapeAttr(item.fileId)}" target="_blank" rel="noopener" class="btn-excel" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;"><i class="fas fa-download"></i> Download</a><a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;"><i class="fas fa-eye"></i></a>`;
                 } else if (item.link) {
                     aksiHtml = `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-new" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;"><i class="fas fa-external-link-alt"></i> Buka Link</a>`;
                 } else {
                     aksiHtml = `<span style="color:#94a3b8; font-size:0.78rem;">Tidak ada link</span>`;
                 }
 
-                tbody.innerHTML += `<tr>
+                tbody.innerHTML += `<tr class="${rowClass}">
                     <td style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
                     <td style="font-size:0.8rem; color:#475569;">${escapeAttr(item.tanggal)}</td>
                     <td style="font-family:monospace; font-weight:700;">${escapeAttr(item.nim)}</td>
                     <td><strong>${escapeAttr(item.nama)}</strong></td>
                     <td style="text-align:center;"><span class="badge-tipe ${badgeCls}">${escapeAttr(item.tipe)}</span></td>
+                    <td style="text-align:center;">${statusBtnHtml}</td>
                     <td style="text-align:center;"><div style="display:inline-flex; gap:6px; align-items:center; justify-content:center;">${aksiHtml}</div></td>
                 </tr>`;
             });
         }
-
-        document.getElementById('berkasMasukPageInfo').innerHTML = totalItems === 0
-            ? `Menampilkan <b>0</b> kiriman`
-            : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> kiriman (Halaman ${currentBerkasMasukPage} / ${totalPages})`;
-        document.getElementById('berkasMasukPrevBtn').disabled = currentBerkasMasukPage === 1;
-        document.getElementById('berkasMasukNextBtn').disabled = currentBerkasMasukPage === totalPages;
-
-        const pageNumbersEl = document.getElementById('berkasMasukPageNumbers');
-        pageNumbersEl.innerHTML = '';
-        let startPage = Math.max(1, currentBerkasMasukPage - 2), endPage = Math.min(totalPages, startPage + 4);
-        if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
-        for (let p = startPage; p <= endPage; p++) {
-            const btn = document.createElement('button');
-            btn.className = `page-btn ${p === currentBerkasMasukPage ? 'active-page' : ''}`;
-            btn.innerText = p; btn.onclick = () => goToBerkasMasukPage(p);
-            pageNumbersEl.appendChild(btn);
-        }
+        document.getElementById('berkasMasukPageInfo').innerHTML = !totalItems ? `Menampilkan <b>0</b> kiriman` : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> kiriman (Halaman ${currentBerkasMasukPage} / ${totalPages})`;
+        document.getElementById('berkasMasukPrevBtn').disabled = currentBerkasMasukPage === 1; document.getElementById('berkasMasukNextBtn').disabled = currentBerkasMasukPage === totalPages;
+        const pn = document.getElementById('berkasMasukPageNumbers'); pn.innerHTML = '';
+        let sp = Math.max(1, currentBerkasMasukPage - 2), ep = Math.min(totalPages, sp + 4); if (ep - sp < 4) sp = Math.max(1, ep - 4);
+        for (let p = sp; p <= ep; p++) { const b = document.createElement('button'); b.className = `page-btn ${p === currentBerkasMasukPage ? 'active-page' : ''}`; b.innerText = p; b.onclick = () => goToBerkasMasukPage(p); pn.appendChild(b); }
     }
 
-    function formatFileSize(bytes) {
-        if (!bytes) return '';
-        const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'], i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
-    }
+    function formatFileSize(bytes) { if (!bytes) return ''; const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'], i = Math.floor(Math.log(bytes) / Math.log(k)); return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i]; }
 
     async function openPdmFilesModal(index) {
-        const item = dbBerkasMasuk[index];
-        if (!item) return;
-
+        const item = dbBerkasMasuk[index]; if (!item) return;
         document.getElementById('pdmModalTitle').innerText = item.nama || 'Berkas Mahasiswa';
         document.getElementById('pdmModalSub').innerText = `NIM: ${item.nim} • Dikirim: ${item.tanggal} • Tipe: ${item.tipe}`;
         document.getElementById('pdmModalOpenDrive').href = item.link || '#';
-
         const body = document.getElementById('pdmModalBody');
         body.innerHTML = `<div style="text-align:center; padding:36px; color:#64748b;"><i class="fas fa-spinner fa-spin" style="font-size:1.6rem; margin-bottom:10px; display:block;"></i>Membaca daftar file di dalam folder Google Drive...</div>`;
         document.getElementById('pdmFilesModal').classList.add('show');
@@ -1329,48 +1136,18 @@
         try {
             const res = await fetch(`${CMS_SCRIPT_URL}?type=folder_files&folderId=${encodeURIComponent(item.folderId)}&ts=${Date.now()}`);
             const json = await res.json();
-
-            if (json.status !== 'ok') {
-                body.innerHTML = `<div style="text-align:center; padding:28px; color:#b91c1c; background:#fef2f2; border-radius:10px; border:1px solid #fecaca;">
-                    <i class="fas fa-exclamation-circle" style="font-size:1.6rem; margin-bottom:8px; display:block;"></i>
-                    ${escapeAttr(json.message || 'Gagal membaca folder.')}
-                </div>`;
-                return;
-            }
-
-            if (!json.files || json.files.length === 0) {
-                body.innerHTML = `<div style="text-align:center; padding:32px; color:#64748b;">Folder ini kosong (tidak ada file di dalamnya).</div>`;
-                return;
-            }
-
+            if (json.status !== 'ok') { body.innerHTML = `<div style="text-align:center; padding:28px; color:#b91c1c; background:#fef2f2; border-radius:10px; border:1px solid #fecaca;"><i class="fas fa-exclamation-circle" style="font-size:1.6rem; margin-bottom:8px; display:block;"></i>${escapeAttr(json.message || 'Gagal membaca folder.')}</div>`; return; }
+            if (!json.files || !json.files.length) { body.innerHTML = `<div style="text-align:center; padding:32px; color:#64748b;">Folder ini kosong (tidak ada file di dalamnya).</div>`; return; }
             body.innerHTML = json.files.map(f => {
                 let icon = 'fa-file-alt', color = '#2d328a';
                 if (/pdf/i.test(f.mimeType)) { icon = 'fa-file-pdf'; color = '#ef4444'; }
                 else if (/image/i.test(f.mimeType)) { icon = 'fa-file-image'; color = '#0284c7'; }
                 else if (/zip|rar|compressed/i.test(f.mimeType)) { icon = 'fa-file-archive'; color = '#d97706'; }
-
-                return `<div class="pdm-file-row">
-                    <div class="pdm-file-info">
-                        <i class="fas ${icon}" style="color:${color};"></i>
-                        <div style="min-width:0;">
-                            <div class="pdm-file-name">${escapeAttr(f.name)}</div>
-                            <div class="pdm-file-size">${formatFileSize(f.size)}</div>
-                        </div>
-                    </div>
-                    <div class="pdm-file-actions">
-                        <a href="${escapeAttr(f.previewUrl)}" target="_blank" rel="noopener" class="btn-mini-preview"><i class="fas fa-eye"></i> Preview</a>
-                        <a href="${escapeAttr(f.downloadUrl)}" target="_blank" rel="noopener" class="btn-mini-download"><i class="fas fa-download"></i> Download</a>
-                    </div>
-                </div>`;
+                return `<div class="pdm-file-row"><div class="pdm-file-info"><i class="fas ${icon}" style="color:${color};"></i><div style="min-width:0;"><div class="pdm-file-name">${escapeAttr(f.name)}</div><div class="pdm-file-size">${formatFileSize(f.size)}</div></div></div><div class="pdm-file-actions"><a href="${escapeAttr(f.previewUrl)}" target="_blank" rel="noopener" class="btn-mini-preview"><i class="fas fa-eye"></i> Preview</a><a href="${escapeAttr(f.downloadUrl)}" target="_blank" rel="noopener" class="btn-mini-download"><i class="fas fa-download"></i> Download</a></div></div>`;
             }).join('');
-        } catch (err) {
-            body.innerHTML = `<div style="text-align:center; padding:28px; color:#ef4444;">Terjadi kesalahan jaringan saat membaca isi folder.</div>`;
-        }
+        } catch (err) { body.innerHTML = `<div style="text-align:center; padding:28px; color:#ef4444;">Terjadi kesalahan jaringan saat membaca isi folder.</div>`; }
     }
-
-    function closePdmFilesModal() {
-        document.getElementById('pdmFilesModal').classList.remove('show');
-    }
+    function closePdmFilesModal() { document.getElementById('pdmFilesModal').classList.remove('show'); }
 
     // --- UI & CMS LAINNYA ---
     function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active'); }
@@ -1382,39 +1159,33 @@
         if (t === 'menuInfra') renderNetworksTable();
         if (t === 'menuBerkasPDM') renderBerkasPDMTable();
         if (t === 'menuAkreditasi') renderAkreditasiTable();
-        if (t === 'menuBerkasMasuk' && dbBerkasMasuk.length === 0) loadRekapBerkasMasuk(false);
+        if (t === 'menuBerkasMasuk' && !dbBerkasMasuk.length) loadRekapBerkasMasuk(false);
         if (window.innerWidth <= 992) { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('active'); }
     }
     function showToast(msg, isErr) { const t = document.getElementById("toast"); t.innerHTML = msg; t.style.backgroundColor = isErr ? "var(--btn-red)" : "var(--btn-teal)"; t.className = "show"; setTimeout(() => t.className = "", 2600); }
     function handleLogout() { window.location.href = "index.html"; }
 
     function loadCMSData() {
-        const defaultInfra = { siakad: "Online", web: "Online", intranet: "Stabil", wifi1Name: "UMK-FREE-HOTSPOT", wifi1Signal: "Sangat Kuat", wifi1Area: "Halaman Utama, Kantin, & Taman", wifi2Name: "PUSDATIN-HIGH-SPEED", wifi2Signal: "100 Mbps", wifi2Area: "Gedung Rektorat Lt. 2", dcBandwidth: "1 Gbps", dcStorage: "50 TB", dcSecurity: "Firewall v3", dcBackup: "Daily Off-site", cyberText: "Sistem Keamanan Aktif.", networks: DEFAULT_NETWORKS };
-        const infraData = JSON.parse(localStorage.getItem('dbInfra_UMK')) || defaultInfra;
-        dbNetworks = Array.isArray(infraData.networks) && infraData.networks.length > 0 ? infraData.networks.map(n => ({ ...n, id: n.id || Date.now() + Math.random() })) : DEFAULT_NETWORKS.map(n => ({ ...n, id: Date.now() + Math.random() }));
-
+        const def = { siakad: "Online", web: "Online", intranet: "Stabil", wifi1Name: "UMK-FREE-HOTSPOT", wifi1Signal: "Sangat Kuat", wifi1Area: "Halaman Utama, Kantin, & Taman", wifi2Name: "PUSDATIN-HIGH-SPEED", wifi2Signal: "100 Mbps", wifi2Area: "Gedung Rektorat Lt. 2", dcBandwidth: "1 Gbps", dcStorage: "50 TB", dcSecurity: "Firewall v3", dcBackup: "Daily Off-site", cyberText: "Sistem Keamanan Aktif.", networks: DEFAULT_NETWORKS };
+        const inf = JSON.parse(localStorage.getItem('dbInfra_UMK')) || def;
+        dbNetworks = Array.isArray(inf.networks) && inf.networks.length ? inf.networks.map(n => ({ ...n, id: n.id || Date.now() + Math.random() })) : DEFAULT_NETWORKS.map(n => ({ ...n, id: Date.now() + Math.random() }));
         if (document.getElementById('setSiakad')) {
-            document.getElementById('setSiakad').value = infraData.siakad; document.getElementById('setWeb').value = infraData.web; document.getElementById('setIntranet').value = infraData.intranet;
-            document.getElementById('setWifi1Name').value = infraData.wifi1Name; document.getElementById('setWifi1Signal').value = infraData.wifi1Signal; document.getElementById('setWifi1Area').value = infraData.wifi1Area;
-            document.getElementById('setWifi2Name').value = infraData.wifi2Name; document.getElementById('setWifi2Signal').value = infraData.wifi2Signal; document.getElementById('setWifi2Area').value = infraData.wifi2Area;
-            document.getElementById('setDcBandwidth').value = infraData.dcBandwidth; document.getElementById('setDcStorage').value = infraData.dcStorage; document.getElementById('setDcSecurity').value = infraData.dcSecurity; document.getElementById('setDcBackup').value = infraData.dcBackup; document.getElementById('setCyberText').value = infraData.cyberText;
+            document.getElementById('setSiakad').value = inf.siakad; document.getElementById('setWeb').value = inf.web; document.getElementById('setIntranet').value = inf.intranet;
+            document.getElementById('setWifi1Name').value = inf.wifi1Name; document.getElementById('setWifi1Signal').value = inf.wifi1Signal; document.getElementById('setWifi1Area').value = inf.wifi1Area;
+            document.getElementById('setWifi2Name').value = inf.wifi2Name; document.getElementById('setWifi2Signal').value = inf.wifi2Signal; document.getElementById('setWifi2Area').value = inf.wifi2Area;
+            document.getElementById('setDcBandwidth').value = inf.dcBandwidth; document.getElementById('setDcStorage').value = inf.dcStorage; document.getElementById('setDcSecurity').value = inf.dcSecurity; document.getElementById('setDcBackup').value = inf.dcBackup; document.getElementById('setCyberText').value = inf.cyberText;
         }
-        const labData = JSON.parse(localStorage.getItem('dbLab_UMK')) || { heroT: "Laboratorium Komputer", heroD: "Fasilitas praktikum mahasiswa..." };
-        if (document.getElementById('setLabHeroTitle')) { document.getElementById('setLabHeroTitle').value = labData.heroT; document.getElementById('setLabHeroDesc').value = labData.heroD; }
-        const supData = JSON.parse(localStorage.getItem('dbSupport_UMK')) || { wa: "628123456789", email: "support@umkoe.ac.id", loc: "Gedung Rektorat", f1q: "", f1a: "", f2q: "", f2a: "", f3q: "", f3a: "", f4q: "", f4a: "" };
+        const lab = JSON.parse(localStorage.getItem('dbLab_UMK')) || { heroT: "Laboratorium Komputer", heroD: "Fasilitas praktikum mahasiswa..." };
+        if (document.getElementById('setLabHeroTitle')) { document.getElementById('setLabHeroTitle').value = lab.heroT; document.getElementById('setLabHeroDesc').value = lab.heroD; }
+        const sup = JSON.parse(localStorage.getItem('dbSupport_UMK')) || { wa: "628123456789", email: "support@umkoe.ac.id", loc: "Gedung Rektorat", f1q: "", f1a: "", f2q: "", f2a: "", f3q: "", f3a: "", f4q: "", f4a: "" };
         if (document.getElementById('setSupWa')) {
-            document.getElementById('setSupWa').value = supData.wa; document.getElementById('setSupEmail').value = supData.email; document.getElementById('setSupLoc').value = supData.loc;
-            document.getElementById('setFaq1Q').value = supData.f1q; document.getElementById('setFaq1A').value = supData.f1a; document.getElementById('setFaq2Q').value = supData.f2q; document.getElementById('setFaq2A').value = supData.f2a;
-            document.getElementById('setFaq3Q').value = supData.f3q; document.getElementById('setFaq3A').value = supData.f3a; document.getElementById('setFaq4Q').value = supData.f4q; document.getElementById('setFaq4A').value = supData.f4a;
+            document.getElementById('setSupWa').value = sup.wa; document.getElementById('setSupEmail').value = sup.email; document.getElementById('setSupLoc').value = sup.loc;
+            document.getElementById('setFaq1Q').value = sup.f1q; document.getElementById('setFaq1A').value = sup.f1a; document.getElementById('setFaq2Q').value = sup.f2q; document.getElementById('setFaq2A').value = sup.f2a;
+            document.getElementById('setFaq3Q').value = sup.f3q; document.getElementById('setFaq3A').value = sup.f3a; document.getElementById('setFaq4Q').value = sup.f4q; document.getElementById('setFaq4A').value = sup.f4a;
         }
     }
 
-    function saveInfra(e) {
-        e.preventDefault();
-        const existing = JSON.parse(localStorage.getItem('dbInfra_UMK')) || {};
-        localStorage.setItem('dbInfra_UMK', JSON.stringify({ ...existing, siakad: document.getElementById('setSiakad').value, web: document.getElementById('setWeb').value, intranet: document.getElementById('setIntranet').value, wifi1Name: document.getElementById('setWifi1Name').value, wifi1Signal: document.getElementById('setWifi1Signal').value, wifi1Area: document.getElementById('setWifi1Area').value, wifi2Name: document.getElementById('setWifi2Name').value, wifi2Signal: document.getElementById('setWifi2Signal').value, wifi2Area: document.getElementById('setWifi2Area').value, dcBandwidth: document.getElementById('setDcBandwidth').value, dcStorage: document.getElementById('setDcStorage').value, dcSecurity: document.getElementById('setDcSecurity').value, dcBackup: document.getElementById('setDcBackup').value, cyberText: document.getElementById('setCyberText').value }));
-        showToast("Info Infrastruktur Utama diperbarui!");
-    }
+    function saveInfra(e) { e.preventDefault(); const ex = JSON.parse(localStorage.getItem('dbInfra_UMK')) || {}; localStorage.setItem('dbInfra_UMK', JSON.stringify({ ...ex, siakad: document.getElementById('setSiakad').value, web: document.getElementById('setWeb').value, intranet: document.getElementById('setIntranet').value, wifi1Name: document.getElementById('setWifi1Name').value, wifi1Signal: document.getElementById('setWifi1Signal').value, wifi1Area: document.getElementById('setWifi1Area').value, wifi2Name: document.getElementById('setWifi2Name').value, wifi2Signal: document.getElementById('setWifi2Signal').value, wifi2Area: document.getElementById('setWifi2Area').value, dcBandwidth: document.getElementById('setDcBandwidth').value, dcStorage: document.getElementById('setDcStorage').value, dcSecurity: document.getElementById('setDcSecurity').value, dcBackup: document.getElementById('setDcBackup').value, cyberText: document.getElementById('setCyberText').value })); showToast("Info Infrastruktur Utama diperbarui!"); }
     function saveLab(e) { e.preventDefault(); localStorage.setItem('dbLab_UMK', JSON.stringify({ heroT: document.getElementById('setLabHeroTitle').value, heroD: document.getElementById('setLabHeroDesc').value })); showToast("Teks Halaman Lab diperbarui!"); }
     function saveSupport(e) { e.preventDefault(); localStorage.setItem('dbSupport_UMK', JSON.stringify({ wa: document.getElementById('setSupWa').value, email: document.getElementById('setSupEmail').value, loc: document.getElementById('setSupLoc').value, f1q: document.getElementById('setFaq1Q').value, f1a: document.getElementById('setFaq1A').value, f2q: document.getElementById('setFaq2Q').value, f2a: document.getElementById('setFaq2A').value, f3q: document.getElementById('setFaq3Q').value, f3a: document.getElementById('setFaq3A').value, f4q: document.getElementById('setFaq4Q').value, f4a: document.getElementById('setFaq4A').value })); showToast("Halaman Support IT diperbarui!"); }
 </script>
