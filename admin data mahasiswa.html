@@ -160,6 +160,55 @@
         .net-info-hint { background: #eff6ff; border-left: 4px solid var(--primary); padding: 12px 14px; font-size: 0.82rem; color: #334155; border-radius: 6px; margin-bottom: 14px; }
         .net-info-hint b { color: var(--primary); }
 
+        /* --- MODAL CEK & DOWNLOAD BERKAS MASUK PDM --- */
+        .badge-tipe { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
+        .badge-satuan { background: #eef2ff; color: var(--primary); }
+        .badge-link { background: #ecfeff; color: #0e7490; }
+        .badge-zip { background: #fef3c7; color: #b45309; }
+
+        .pdm-modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px); z-index: 9500; align-items: center; justify-content: center; padding: 16px;
+        }
+        .pdm-modal-overlay.show { display: flex; }
+        .pdm-modal-box {
+            background: #fff; width: 100%; max-width: 720px; max-height: 88vh; border-radius: 16px;
+            overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+        }
+        .pdm-modal-head {
+            background: linear-gradient(135deg, var(--primary), #1a1d5c); color: #fff;
+            padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        }
+        .pdm-modal-head h3 { font-size: 1rem; font-weight: 800; }
+        .pdm-modal-head p { font-size: 0.78rem; opacity: 0.88; margin-top: 2px; }
+        .pdm-modal-close {
+            background: rgba(255,255,255,0.18); border: none; color: #fff; width: 34px; height: 34px;
+            border-radius: 50%; cursor: pointer; font-size: 1rem;
+        }
+        .pdm-modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; background: #f8fafc; }
+        .pdm-file-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            background: #fff; border: 1px solid var(--border-color); border-radius: 10px;
+            padding: 12px 14px; margin-bottom: 10px; flex-wrap: wrap;
+        }
+        .pdm-file-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+        .pdm-file-info i { font-size: 1.35rem; color: #ef4444; flex-shrink: 0; }
+        .pdm-file-name { font-weight: 700; font-size: 0.86rem; color: var(--text-dark); word-break: break-all; }
+        .pdm-file-size { font-size: 0.74rem; color: var(--text-muted); }
+        .pdm-file-actions { display: flex; gap: 8px; flex-shrink: 0; }
+        .btn-mini-preview {
+            background: #eef2ff; color: var(--primary); padding: 6px 12px; border-radius: 7px;
+            font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .btn-mini-download {
+            background: var(--btn-teal); color: #fff; padding: 6px 12px; border-radius: 7px;
+            font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .pdm-modal-foot {
+            padding: 12px 20px; background: #fff; border-top: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+
         #toast { visibility: hidden; min-width: 260px; background-color: var(--btn-teal); color: #fff; text-align: center; border-radius: 10px; padding: 13px 20px; position: fixed; z-index: 9999; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
         #toast.show { visibility: visible; animation: fadein 0.3s, fadeout 0.4s 2.4s; }
         @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
@@ -209,6 +258,7 @@
             </div>
             <ul class="sidebar-menu">
                 <li onclick="switchMenu('menuDataMahasiswa')"><a href="javascript:void(0)" id="navDataMahasiswa" class="active"><i class="fas fa-database"></i> Data Mahasiswa</a></li>
+                <li onclick="switchMenu('menuBerkasMasuk')"><a href="javascript:void(0)" id="navBerkasMasuk"><i class="fas fa-inbox"></i> Berkas Masuk PDM</a></li>
                 <li onclick="switchMenu('menuBerkasPDM')"><a href="javascript:void(0)" id="navBerkasPDM"><i class="fas fa-file-upload"></i> Berkas Persyaratan PDM</a></li>
                 <li onclick="switchMenu('menuAkreditasi')"><a href="javascript:void(0)" id="navAkreditasi"><i class="fas fa-award"></i> Sertifikat Akreditasi</a></li>
                 <li onclick="switchMenu('menuInfra')"><a href="javascript:void(0)" id="navInfra"><i class="fas fa-network-wired"></i> Info Infrastruktur</a></li>
@@ -288,6 +338,81 @@
                                 <button class="page-btn" id="mhsPrevBtn" onclick="changeMhsPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
                                 <span id="mhsPageNumbers" style="display:inline-flex; gap:5px;"></span>
                                 <button class="page-btn" id="mhsNextBtn" onclick="changeMhsPage(1)">Next <i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MENU BERKAS MASUK PDM MAHASISWA ==================== -->
+            <section id="menuBerkasMasuk" class="content-section">
+                <div class="page-header">
+                    <h2>Berkas Masuk PDM Mahasiswa</h2>
+                    <div class="page-header-actions">
+                        <button class="btn-new" onclick="loadRekapBerkasMasuk(true)"><i class="fas fa-sync-alt"></i> Muat Ulang Data</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span><i class="fas fa-inbox" style="color:var(--primary); margin-right:6px;"></i> Daftar Kiriman File Perubahan Data Mahasiswa (Nama / NIM)</span>
+                        <span id="berkasMasukTotalBadge" style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">0 kiriman</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-toolbar">
+                            <div class="toolbar-group">
+                                <div class="filter-item">
+                                    <label for="berkasMasukPerPage">Tampilkan</label>
+                                    <select id="berkasMasukPerPage" class="filter-control" onchange="changeBerkasMasukPerPage()">
+                                        <option value="10" selected>10 data</option>
+                                        <option value="50">50 data</option>
+                                        <option value="100">100 data</option>
+                                        <option value="all">Tampilkan Semua</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label for="filterTipeMasuk">Tipe Upload</label>
+                                    <select id="filterTipeMasuk" class="filter-control" onchange="filterBerkasMasuk()">
+                                        <option value="ALL">Semua Tipe</option>
+                                        <option value="SATUAN">SATUAN</option>
+                                        <option value="LINK">LINK</option>
+                                        <option value="ZIP">ZIP</option>
+                                    </select>
+                                </div>
+                                <div class="filter-item">
+                                    <label for="searchBerkasMasuk">Cari Nama / NIM</label>
+                                    <div class="search-wrap">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="searchBerkasMasuk" class="filter-control" placeholder="Ketik Nama atau NIM..." oninput="filterBerkasMasuk()">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table style="min-width: 960px;">
+                                <thead>
+                                    <tr>
+                                        <th style="width:50px;">No</th>
+                                        <th style="width:16%;">Tanggal Kirim</th>
+                                        <th style="width:14%;">NIM</th>
+                                        <th style="width:26%;">Nama Mahasiswa</th>
+                                        <th style="width:10%; text-align:center;">Tipe</th>
+                                        <th style="width:30%; text-align:center;">Aksi Berkas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="berkasMasukTableBody">
+                                    <tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas masuk...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="pagination-bar">
+                            <div class="pagination-info" id="berkasMasukPageInfo">Menampilkan 0 - 0 dari 0 kiriman</div>
+                            <div class="pagination-controls">
+                                <button class="page-btn" id="berkasMasukPrevBtn" onclick="changeBerkasMasukPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                                <span id="berkasMasukPageNumbers" style="display:inline-flex; gap:5px;"></span>
+                                <button class="page-btn" id="berkasMasukNextBtn" onclick="changeBerkasMasukPage(1)">Next <i class="fas fa-chevron-right"></i></button>
                             </div>
                         </div>
                     </div>
@@ -522,6 +647,26 @@
         </main>
     </div>
 
+    <!-- MODAL DAFTAR FILE & DOWNLOAD BERKAS MAHASISWA -->
+    <div class="pdm-modal-overlay" id="pdmFilesModal" onclick="if(event.target.id==='pdmFilesModal') closePdmFilesModal()">
+        <div class="pdm-modal-box">
+            <div class="pdm-modal-head">
+                <div>
+                    <h3 id="pdmModalTitle">Berkas Mahasiswa</h3>
+                    <p id="pdmModalSub">NIM • Tanggal</p>
+                </div>
+                <button class="pdm-modal-close" onclick="closePdmFilesModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="pdm-modal-body" id="pdmModalBody"></div>
+            <div class="pdm-modal-foot">
+                <span style="font-size:0.78rem; color:var(--text-muted);">Klik Download untuk mengunduh berkas ke perangkat Anda.</span>
+                <a href="#" id="pdmModalOpenDrive" target="_blank" rel="noopener" class="btn-new" style="text-decoration:none; padding:8px 14px; font-size:0.8rem;">
+                    <i class="fab fa-google-drive"></i> Buka Folder di Drive
+                </a>
+            </div>
+        </div>
+    </div>
+
 <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGz5YxurtaxYI5OmmgCqBniyqhvxNZ9ETDDftk0LyZzpc1YXtsJzy8JrRMicJEz1bm/exec";
     const CMS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl_3eSaAA6rdKlv5HLM_3wG0ov8fVLneqX7k_arWka0BhZ6Pz1uTC5WYaKFohTQx6ncg/exec";
@@ -532,6 +677,7 @@
     let currentAkreditasiPage = 1, akreditasiPerPage = 10;
     let dbNetworks = [], currentNetPage = 1;
     const netPerPage = 10;
+    let dbBerkasMasuk = [], currentBerkasMasukPage = 1, berkasMasukPerPage = 10;
 
     const DEFAULT_NETWORKS = [
         { name: "UMK-FREE-HOTSPOT", area: "Halaman Utama, Kantin & Taman", status: "Online", exp: 96, uptime: "24h 12m", clients: 312, up: "84 Mbps", down: "210 Mbps", security: "WPA2" },
@@ -1050,6 +1196,182 @@
     function deleteAkreditasiRow(id) { if (confirm("Hapus berkas akreditasi ini?")) { dbAkreditasi = dbAkreditasi.filter(a => a.id !== id); renderAkreditasiTable(); } }
     async function saveAkreditasi() { localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi)); await sendToBackend('saveAkreditasi', dbAkreditasi); showToast("Berkas Sertifikat Akreditasi berhasil disimpan ke Spreadsheet!"); }
 
+    // ==================== BERKAS MASUK PDM MAHASISWA ====================
+    async function loadRekapBerkasMasuk(showNotif) {
+        const tbody = document.getElementById('berkasMasukTableBody');
+        if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Mengambil data dari Google Sheets...</td></tr>`;
+        try {
+            const res = await fetch(CMS_SCRIPT_URL + "?type=rekap_pdm&ts=" + Date.now());
+            const json = await res.json();
+            dbBerkasMasuk = Array.isArray(json.data) ? json.data : [];
+            currentBerkasMasukPage = 1;
+            renderBerkasMasukTable();
+            if (showNotif) showToast(`Berhasil memuat ${dbBerkasMasuk.length} kiriman PDM!`);
+        } catch (err) {
+            if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#ef4444;">Gagal memuat data. Pastikan Code.gs sudah di-deploy ulang.</td></tr>`;
+        }
+    }
+
+    function getFilteredBerkasMasuk() {
+        const kw = (document.getElementById('searchBerkasMasuk')?.value || '').trim().toLowerCase();
+        const tipe = document.getElementById('filterTipeMasuk')?.value || 'ALL';
+        return dbBerkasMasuk.filter(item => {
+            const matchTipe = tipe === 'ALL' || String(item.tipe || '').toUpperCase() === tipe;
+            const matchKw = !kw || String(item.nama || '').toLowerCase().includes(kw) || String(item.nim || '').toLowerCase().includes(kw);
+            return matchTipe && matchKw;
+        });
+    }
+
+    function filterBerkasMasuk() { currentBerkasMasukPage = 1; renderBerkasMasukTable(); }
+    function changeBerkasMasukPerPage() {
+        const v = document.getElementById('berkasMasukPerPage').value;
+        berkasMasukPerPage = v === 'all' ? 'all' : (parseInt(v, 10) || 10);
+        currentBerkasMasukPage = 1; renderBerkasMasukTable();
+    }
+    function changeBerkasMasukPage(dir) { currentBerkasMasukPage += dir; renderBerkasMasukTable(); }
+    function goToBerkasMasukPage(p) { currentBerkasMasukPage = p; renderBerkasMasukTable(); }
+
+    function renderBerkasMasukTable() {
+        const tbody = document.getElementById('berkasMasukTableBody');
+        if (!tbody) return;
+        const filtered = getFilteredBerkasMasuk();
+        const totalItems = filtered.length;
+        document.getElementById('berkasMasukTotalBadge').innerText = `${totalItems} kiriman`;
+
+        const limit = berkasMasukPerPage === 'all' ? (totalItems || 1) : berkasMasukPerPage;
+        const totalPages = Math.ceil(totalItems / limit) || 1;
+        if (currentBerkasMasukPage > totalPages) currentBerkasMasukPage = totalPages;
+        if (currentBerkasMasukPage < 1) currentBerkasMasukPage = 1;
+
+        const startIdx = (currentBerkasMasukPage - 1) * limit;
+        const endIdx = Math.min(startIdx + limit, totalItems);
+        const pageItems = filtered.slice(startIdx, endIdx);
+
+        tbody.innerHTML = '';
+        if (pageItems.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;">Tidak ada kiriman berkas PDM yang cocok.</td></tr>`;
+        } else {
+            pageItems.forEach((item, idx) => {
+                const tUpper = String(item.tipe || '').toUpperCase();
+                const badgeCls = tUpper === 'ZIP' ? 'badge-zip' : (tUpper === 'LINK' ? 'badge-link' : 'badge-satuan');
+                const realIdx = dbBerkasMasuk.indexOf(item);
+
+                let aksiHtml = '';
+                if (item.folderId) {
+                    aksiHtml = `
+                        <button class="btn-excel" style="padding:6px 12px; font-size:0.78rem;" onclick="openPdmFilesModal(${realIdx})">
+                            <i class="fas fa-download"></i> Cek & Download File
+                        </button>
+                        <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;" title="Buka Folder di Google Drive">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>`;
+                } else if (item.fileId) {
+                    aksiHtml = `
+                        <a href="https://drive.google.com/uc?export=download&id=${escapeAttr(item.fileId)}" target="_blank" rel="noopener" class="btn-excel" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;">
+                            <i class="fas fa-download"></i> Download File
+                        </a>
+                        <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;">
+                            <i class="fas fa-eye"></i>
+                        </a>`;
+                } else if (item.link) {
+                    aksiHtml = `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-new" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;"><i class="fas fa-external-link-alt"></i> Buka Link</a>`;
+                } else {
+                    aksiHtml = `<span style="color:#94a3b8; font-size:0.78rem;">Tidak ada link</span>`;
+                }
+
+                tbody.innerHTML += `<tr>
+                    <td style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
+                    <td style="font-size:0.8rem; color:#475569;">${escapeAttr(item.tanggal)}</td>
+                    <td style="font-family:monospace; font-weight:700;">${escapeAttr(item.nim)}</td>
+                    <td><strong>${escapeAttr(item.nama)}</strong></td>
+                    <td style="text-align:center;"><span class="badge-tipe ${badgeCls}">${escapeAttr(item.tipe)}</span></td>
+                    <td style="text-align:center;"><div style="display:inline-flex; gap:6px; align-items:center; justify-content:center;">${aksiHtml}</div></td>
+                </tr>`;
+            });
+        }
+
+        document.getElementById('berkasMasukPageInfo').innerHTML = totalItems === 0
+            ? `Menampilkan <b>0</b> kiriman`
+            : `Menampilkan <b>${startIdx + 1} - ${endIdx}</b> dari <b>${totalItems}</b> kiriman (Halaman ${currentBerkasMasukPage} / ${totalPages})`;
+        document.getElementById('berkasMasukPrevBtn').disabled = currentBerkasMasukPage === 1;
+        document.getElementById('berkasMasukNextBtn').disabled = currentBerkasMasukPage === totalPages;
+
+        const pageNumbersEl = document.getElementById('berkasMasukPageNumbers');
+        pageNumbersEl.innerHTML = '';
+        let startPage = Math.max(1, currentBerkasMasukPage - 2), endPage = Math.min(totalPages, startPage + 4);
+        if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
+        for (let p = startPage; p <= endPage; p++) {
+            const btn = document.createElement('button');
+            btn.className = `page-btn ${p === currentBerkasMasukPage ? 'active-page' : ''}`;
+            btn.innerText = p; btn.onclick = () => goToBerkasMasukPage(p);
+            pageNumbersEl.appendChild(btn);
+        }
+    }
+
+    function formatFileSize(bytes) {
+        if (!bytes) return '';
+        const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'], i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    async function openPdmFilesModal(index) {
+        const item = dbBerkasMasuk[index];
+        if (!item) return;
+
+        document.getElementById('pdmModalTitle').innerText = item.nama || 'Berkas Mahasiswa';
+        document.getElementById('pdmModalSub').innerText = `NIM: ${item.nim} • Dikirim: ${item.tanggal} • Tipe: ${item.tipe}`;
+        document.getElementById('pdmModalOpenDrive').href = item.link || '#';
+
+        const body = document.getElementById('pdmModalBody');
+        body.innerHTML = `<div style="text-align:center; padding:36px; color:#64748b;"><i class="fas fa-spinner fa-spin" style="font-size:1.6rem; margin-bottom:10px; display:block;"></i>Membaca daftar file di dalam folder Google Drive...</div>`;
+        document.getElementById('pdmFilesModal').classList.add('show');
+
+        try {
+            const res = await fetch(`${CMS_SCRIPT_URL}?type=folder_files&folderId=${encodeURIComponent(item.folderId)}&ts=${Date.now()}`);
+            const json = await res.json();
+
+            if (json.status !== 'ok') {
+                body.innerHTML = `<div style="text-align:center; padding:28px; color:#b91c1c; background:#fef2f2; border-radius:10px; border:1px solid #fecaca;">
+                    <i class="fas fa-exclamation-circle" style="font-size:1.6rem; margin-bottom:8px; display:block;"></i>
+                    ${escapeAttr(json.message || 'Gagal membaca folder.')}
+                </div>`;
+                return;
+            }
+
+            if (!json.files || json.files.length === 0) {
+                body.innerHTML = `<div style="text-align:center; padding:32px; color:#64748b;">Folder ini kosong (tidak ada file di dalamnya).</div>`;
+                return;
+            }
+
+            body.innerHTML = json.files.map(f => {
+                let icon = 'fa-file-alt', color = '#2d328a';
+                if (/pdf/i.test(f.mimeType)) { icon = 'fa-file-pdf'; color = '#ef4444'; }
+                else if (/image/i.test(f.mimeType)) { icon = 'fa-file-image'; color = '#0284c7'; }
+                else if (/zip|rar|compressed/i.test(f.mimeType)) { icon = 'fa-file-archive'; color = '#d97706'; }
+
+                return `<div class="pdm-file-row">
+                    <div class="pdm-file-info">
+                        <i class="fas ${icon}" style="color:${color};"></i>
+                        <div style="min-width:0;">
+                            <div class="pdm-file-name">${escapeAttr(f.name)}</div>
+                            <div class="pdm-file-size">${formatFileSize(f.size)}</div>
+                        </div>
+                    </div>
+                    <div class="pdm-file-actions">
+                        <a href="${escapeAttr(f.previewUrl)}" target="_blank" rel="noopener" class="btn-mini-preview"><i class="fas fa-eye"></i> Preview</a>
+                        <a href="${escapeAttr(f.downloadUrl)}" target="_blank" rel="noopener" class="btn-mini-download"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>`;
+            }).join('');
+        } catch (err) {
+            body.innerHTML = `<div style="text-align:center; padding:28px; color:#ef4444;">Terjadi kesalahan jaringan saat membaca isi folder.</div>`;
+        }
+    }
+
+    function closePdmFilesModal() {
+        document.getElementById('pdmFilesModal').classList.remove('show');
+    }
+
     // --- UI & CMS LAINNYA ---
     function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active'); }
     function switchMenu(t) {
@@ -1060,6 +1382,7 @@
         if (t === 'menuInfra') renderNetworksTable();
         if (t === 'menuBerkasPDM') renderBerkasPDMTable();
         if (t === 'menuAkreditasi') renderAkreditasiTable();
+        if (t === 'menuBerkasMasuk' && dbBerkasMasuk.length === 0) loadRekapBerkasMasuk(false);
         if (window.innerWidth <= 992) { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('active'); }
     }
     function showToast(msg, isErr) { const t = document.getElementById("toast"); t.innerHTML = msg; t.style.backgroundColor = isErr ? "var(--btn-red)" : "var(--btn-teal)"; t.className = "show"; setTimeout(() => t.className = "", 2600); }
