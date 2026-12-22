@@ -64,10 +64,12 @@
         .topbar-left { display: flex; align-items: center; gap: 18px; }
         .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer; }
         .brand-badge {
-            width: 34px; height: 34px; border-radius: 10px;
-            background: linear-gradient(135deg, #6366f1, #4338ca);
-            display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1rem;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28);
+            width: 38px; height: 38px; border-radius: 10px;
+            background: #eef4ff; padding: 4px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .brand-badge img {
+            width: 100%; height: 100%; object-fit: contain; display: block;
         }
         .brand-title { font-size: 1.05rem; font-weight: 800; color: #1e3a8a; letter-spacing: 0.3px; }
         .btn-menu-toggle {
@@ -442,7 +444,9 @@
         <header class="topbar">
             <div class="topbar-left">
                 <div class="topbar-brand" onclick="switchMenu('menuDashboard')">
-                    <div class="brand-badge"><i class="fas fa-chart-line"></i></div>
+                    <div class="brand-badge">
+                        <img src="https://umkoe.ac.id/wp-content/uploads/2025/07/Logo-UMKOE-Warna-1.png" alt="Logo PUSDATIN UMK">
+                    </div>
                     <span class="brand-title">PUSDATIN UMK</span>
                 </div>
                 <button class="btn-menu-toggle" onclick="toggleSidebar()" title="Tampilkan / Sembunyikan Sidebar" aria-label="Menu">
@@ -761,12 +765,12 @@
                             </div>
 
                             <div class="table-container">
-                                <table style="min-width: 1050px;">
+                                <table style="min-width: 1080px;">
                                     <thead>
                                         <tr>
                                             <th style="width:45px;">No</th><th style="width:14%;">Tanggal Kirim</th><th style="width:12%;">NIM</th>
-                                            <th style="width:22%;">Nama Mahasiswa</th><th style="width:9%; text-align:center;">Tipe</th>
-                                            <th style="width:16%; text-align:center;">Status Proses</th><th style="width:24%; text-align:center;">Aksi Berkas</th>
+                                            <th style="width:21%;">Nama Mahasiswa</th><th style="width:8%; text-align:center;">Tipe</th>
+                                            <th style="width:15%; text-align:center;">Status Proses</th><th style="width:26%; text-align:center;">Aksi Berkas</th>
                                         </tr>
                                     </thead>
                                     <tbody id="berkasMasukTableBody"><tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas masuk...</td></tr></tbody>
@@ -1323,7 +1327,7 @@
         if (dataObj) params.append('data', JSON.stringify(dataObj));
         if (id) params.append('id', id);
 
-        const targetUrl = (action === 'saveAkreditasi' || action === 'saveBerkasPDM' || action === 'updateStatusPdm') ? CMS_SCRIPT_URL : SCRIPT_URL;
+        const targetUrl = (action === 'saveAkreditasi' || action === 'saveBerkasPDM' || action === 'updateStatusPdm' || action === 'deleteRekapPdm') ? CMS_SCRIPT_URL : SCRIPT_URL;
         try {
             await fetch(targetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() });
             showToast("Sinkron Berhasil!");
@@ -1446,7 +1450,7 @@
     function deleteAkreditasiRow(id) { if (confirm("Hapus berkas akreditasi ini?")) { dbAkreditasi = dbAkreditasi.filter(a => a.id !== id); renderAkreditasiTable(); updateDashboardOverview(); } }
     async function saveAkreditasi() { localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi)); await sendToBackend('saveAkreditasi', dbAkreditasi); showToast("Berkas Sertifikat Akreditasi berhasil disimpan!"); }
 
-    // ==================== BERKAS MASUK PDM + NOTIFIKASI SURAT ====================
+    // ==================== BERKAS MASUK PDM + NOTIFIKASI SURAT + HAPUS ====================
     function updatePdmNotifBadge() {
         const belumCount = dbBerkasMasuk.filter(item => item.status !== 'Sudah Diproses').length;
         const badge = document.getElementById('pdmNotifBadge');
@@ -1463,6 +1467,25 @@
         item.status = (item.status === 'Sudah Diproses') ? 'Belum Diproses' : 'Sudah Diproses';
         updatePdmNotifBadge(); renderBerkasMasukTable();
         sendToBackend('updateStatusPdm', { row: item.row, nim: item.nim, status: item.status });
+    }
+
+    async function deleteBerkasMasuk(index) {
+        const item = dbBerkasMasuk[index];
+        if (!item) return;
+        if (!confirm(`Hapus data kiriman PDM atas nama "${item.nama}" (${item.nim})?`)) return;
+
+        dbBerkasMasuk.splice(index, 1);
+        updatePdmNotifBadge();
+        renderBerkasMasukTable();
+
+        await sendToBackend('deleteRekapPdm', {
+            row: item.row,
+            nim: item.nim,
+            nama: item.nama,
+            tanggal: item.tanggal
+        });
+        // Sinkronkan ulang nomor baris agar penghapusan berikutnya tetap akurat
+        setTimeout(() => loadRekapBerkasMasuk(false), 1800);
     }
 
     async function loadRekapBerkasMasuk(showNotif) {
@@ -1526,6 +1549,8 @@
                 else if (item.link) aksiHtml = `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-new" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;"><i class="fas fa-external-link-alt"></i> Buka Link</a>`;
                 else aksiHtml = `<span style="color:#94a3b8; font-size:0.78rem;">Tidak ada link</span>`;
 
+                const hapusBtnHtml = `<button class="btn-delete" style="padding:6px 10px; font-size:0.78rem;" onclick="deleteBerkasMasuk(${realIdx})" title="Hapus Data Kiriman"><i class="fas fa-trash"></i></button>`;
+
                 tbody.innerHTML += `<tr class="${isDone ? 'row-sudah-proses' : 'row-belum-proses'}">
                     <td style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
                     <td style="font-size:0.8rem; color:#475569;">${escapeAttr(item.tanggal)}</td>
@@ -1533,7 +1558,7 @@
                     <td><strong>${escapeAttr(item.nama)}</strong></td>
                     <td style="text-align:center;"><span class="badge-tipe ${badgeCls}">${escapeAttr(item.tipe)}</span></td>
                     <td style="text-align:center;">${statusBtnHtml}</td>
-                    <td style="text-align:center;"><div style="display:inline-flex; gap:6px; align-items:center; justify-content:center;">${aksiHtml}</div></td>
+                    <td style="text-align:center;"><div style="display:inline-flex; gap:6px; align-items:center; justify-content:center;">${aksiHtml}${hapusBtnHtml}</div></td>
                 </tr>`;
             });
         }
