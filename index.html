@@ -212,7 +212,6 @@
             border: 1px solid #edf2f7;
         }
 
-        /* Hover hanya di layar Desktop agar tidak bentrok dengan klik di HP */
         @media (min-width: 1201px) {
             .nav-links li:hover > .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
             .sub-dropdown:hover .sub-dropdown-content { opacity: 1; visibility: visible; transform: translateX(0); }
@@ -237,9 +236,51 @@
             align-items: center;
             gap: 50px;
             color: white;
+            overflow: hidden;
         }
-        .hero-content h1 { font-size: clamp(2.1rem, 4.5vw, 3.8rem); font-weight: 800; margin-bottom: 20px; line-height: 1.15; }
-        .hero-content p { font-size: clamp(0.95rem, 1.5vw, 1.12rem); margin-bottom: 34px; opacity: 0.92; line-height: 1.75; max-width: 600px; }
+
+        /* --- Lapisan Gambar Ilustrasi Hero (Dinamis dari Admin) --- */
+        .hero-illust-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+        }
+        .hero-illust-img {
+            height: 92%;
+            width: auto;
+            max-width: 68%;
+            object-fit: contain;
+            object-position: left bottom;
+            opacity: 0.32;
+            transition: opacity 0.35s ease;
+            -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+            mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .hero-content, .hero-right {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content h1 {
+            font-size: clamp(2.1rem, 4.5vw, 3.8rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.15;
+            text-shadow: 0 4px 20px rgba(15, 23, 42, 0.28);
+        }
+        .hero-content p {
+            font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+            margin-bottom: 34px;
+            opacity: 0.95;
+            line-height: 1.75;
+            max-width: 600px;
+            text-shadow: 0 2px 12px rgba(15, 23, 42, 0.25);
+        }
         .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
         .btn-hero-white {
             background: white; color: var(--primary); padding: 15px 30px; border-radius: 14px;
@@ -248,12 +289,12 @@
         }
         .btn-hero-white:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
         .btn-hero-outline {
-            background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px);
             border: 1px solid rgba(255,255,255,0.35); color: white; padding: 15px 30px;
             border-radius: 14px; text-decoration: none; font-weight: 600; display: inline-flex;
             align-items: center; justify-content: center; gap: 10px; transition: var(--transition);
         }
-        .btn-hero-outline:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+        .btn-hero-outline:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
 
         /* Right Section Services */
         .hero-right { display: flex; flex-direction: column; gap: 22px; }
@@ -275,9 +316,9 @@
 
         .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
         .service-card {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             padding: 28px 20px;
             border-radius: 20px;
             text-align: center;
@@ -289,7 +330,7 @@
             justify-content: center;
             transition: var(--transition);
         }
-        .service-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.18); }
+        .service-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.2); }
         .service-icon { font-size: 1.9rem; color: var(--accent); margin-bottom: 12px; }
         .service-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
         .service-desc { font-size: 0.8rem; opacity: 0.85; line-height: 1.4; }
@@ -304,7 +345,7 @@
             padding: 0 90px;
             font-size: 0.84rem;
             font-weight: 500;
-            color: rgba(255, 255, 255, 0.82);
+            color: rgba(255, 255, 255, 0.85);
             letter-spacing: 0.3px;
             z-index: 5;
         }
@@ -409,18 +450,13 @@
                 width: 100%;
                 min-width: 0;
             }
-            .sub-dropdown-content {
-                background: #eef2ff;
-                margin-left: 0;
-            }
+            .sub-dropdown-content { background: #eef2ff; margin-left: 0; }
 
             .nav-links li.active-mobile > .dropdown-content,
             .sub-dropdown.active-mobile > .sub-dropdown-content { display: block; }
 
             .has-dropdown > a i.fa-chevron-down,
-            .sub-dropdown > a i.fa-chevron-right {
-                transition: transform 0.25s ease;
-            }
+            .sub-dropdown > a i.fa-chevron-right { transition: transform 0.25s ease; }
             .has-dropdown.active-mobile > a i.fa-chevron-down { transform: rotate(180deg); }
             .sub-dropdown.active-mobile > a i.fa-chevron-right { transform: rotate(90deg); }
 
@@ -429,6 +465,14 @@
                 text-align: center;
                 padding: 115px 6% 85px;
                 gap: 36px;
+            }
+            .hero-illust-wrap { justify-content: center; }
+            .hero-illust-img {
+                max-width: 100%;
+                height: 68%;
+                object-position: center bottom;
+                -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 55%, rgba(0, 0, 0, 0) 100%);
+                mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 55%, rgba(0, 0, 0, 0) 100%);
             }
             .hero-content p { margin: 0 auto 28px; }
             .hero-btns { justify-content: center; }
@@ -465,7 +509,7 @@
 
             .chat-toggler { bottom: 18px; right: 18px; width: 52px; height: 52px; font-size: 20px; }
             .chat-container { bottom: 80px; right: 16px; width: calc(100vw - 32px); }
-            .chat-input input { font-size: 16px; } /* Mencegah auto-zoom di iOS/HP */
+            .chat-input input { font-size: 16px; }
         }
 
         @media (max-width: 480px) {
@@ -589,6 +633,11 @@
     </header>
 
     <section class="hero">
+        <!-- LAPISAN GAMBAR ILUSTRASI DINAMIS -->
+        <div class="hero-illust-wrap" id="heroIllustWrap">
+            <img id="heroIllustImg" class="hero-illust-img" src="https://drive.google.com/thumbnail?id=1q-Ic11gKV2GYv5IzUYF1bVjWIFXr069R&sz=w1600" alt="Ilustrasi PUSDATIN UMK" onerror="this.style.display='none'">
+        </div>
+
         <div class="hero-content">
             <h1>Pusat Data <br><span style="color: var(--accent);">dan Informasi</span></h1>
             <p>Mengelola infrastruktur IT, keamanan siber, dan integrasi sistem informasi untuk mewujudkan ekosistem digital Universitas Muhammadiyah Kupang yang handal.</p>
@@ -637,6 +686,55 @@
     </div>
 
     <script>
+        const CMS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl_3eSaAA6rdKlv5HLM_3wG0ov8fVLneqX7k_arWka0BhZ6Pz1uTC5WYaKFohTQx6ncg/exec";
+        const DEFAULT_HERO_CONFIG = {
+            enabled: true,
+            opacity: 0.32,
+            activeUrl: "https://drive.google.com/file/d/1q-Ic11gKV2GYv5IzUYF1bVjWIFXr069R/view?usp=sharing"
+        };
+
+        function resolveHeroImageUrl(url) {
+            const clean = String(url || '').trim();
+            if (!clean) return '';
+            const m = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (m && !clean.includes('/folders/')) {
+                return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600`;
+            }
+            return clean;
+        }
+
+        function applyHeroBanner(cfg) {
+            const wrap = document.getElementById('heroIllustWrap');
+            const img = document.getElementById('heroIllustImg');
+            if (!wrap || !img || !cfg) return;
+
+            const resolvedUrl = resolveHeroImageUrl(cfg.activeUrl);
+            if (cfg.enabled === false || !resolvedUrl) {
+                wrap.style.display = 'none';
+                return;
+            }
+            wrap.style.display = 'flex';
+            img.style.display = 'block';
+            img.style.opacity = typeof cfg.opacity === 'number' ? cfg.opacity : 0.32;
+            if (img.src !== resolvedUrl) img.src = resolvedUrl;
+        }
+
+        async function loadHeroBanner() {
+            const cached = JSON.parse(localStorage.getItem('dbHeroBanner_UMK') || 'null');
+            applyHeroBanner(cached || DEFAULT_HERO_CONFIG);
+
+            try {
+                const res = await fetch(CMS_SCRIPT_URL + "?type=cms&ts=" + Date.now());
+                const data = await res.json();
+                if (data && data.hero_banner) {
+                    localStorage.setItem('dbHeroBanner_UMK', JSON.stringify(data.hero_banner));
+                    applyHeroBanner(data.hero_banner);
+                }
+            } catch (e) {}
+        }
+
+        window.addEventListener('load', loadHeroBanner);
+
         // --- LOGIKA NAVIGASI MENU ---
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navWrapper = document.getElementById('navWrapper');
@@ -655,8 +753,7 @@
 
         mobileMenuBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const willOpen = !navWrapper.classList.contains('active');
-            setMobileMenu(willOpen);
+            setMobileMenu(!navWrapper.classList.contains('active'));
         });
 
         navOverlay.addEventListener('click', () => setMobileMenu(false));
@@ -727,7 +824,6 @@
             chatBox.appendChild(messageDiv);
         }
 
-        // Logika Respons Chatbot PUSDATIN Tersinkronisasi dengan Menu
         function generateBotResponse(input) {
             if (input.includes('pdm') || input.includes('cek status') || input.includes('progres') || input.includes('perkembangan')) {
                 return `Untuk memantau status PDM Anda:<br><br>
@@ -761,7 +857,6 @@
         // --- AKSES RAHASIA ADMIN (TANPA TOMBOL DI BERANDA) ---
         const adminUrl = "https://sambirampas.github.io/Pusdatin-Umkoe/admin%20data%20mahasiswa.html";
 
-        // Cara 1: Klik Logo UMKOE 5 kali berturut-turut dalam 2 detik
         let logoClickCount = 0;
         let logoClickTimer;
         const logoElement = document.querySelector('.logo-container');
@@ -780,7 +875,6 @@
             }
         });
 
-        // Cara 2: Tekan Ctrl + Shift + A di Keyboard
         document.addEventListener('keydown', (e) => {
             if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
                 e.preventDefault();
