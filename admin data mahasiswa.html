@@ -68,9 +68,7 @@
             background: #eef4ff; padding: 4px;
             display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .brand-badge img {
-            width: 100%; height: 100%; object-fit: contain; display: block;
-        }
+        .brand-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .brand-title { font-size: 1.05rem; font-weight: 800; color: #1e3a8a; letter-spacing: 0.3px; }
         .btn-menu-toggle {
             background: transparent; border: none; color: #334155; width: 36px; height: 36px;
@@ -191,9 +189,7 @@
                         radial-gradient(circle at 80% 85%, rgba(147,197,253,0.3), transparent 50%);
             pointer-events: none;
         }
-        .floating-icons-row {
-            display: flex; gap: 22px; margin-bottom: 18px; position: relative; z-index: 2;
-        }
+        .floating-icons-row { display: flex; gap: 22px; margin-bottom: 18px; position: relative; z-index: 2; }
         .float-circle {
             width: 56px; height: 56px; border-radius: 50%; background: #ffffff;
             display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
@@ -208,10 +204,7 @@
             background: rgba(255, 255, 255, 0.96); border-radius: 14px; padding: 14px;
             box-shadow: 0 16px 36px rgba(15, 23, 42, 0.24); border: 4px solid #1e40af;
         }
-        .mock-screen-head {
-            display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
-            font-size: 0.72rem; font-weight: 800; color: #1e3a8a;
-        }
+        .mock-screen-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.72rem; font-weight: 800; color: #1e3a8a; }
         .mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
         .mock-kpi { background: #eff6ff; border-radius: 8px; padding: 8px 6px; text-align: center; }
         .mock-kpi span { display: block; font-size: 0.62rem; color: #64748b; font-weight: 600; }
@@ -219,16 +212,9 @@
         .mock-bars { display: flex; align-items: flex-end; gap: 8px; height: 48px; padding: 6px 8px; background: #f8fafc; border-radius: 8px; }
         .mock-bar { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #3b82f6, #1d4ed8); }
 
-        .hero-pt-info {
-            padding: 36px 40px; display: flex; flex-direction: column; justify-content: center;
-        }
-        .pt-eyebrow {
-            font-size: 0.74rem; font-weight: 800; color: var(--primary); letter-spacing: 0.9px;
-            text-transform: uppercase; margin-bottom: 6px;
-        }
-        .pt-name {
-            font-size: 1.55rem; font-weight: 800; color: #0f172a; margin-bottom: 22px; line-height: 1.25;
-        }
+        .hero-pt-info { padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; }
+        .pt-eyebrow { font-size: 0.74rem; font-weight: 800; color: var(--primary); letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 6px; }
+        .pt-name { font-size: 1.55rem; font-weight: 800; color: #0f172a; margin-bottom: 22px; line-height: 1.25; }
         .pt-meta-list { display: flex; flex-direction: column; gap: 12px; }
         .pt-meta-row { display: grid; grid-template-columns: 125px 1fr; align-items: start; gap: 10px; font-size: 0.87rem; }
         .pt-meta-label { color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 9px; }
@@ -236,9 +222,7 @@
         .pt-meta-val { color: var(--text-dark); font-weight: 600; word-break: break-word; }
 
         /* --- 4 KARTU PASTEL BAWAH (ALA NEO FEEDER) --- */
-        .feeder-cards-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-        }
+        .feeder-cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
         .feeder-stat-card {
             position: relative; border-radius: 14px; padding: 18px 20px; overflow: hidden;
             display: flex; align-items: center; gap: 15px; cursor: pointer;
@@ -390,6 +374,52 @@
         .btn-mini-preview { background: var(--primary-soft); color: var(--primary); padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
         .btn-mini-download { background: var(--btn-teal); color: #fff; padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
         .pdm-modal-foot { padding: 12px 20px; background: #fff; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+        /* --- CUSTOM MODAL KONFIRMASI HAPUS (INTERAKTIF) --- */
+        .confirm-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            z-index: 9800; align-items: center; justify-content: center; padding: 16px;
+            opacity: 0; transition: opacity 0.2s ease;
+        }
+        .confirm-overlay.show { display: flex; opacity: 1; }
+        .confirm-box {
+            background: #ffffff; width: 100%; max-width: 420px; border-radius: 18px;
+            padding: 26px 24px 22px; text-align: center;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+            border: 1px solid var(--border-color);
+            transform: scale(0.92); transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .confirm-overlay.show .confirm-box { transform: scale(1); }
+        .confirm-icon-wrap {
+            width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50%;
+            background: #fef2f2; color: #ef4444;
+            display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+            box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.1);
+        }
+        .confirm-title { font-size: 1.12rem; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+        .confirm-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+        .confirm-detail {
+            background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px;
+            padding: 10px 14px; margin-bottom: 20px; text-align: left; font-size: 0.82rem; color: var(--text-dark);
+        }
+        .confirm-detail b { display: block; font-size: 0.9rem; color: #0f172a; margin-bottom: 2px; word-break: break-word; }
+        .confirm-detail span { color: var(--text-muted); font-size: 0.78rem; }
+        .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn-confirm-cancel {
+            background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;
+            padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+            cursor: pointer; transition: var(--transition);
+        }
+        .btn-confirm-cancel:hover { background: #e2e8f0; color: var(--text-dark); }
+        .btn-confirm-delete {
+            background: linear-gradient(135deg, #ef4444, #dc2626); color: #ffffff; border: none;
+            padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.28); transition: var(--transition);
+        }
+        .btn-confirm-delete:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(220, 38, 38, 0.36); }
 
         #toast { visibility: hidden; min-width: 260px; background-color: var(--btn-teal); color: #fff; text-align: center; border-radius: 10px; padding: 12px 20px; position: fixed; z-index: 9999; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
         #toast.show { visibility: visible; animation: fadein 0.3s, fadeout 0.4s 2.4s; }
@@ -1030,6 +1060,22 @@
         </div>
     </div>
 
+    <!-- CUSTOM MODAL KONFIRMASI HAPUS -->
+    <div class="confirm-overlay" id="confirmDeleteModal" onclick="if(event.target.id==='confirmDeleteModal') closeConfirmModal()">
+        <div class="confirm-box">
+            <div class="confirm-icon-wrap"><i class="fas fa-trash-alt"></i></div>
+            <h3 class="confirm-title" id="confirmModalTitle">Hapus Data?</h3>
+            <p class="confirm-desc" id="confirmModalDesc">Data yang dihapus akan ikut terhapus dari Spreadsheet dan tidak dapat dikembalikan.</p>
+            <div class="confirm-detail" id="confirmModalDetail" style="display:none;"></div>
+            <div class="confirm-actions">
+                <button type="button" class="btn-confirm-cancel" onclick="closeConfirmModal()">Batal</button>
+                <button type="button" class="btn-confirm-delete" id="confirmModalBtn" onclick="executeConfirmAction()">
+                    <i class="fas fa-trash"></i> Ya, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
 <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGz5YxurtaxYI5OmmgCqBniyqhvxNZ9ETDDftk0LyZzpc1YXtsJzy8JrRMicJEz1bm/exec";
     const CMS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl_3eSaAA6rdKlv5HLM_3wG0ov8fVLneqX7k_arWka0BhZ6Pz1uTC5WYaKFohTQx6ncg/exec";
@@ -1064,6 +1110,42 @@
     function getDocClass(val) { return val === 'Valid' ? 'st-success' : (val === 'Tidak valid' ? 'st-danger' : 'st-warning'); }
     function getStatusClass(val) { return val === 'Selesai' ? 'st-success' : 'st-warning'; }
     function escapeAttr(str) { return (str === undefined || str === null) ? "" : String(str).replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+    // --- CUSTOM MODAL KONFIRMASI HAPUS ---
+    let pendingConfirmCallback = null;
+
+    function openConfirmModal({ title, desc, detailHtml, confirmText, onConfirm }) {
+        document.getElementById('confirmModalTitle').innerText = title || 'Konfirmasi Hapus';
+        document.getElementById('confirmModalDesc').innerText = desc || 'Tindakan ini tidak dapat dibatalkan.';
+        const detailEl = document.getElementById('confirmModalDetail');
+        if (detailHtml) {
+            detailEl.innerHTML = detailHtml;
+            detailEl.style.display = 'block';
+        } else {
+            detailEl.style.display = 'none';
+        }
+        document.getElementById('confirmModalBtn').innerHTML = `<i class="fas fa-trash"></i> ${confirmText || 'Ya, Hapus'}`;
+        pendingConfirmCallback = onConfirm;
+        document.getElementById('confirmDeleteModal').classList.add('show');
+    }
+
+    function closeConfirmModal() {
+        document.getElementById('confirmDeleteModal').classList.remove('show');
+        pendingConfirmCallback = null;
+    }
+
+    function executeConfirmAction() {
+        const cb = pendingConfirmCallback;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeConfirmModal();
+            closePdmFilesModal();
+        }
+    });
 
     // --- UPDATE RINGKASAN DASHBOARD NEO FEEDER ---
     function updateDashboardOverview() {
@@ -1299,7 +1381,17 @@
     }
     function addNewAdminRow() { adminAccounts.push({ id: Date.now(), user: 'admin_baru', pass: 'password123' }); renderAdminTable(); }
     function updateAdmin(id, f, v) { const i = adminAccounts.findIndex(a => a.id === id); if (i !== -1) adminAccounts[i][f] = v; }
-    function deleteAdmin(id) { if (adminAccounts.length === 1) return alert("Harus tersisa minimal 1 akun!"); if (confirm("Hapus akun ini?")) { adminAccounts = adminAccounts.filter(a => a.id !== id); renderAdminTable(); } }
+    function deleteAdmin(id) {
+        if (adminAccounts.length === 1) return showToast("Harus tersisa minimal 1 akun admin!", true);
+        const acc = adminAccounts.find(a => a.id === id);
+        if (!acc) return;
+        openConfirmModal({
+            title: 'Hapus Akun Admin?',
+            desc: 'Jangan lupa klik "SIMPAN PERUBAHAN AKUN" setelah menghapus.',
+            detailHtml: `<b>${escapeAttr(acc.user)}</b><span>Akun Administrator PUSDATIN</span>`,
+            onConfirm: () => { adminAccounts = adminAccounts.filter(a => a.id !== id); renderAdminTable(); }
+        });
+    }
     function saveAdminAccounts() { localStorage.setItem('adminAccounts_UMK', JSON.stringify(adminAccounts)); showToast("Manajemen Akun berhasil disimpan!"); }
 
     // --- FETCH & SINKRONISASI ---
@@ -1344,18 +1436,45 @@
         }
     }
     function addNewRow() { const n = { id: Date.now(), nama: "Nama Baru", nim: "0000", ket: "Draft", doc: "Dokumen belum diperiksa", catatan: "", tgl: new Date().toISOString().split('T')[0], status: "Belum selesai" }; dbMahasiswa.unshift(n); currentMhsPage = 1; renderTable(); sendToBackend('add', n); }
-    function deleteRow(id) { if (confirm("Hapus data mahasiswa ini?")) { dbMahasiswa = dbMahasiswa.filter(m => m.id !== id); renderTable(); sendToBackend('delete', null, id); } }
+    function deleteRow(id) {
+        const item = dbMahasiswa.find(m => m.id === id);
+        if (!item) return;
+        openConfirmModal({
+            title: 'Hapus Data Mahasiswa?',
+            desc: 'Data pemantauan PDM mahasiswa ini akan dihapus permanen dari Spreadsheet.',
+            detailHtml: `<b>${escapeAttr(item.nama || 'Tanpa Nama')}</b><span>NIM: ${escapeAttr(item.nim || '-')}</span>`,
+            onConfirm: () => { dbMahasiswa = dbMahasiswa.filter(m => m.id !== id); renderTable(); sendToBackend('delete', null, id); }
+        });
+    }
 
     async function saveScheduleToLocal() { await sendToBackend('saveSchedule', dbSchedule); setTimeout(fetchFromSheet, 2000); }
     function changeAdminPage(dir) { currentAdminSchedulePage += dir; renderScheduleTable(); }
     function addScheduleRow() { dbSchedule.unshift({ id: Date.now(), hari: "Senin", waktu: "08:00", matkul: "", prodi: "", dosen: "" }); currentAdminSchedulePage = 1; renderScheduleTable(); }
     function updateSchedule(id, f, v) { const i = dbSchedule.findIndex(s => s.id === id); if (i !== -1) dbSchedule[i][f] = v; }
-    function deleteSchedule(id) { if (confirm("Hapus baris jadwal ini?")) { dbSchedule = dbSchedule.filter(s => s.id !== id); renderScheduleTable(); } }
+    function deleteSchedule(id) {
+        const item = dbSchedule.find(s => s.id === id);
+        if (!item) return;
+        openConfirmModal({
+            title: 'Hapus Jadwal Lab?',
+            desc: 'Jangan lupa klik "SIMPAN JADWAL LAB" setelah menghapus.',
+            detailHtml: `<b>${escapeAttr(item.matkul || 'Jadwal Praktikum')}</b><span>${escapeAttr(item.hari || '-')} • ${escapeAttr(item.waktu || '-')}</span>`,
+            onConfirm: () => { dbSchedule = dbSchedule.filter(s => s.id !== id); renderScheduleTable(); }
+        });
+    }
 
     function changeNetworkPage(dir) { currentNetPage += dir; renderNetworksTable(); }
     function addNetworkRow() { dbNetworks.unshift({ id: Date.now(), name: "SSID-BARU", area: "Area Belum Diset", status: "Online", exp: 80, uptime: "0h 1m", clients: 0, up: "0 Mbps", down: "0 Mbps", security: "WPA2" }); currentNetPage = 1; renderNetworksTable(); }
     function updateNetwork(id, f, v) { const i = dbNetworks.findIndex(n => n.id === id); if (i !== -1) { if (f === 'exp' || f === 'clients') { v = parseInt(v, 10) || 0; if (f === 'exp') v = Math.max(0, Math.min(100, v)); if (f === 'clients') v = Math.max(0, v); } dbNetworks[i][f] = v; } }
-    function deleteNetwork(id) { if (confirm("Hapus SSID ini?")) { dbNetworks = dbNetworks.filter(n => n.id !== id); renderNetworksTable(); } }
+    function deleteNetwork(id) {
+        const item = dbNetworks.find(n => n.id === id);
+        if (!item) return;
+        openConfirmModal({
+            title: 'Hapus SSID WiFi?',
+            desc: 'Jangan lupa klik "SIMPAN DAFTAR SSID WIFI" setelah menghapus.',
+            detailHtml: `<b>${escapeAttr(item.name || '-')}</b><span>Area: ${escapeAttr(item.area || '-')}</span>`,
+            onConfirm: () => { dbNetworks = dbNetworks.filter(n => n.id !== id); renderNetworksTable(); }
+        });
+    }
     function saveNetworksToLocal() { if (!dbNetworks.length) return showToast("Daftar SSID kosong!", true); const ex = JSON.parse(localStorage.getItem('dbInfra_UMK')) || {}; ex.networks = dbNetworks; localStorage.setItem('dbInfra_UMK', JSON.stringify(ex)); showToast("Daftar SSID WiFi berhasil disimpan!"); }
 
     // --- HELPER PREVIEW ---
@@ -1401,8 +1520,17 @@
     }
     function addBerkasRow() { dbBerkasPDM.unshift({ id: Date.now(), nama: "Berkas Baru", kategori: "Umum", sifat: "Wajib", format: "PDF (Maks. 2 MB)", keterangan: "", fileName: "", fileUrl: "" }); renderBerkasPDMTable(); }
     function updateBerkasField(id, f, v) { const i = dbBerkasPDM.findIndex(b => b.id === id); if (i !== -1) { dbBerkasPDM[i][f] = v; if (f === 'fileUrl' && v && !v.startsWith('data:')) dbBerkasPDM[i].fileName = 'Lihat / Unduh'; } }
-    function handleUploadBerkas(id, el) { const file = el.files[0]; if (!file) return; if (file.size > 1.5 * 1024 * 1024) { alert("Ukuran file melebihi 1,5 MB. Gunakan link Google Drive."); el.value = ""; return; } const r = new FileReader(); r.onload = () => { const i = dbBerkasPDM.findIndex(b => b.id === id); if (i !== -1) { dbBerkasPDM[i].fileName = file.name; dbBerkasPDM[i].fileUrl = r.result; renderBerkasPDMTable(); showToast("File siap disimpan!"); } }; r.readAsDataURL(file); }
-    function deleteBerkasRow(id) { if (confirm("Hapus berkas persyaratan ini?")) { dbBerkasPDM = dbBerkasPDM.filter(b => b.id !== id); renderBerkasPDMTable(); } }
+    function handleUploadBerkas(id, el) { const file = el.files[0]; if (!file) return; if (file.size > 1.5 * 1024 * 1024) { showToast("Ukuran file melebihi 1,5 MB. Gunakan link Google Drive.", true); el.value = ""; return; } const r = new FileReader(); r.onload = () => { const i = dbBerkasPDM.findIndex(b => b.id === id); if (i !== -1) { dbBerkasPDM[i].fileName = file.name; dbBerkasPDM[i].fileUrl = r.result; renderBerkasPDMTable(); showToast("File siap disimpan!"); } }; r.readAsDataURL(file); }
+    function deleteBerkasRow(id) {
+        const item = dbBerkasPDM.find(b => b.id === id);
+        if (!item) return;
+        openConfirmModal({
+            title: 'Hapus Berkas Persyaratan?',
+            desc: 'Jangan lupa klik "Simpan Berkas PDM" setelah menghapus.',
+            detailHtml: `<b>${escapeAttr(item.nama || '-')}</b><span>Kategori: ${escapeAttr(item.kategori || '-')}</span>`,
+            onConfirm: () => { dbBerkasPDM = dbBerkasPDM.filter(b => b.id !== id); renderBerkasPDMTable(); }
+        });
+    }
     async function saveBerkasPDM() { try { localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM)); await sendToBackend('saveBerkasPDM', dbBerkasPDM); showToast("Berkas Persyaratan PDM berhasil disimpan!"); } catch (e) { showToast("Gagal menyimpan! Gunakan link Google Drive.", true); } }
 
     // --- CMS SERTIFIKAT AKREDITASI ---
@@ -1447,7 +1575,16 @@
     }
     function addAkreditasiRow() { dbAkreditasi.unshift({ id: Date.now(), nama: "SK Akreditasi Baru", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "", fileUrl: "" }); if (document.getElementById('searchAkreditasi')) document.getElementById('searchAkreditasi').value = ''; currentAkreditasiPage = 1; renderAkreditasiTable(); updateDashboardOverview(); }
     function updateAkreditasiField(id, f, v) { const i = dbAkreditasi.findIndex(a => a.id === id); if (i !== -1) dbAkreditasi[i][f] = v; }
-    function deleteAkreditasiRow(id) { if (confirm("Hapus berkas akreditasi ini?")) { dbAkreditasi = dbAkreditasi.filter(a => a.id !== id); renderAkreditasiTable(); updateDashboardOverview(); } }
+    function deleteAkreditasiRow(id) {
+        const item = dbAkreditasi.find(a => a.id === id);
+        if (!item) return;
+        openConfirmModal({
+            title: 'Hapus Sertifikat Akreditasi?',
+            desc: 'Jangan lupa klik "Simpan Berkas" setelah menghapus.',
+            detailHtml: `<b>${escapeAttr(item.nama || '-')}</b><span>Folder: ${escapeAttr(item.folder || '-')}</span>`,
+            onConfirm: () => { dbAkreditasi = dbAkreditasi.filter(a => a.id !== id); renderAkreditasiTable(); updateDashboardOverview(); }
+        });
+    }
     async function saveAkreditasi() { localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi)); await sendToBackend('saveAkreditasi', dbAkreditasi); showToast("Berkas Sertifikat Akreditasi berhasil disimpan!"); }
 
     // ==================== BERKAS MASUK PDM + NOTIFIKASI SURAT + HAPUS ====================
@@ -1469,23 +1606,32 @@
         sendToBackend('updateStatusPdm', { row: item.row, nim: item.nim, status: item.status });
     }
 
-    async function deleteBerkasMasuk(index) {
+    function deleteBerkasMasuk(index) {
         const item = dbBerkasMasuk[index];
         if (!item) return;
-        if (!confirm(`Hapus data kiriman PDM atas nama "${item.nama}" (${item.nim})?`)) return;
 
-        dbBerkasMasuk.splice(index, 1);
-        updatePdmNotifBadge();
-        renderBerkasMasukTable();
+        const nimInfo = item.nim ? `NIM: ${escapeAttr(item.nim)}` : 'Tanpa NIM';
+        const tglInfo = item.tanggal ? ` • ${escapeAttr(item.tanggal)}` : '';
 
-        await sendToBackend('deleteRekapPdm', {
-            row: item.row,
-            nim: item.nim,
-            nama: item.nama,
-            tanggal: item.tanggal
+        openConfirmModal({
+            title: 'Hapus Berkas Masuk PDM?',
+            desc: 'Baris data ini akan dihapus permanen dari daftar dan file Google Sheets.',
+            detailHtml: `<b>${escapeAttr(item.nama || 'Tanpa Nama')}</b><span>${nimInfo}${tglInfo}</span>`,
+            confirmText: 'Ya, Hapus',
+            onConfirm: async () => {
+                dbBerkasMasuk.splice(index, 1);
+                updatePdmNotifBadge();
+                renderBerkasMasukTable();
+
+                await sendToBackend('deleteRekapPdm', {
+                    row: item.row,
+                    nim: item.nim,
+                    nama: item.nama,
+                    tanggal: item.tanggal
+                });
+                setTimeout(() => loadRekapBerkasMasuk(false), 1800);
+            }
         });
-        // Sinkronkan ulang nomor baris agar penghapusan berikutnya tetap akurat
-        setTimeout(() => loadRekapBerkasMasuk(false), 1800);
     }
 
     async function loadRekapBerkasMasuk(showNotif) {
