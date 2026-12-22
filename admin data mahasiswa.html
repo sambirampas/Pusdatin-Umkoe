@@ -10,12 +10,22 @@
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
-            --primary: #2d328a; --primary-light: #4349b8; --topbar-blue: #2d328a;
-            --sidebar-bg: #1e293b; --sidebar-hover: #334155; --bg-body: #f1f5f9;
-            --card-bg: #ffffff; --border-color: #e2e8f0; --text-dark: #0f172a; --text-muted: #64748b;
-            --btn-teal: #10b981; --btn-teal-hover: #059669; --btn-red: #ef4444; --btn-red-hover: #dc2626;
-            --btn-warning: #f59e0b; --radius: 10px;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06); --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+            --primary: #1d5ec9;
+            --primary-dark: #16489c;
+            --primary-soft: #e8f1ff;
+            --accent-purple: #5b21b6;
+            --bg-body: #f4f7fb;
+            --card-bg: #ffffff;
+            --border-color: #e5e9f2;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --btn-teal: #10b981;
+            --btn-teal-hover: #059669;
+            --btn-red: #ef4444;
+            --btn-red-hover: #dc2626;
+            --btn-warning: #f59e0b;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
             --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -23,120 +33,305 @@
         body { background-color: var(--bg-body); color: var(--text-dark); height: 100vh; overflow: hidden; display: flex; }
 
         /* --- LOGIN PAGE --- */
-        #loginPage { position: fixed; inset: 0; background: linear-gradient(135deg, rgba(45, 50, 138, 0.88), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; padding: 20px; }
-        .login-box { background: rgba(255, 255, 255, 0.98); padding: 40px 36px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); text-align: center; position: relative; z-index: 2; }
-        .login-logo { width: 64px; height: 64px; margin: 0 auto 14px; background: #eef2ff; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.8rem; }
+        #loginPage {
+            position: fixed; inset: 0;
+            background: linear-gradient(135deg, #16489c 0%, #1d5ec9 55%, #0f172a 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; padding: 20px;
+        }
+        .login-box { background: #ffffff; padding: 40px 36px; border-radius: 18px; width: 100%; max-width: 410px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); text-align: center; }
+        .login-logo { width: 64px; height: 64px; margin: 0 auto 14px; background: var(--primary-soft); border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+        .login-logo img { height: 42px; width: auto; }
         .login-header h2 { color: var(--text-dark); font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
-        .login-header p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 26px; }
+        .login-header p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 24px; }
         .login-form-group { position: relative; margin-bottom: 16px; text-align: left; }
-        .login-form-group input { width: 100%; padding: 13px 44px 13px 16px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc; outline: none; font-size: 0.95rem; transition: var(--transition); }
-        .login-form-group input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(45, 50, 138, 0.12); }
+        .login-form-group input { width: 100%; padding: 13px 44px 13px 16px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc; outline: none; font-size: 0.94rem; transition: var(--transition); }
+        .login-form-group input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(29, 94, 201, 0.14); }
         .login-form-group i.field-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #64748b; }
         .login-form-group i.toggle-pass { cursor: pointer; }
         .btn-signin { background: var(--primary); color: white; width: 100%; padding: 13px; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.95rem; transition: var(--transition); margin-top: 4px; }
-        .btn-signin:hover { background: var(--primary-light); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(45, 50, 138, 0.25); }
-        .login-error { display: none; background: #fef2f2; color: var(--btn-red); padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-bottom: 18px; border: 1px solid #fecaca; animation: shake 0.4s ease-in-out; }
+        .btn-signin:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(29, 94, 201, 0.28); }
+        .login-error { display: none; background: #fef2f2; color: var(--btn-red); padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; margin-bottom: 16px; border: 1px solid #fecaca; animation: shake 0.4s ease-in-out; }
         @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
 
-        /* --- DASHBOARD LAYOUT --- */
-        #dashboardPage { display: none; width: 100%; height: 100%; position: relative; }
-        .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(2px); z-index: 1040; }
+        /* --- NEO FEEDER SHELL LAYOUT (FULL TOPBAR + WHITE SIDEBAR) --- */
+        #dashboardPage { display: none; width: 100%; height: 100%; flex-direction: column; overflow: hidden; }
+
+        .topbar {
+            height: 64px; background: #ffffff; border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 22px; flex-shrink: 0; z-index: 1060;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 18px; }
+        .topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer; }
+        .brand-badge {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, #6366f1, #4338ca);
+            display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28);
+        }
+        .brand-title { font-size: 1.05rem; font-weight: 800; color: #1e3a8a; letter-spacing: 0.3px; }
+        .btn-menu-toggle {
+            background: transparent; border: none; color: #334155; width: 36px; height: 36px;
+            border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.08rem; transition: var(--transition);
+        }
+        .btn-menu-toggle:hover { background: #f1f5f9; color: var(--primary); }
+
+        .topbar-right { display: flex; align-items: center; gap: 14px; position: relative; }
+        .topbar-inst { text-align: right; line-height: 1.25; }
+        .topbar-inst b { display: block; font-size: 0.86rem; font-weight: 700; color: var(--text-dark); }
+        .topbar-inst span { display: block; font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+
+        .profile-trigger {
+            display: inline-flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; padding: 4px; border-radius: 30px; transition: var(--transition);
+        }
+        .profile-trigger:hover { background: #f1f5f9; }
+        .profile-circle {
+            width: 38px; height: 38px; border-radius: 50%; background: #16489c; color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 1rem;
+            box-shadow: 0 3px 10px rgba(22, 72, 156, 0.25);
+        }
+        .profile-dropdown {
+            display: none; position: absolute; top: 52px; right: 0; width: 210px; background: #fff;
+            border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+            padding: 8px; z-index: 1200;
+        }
+        .profile-dropdown.show { display: block; }
+        .profile-dropdown-item {
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: none;
+            background: transparent; color: var(--text-dark); font-size: 0.84rem; font-weight: 600;
+            border-radius: 8px; cursor: pointer; text-align: left; transition: var(--transition);
+        }
+        .profile-dropdown-item:hover { background: #f1f5f9; color: var(--primary); }
+        .profile-dropdown-item.danger { color: var(--btn-red); }
+        .profile-dropdown-item.danger:hover { background: #fef2f2; }
+
+        .workspace-body { flex: 1; display: flex; overflow: hidden; position: relative; min-height: 0; }
+
+        /* --- WHITE SIDEBAR (ALA NEO FEEDER) --- */
+        .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); z-index: 1040; }
         .sidebar-overlay.active { display: block; }
-        .sidebar { width: 265px; background: var(--sidebar-bg); color: #cbd5e1; display: flex; flex-direction: column; height: 100%; flex-shrink: 0; transition: var(--transition); z-index: 1050; }
-        .sidebar-profile { background: rgba(15, 23, 42, 0.45); padding: 20px 18px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-        .profile-img { width: 46px; height: 46px; background: linear-gradient(135deg, #4f46e5, #2d328a); border-radius: 12px; display: flex; justify-content: center; align-items: center; color: white; font-size: 1.25rem; flex-shrink: 0; }
-        .profile-info h4 { font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
-        .profile-info p { font-size: 0.72rem; color: #94a3b8; }
-        .sidebar-menu { list-style: none; padding: 16px 12px; overflow-y: auto; flex: 1; }
-        .sidebar-menu li { margin-bottom: 6px; cursor: pointer; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 13px; padding: 12px 14px; text-decoration: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 500; border-radius: 9px; transition: var(--transition); }
-        .sidebar-menu a:hover { background: var(--sidebar-hover); color: #fff; }
-        .sidebar-menu a.active { background: var(--primary); color: #fff; font-weight: 700; box-shadow: 0 4px 12px rgba(45, 50, 138, 0.35); }
-        .sidebar-menu i { width: 20px; text-align: center; font-size: 0.95rem; }
+
+        .sidebar {
+            width: 248px; background: #ffffff; border-right: 1px solid var(--border-color);
+            display: flex; flex-direction: column; height: 100%; flex-shrink: 0;
+            transition: margin-left 0.25s ease, transform 0.25s ease; z-index: 1050;
+        }
+        .sidebar.collapsed { margin-left: -248px; }
+
+        .sidebar-menu { list-style: none; padding: 14px 12px; overflow-y: auto; flex: 1; }
+        .sidebar-menu li { margin-bottom: 4px; cursor: pointer; }
+        .sidebar-menu a {
+            display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+            text-decoration: none; color: #334155; font-size: 0.86rem; font-weight: 600;
+            border-radius: 9px; transition: var(--transition);
+        }
+        .sidebar-menu a:hover { background: #f4f7fb; color: var(--primary); }
+        .sidebar-menu a.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+        .sidebar-menu i.menu-icon { width: 18px; text-align: center; font-size: 0.95rem; color: #475569; transition: var(--transition); }
+        .sidebar-menu a:hover i.menu-icon,
+        .sidebar-menu a.active i.menu-icon { color: var(--primary); }
+        .sidebar-menu .menu-chevron { margin-left: auto; font-size: 0.7rem; color: #94a3b8; }
+
+        .sidebar-divider { height: 1px; background: var(--border-color); margin: 10px 8px; }
 
         /* --- BADGE NOTIFIKASI SURAT DI SIDEBAR --- */
-        .sidebar-notif-badge { margin-left: auto; background: #ef4444; color: #ffffff; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.45); animation: notifPulse 2s infinite; }
-        .sidebar-notif-badge i { width: auto !important; font-size: 0.72rem !important; }
+        .sidebar-notif-badge {
+            margin-left: auto; background: #ef4444; color: #ffffff;
+            font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 20px;
+            display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4); animation: notifPulse 2s infinite;
+        }
+        .sidebar-notif-badge i { font-size: 0.68rem !important; }
         @keyframes notifPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
-        .main-wrapper { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
-
-        /* --- TOPBAR --- */
-        .topbar { background: #ffffff; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow-sm); z-index: 100; }
-        .topbar-left { display: flex; align-items: center; gap: 14px; }
-        .btn-menu-toggle { display: none; background: #f1f5f9; border: 1px solid var(--border-color); color: var(--text-dark); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; font-size: 1.1rem; }
-        .brand { font-size: 1.05rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 10px; }
-        .topbar-right { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
-        .btn-logout { background: #fef2f2; color: var(--btn-red); border: 1px solid #fecaca; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
-        .btn-logout:hover { background: var(--btn-red); color: white; }
-
-        /* --- CONTENT --- */
-        .content-section { display: none; padding: 24px; overflow-y: auto; flex-grow: 1; height: 100%; }
+        /* --- MAIN CONTENT --- */
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; background: var(--bg-body); }
+        .content-section { display: none; padding: 20px 24px 28px; overflow-y: auto; flex: 1; height: 100%; }
         .content-section.active { display: block; }
-        .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-        .page-header h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-dark); }
-        .page-header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-new { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
-        .btn-new:hover { background: var(--primary-light); transform: translateY(-1px); }
-        .btn-excel { background: var(--btn-teal); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
-        .btn-excel:hover { background: var(--btn-teal-hover); transform: translateY(-1px); }
-        .btn-save-top { background: var(--primary); color: white; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); box-shadow: 0 3px 10px rgba(45, 50, 138, 0.2); }
-        .btn-save-top:hover { background: var(--primary-light); transform: translateY(-1px); }
 
-        /* --- STAT CARDS & CARDS --- */
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
-        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm); transition: var(--transition); }
-        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-        .stat-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
-        .stat-icon.blue { background: #eef2ff; color: var(--primary); }
+        /* ================= DASHBOARD HOME (PERSIS NEO FEEDER) ================= */
+        .welcome-banner {
+            background: linear-gradient(90deg, #16489c 0%, #1d5ec9 58%, #2563eb 100%);
+            color: #ffffff; border-radius: 12px; padding: 16px 22px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+            box-shadow: 0 8px 22px rgba(22, 72, 156, 0.22); margin-bottom: 18px;
+        }
+        .welcome-left h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 4px; }
+        .welcome-sub { font-size: 0.8rem; opacity: 0.92; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .role-pill {
+            background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; color: #fff;
+        }
+        .btn-banner-sync {
+            background: #ffffff; color: var(--primary-dark); border: none; padding: 8px 16px;
+            border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+        }
+        .btn-banner-sync:hover { background: #eff6ff; transform: translateY(-1px); }
+
+        .hero-pt-card {
+            background: #ffffff; border-radius: 16px; border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md); overflow: hidden;
+            display: grid; grid-template-columns: 1.05fr 1.15fr; min-height: 360px; margin-bottom: 20px;
+        }
+        .hero-pt-visual {
+            position: relative;
+            background: linear-gradient(155deg, #60a5fa 0%, #3b82f6 38%, #1d4ed8 100%);
+            border-top-right-radius: 160px; border-bottom-right-radius: 160px;
+            padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+        .hero-pt-visual::before {
+            content: ""; position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35), transparent 55%),
+                        radial-gradient(circle at 80% 85%, rgba(147,197,253,0.3), transparent 50%);
+            pointer-events: none;
+        }
+        .floating-icons-row {
+            display: flex; gap: 22px; margin-bottom: 18px; position: relative; z-index: 2;
+        }
+        .float-circle {
+            width: 56px; height: 56px; border-radius: 50%; background: #ffffff;
+            display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+        }
+        .float-circle.c1 { color: #1d4ed8; }
+        .float-circle.c2 { color: #6d28d9; transform: translateY(-8px); }
+        .float-circle.c3 { color: #0284c7; }
+
+        .mock-screen {
+            position: relative; z-index: 2; width: 100%; max-width: 340px;
+            background: rgba(255, 255, 255, 0.96); border-radius: 14px; padding: 14px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.24); border: 4px solid #1e40af;
+        }
+        .mock-screen-head {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+            font-size: 0.72rem; font-weight: 800; color: #1e3a8a;
+        }
+        .mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+        .mock-kpi { background: #eff6ff; border-radius: 8px; padding: 8px 6px; text-align: center; }
+        .mock-kpi span { display: block; font-size: 0.62rem; color: #64748b; font-weight: 600; }
+        .mock-kpi b { font-size: 0.9rem; color: #1e3a8a; font-weight: 800; }
+        .mock-bars { display: flex; align-items: flex-end; gap: 8px; height: 48px; padding: 6px 8px; background: #f8fafc; border-radius: 8px; }
+        .mock-bar { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #3b82f6, #1d4ed8); }
+
+        .hero-pt-info {
+            padding: 36px 40px; display: flex; flex-direction: column; justify-content: center;
+        }
+        .pt-eyebrow {
+            font-size: 0.74rem; font-weight: 800; color: var(--primary); letter-spacing: 0.9px;
+            text-transform: uppercase; margin-bottom: 6px;
+        }
+        .pt-name {
+            font-size: 1.55rem; font-weight: 800; color: #0f172a; margin-bottom: 22px; line-height: 1.25;
+        }
+        .pt-meta-list { display: flex; flex-direction: column; gap: 12px; }
+        .pt-meta-row { display: grid; grid-template-columns: 125px 1fr; align-items: start; gap: 10px; font-size: 0.87rem; }
+        .pt-meta-label { color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 9px; }
+        .pt-meta-label i { color: var(--primary); width: 16px; text-align: center; }
+        .pt-meta-val { color: var(--text-dark); font-weight: 600; word-break: break-word; }
+
+        /* --- 4 KARTU PASTEL BAWAH (ALA NEO FEEDER) --- */
+        .feeder-cards-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+        }
+        .feeder-stat-card {
+            position: relative; border-radius: 14px; padding: 18px 20px; overflow: hidden;
+            display: flex; align-items: center; gap: 15px; cursor: pointer;
+            border: 1px solid rgba(15, 23, 42, 0.06); box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .feeder-stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .feeder-stat-card::after {
+            content: ""; position: absolute; right: -22px; bottom: -28px; width: 120px; height: 74px;
+            border-radius: 50%; opacity: 0.45; pointer-events: none;
+        }
+        .f-blue { background: linear-gradient(135deg, #f3f7ff 0%, #dceaff 100%); }
+        .f-blue::after { background: #93c5fd; }
+        .f-green { background: linear-gradient(135deg, #effdf5 0%, #c8f7df 100%); }
+        .f-green::after { background: #6ee7b7; }
+        .f-purple { background: linear-gradient(135deg, #f7f4ff 0%, #e4d9ff 100%); }
+        .f-purple::after { background: #c4b5fd; }
+        .f-amber { background: linear-gradient(135deg, #fffdf0 0%, #fdecc2 100%); }
+        .f-amber::after { background: #fcd34d; }
+
+        .feeder-icon-box {
+            width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.85);
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06); position: relative; z-index: 2;
+        }
+        .f-blue .feeder-icon-box { color: #1d5ec9; }
+        .f-green .feeder-icon-box { color: #059669; }
+        .f-purple .feeder-icon-box { color: #6d28d9; }
+        .f-amber .feeder-icon-box { color: #d97706; }
+
+        .feeder-stat-text { position: relative; z-index: 2; min-width: 0; }
+        .feeder-stat-label { font-size: 0.76rem; color: #475569; font-weight: 600; display: block; margin-bottom: 2px; }
+        .feeder-stat-sub { font-size: 0.7rem; font-weight: 700; color: #059669; display: block; margin-bottom: 2px; }
+        .feeder-stat-value { font-size: 1.28rem; font-weight: 800; color: #0f172a; line-height: 1.2; }
+        .feeder-stat-value small { font-size: 0.78rem; font-weight: 600; color: #475569; }
+
+        /* --- KOMPONEN HALAMAN LAINNYA --- */
+        .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+        .page-header h2 { font-size: 1.3rem; font-weight: 800; color: var(--text-dark); }
+        .page-header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-new { background: var(--primary); color: white; border: none; padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
+        .btn-new:hover { background: var(--primary-dark); transform: translateY(-1px); }
+        .btn-excel { background: var(--btn-teal); color: white; border: none; padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
+        .btn-excel:hover { background: var(--btn-teal-hover); transform: translateY(-1px); }
+        .btn-save-top { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); }
+        .btn-save-top:hover { background: var(--primary-dark); }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px 18px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm); }
+        .stat-icon { width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+        .stat-icon.blue { background: var(--primary-soft); color: var(--primary); }
         .stat-icon.green { background: #ecfdf5; color: #10b981; }
         .stat-icon.amber { background: #fffbeb; color: #f59e0b; }
         .stat-icon.cyan { background: #ecfeff; color: #06b6d4; }
-        .stat-info span { display: block; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
-        .stat-info b { font-size: 1.45rem; font-weight: 800; color: var(--text-dark); }
+        .stat-info span { display: block; font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+        .stat-info b { font-size: 1.4rem; font-weight: 800; color: var(--text-dark); }
 
-        .card { background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow-sm); margin-bottom: 22px; border: 1px solid var(--border-color); overflow: hidden; }
-        .card-header { padding: 14px 20px; border-bottom: 1px solid var(--border-color); background: #f8fafc; font-size: 0.92rem; font-weight: 700; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .card { background: var(--card-bg); border-radius: 14px; box-shadow: var(--shadow-sm); margin-bottom: 20px; border: 1px solid var(--border-color); overflow: hidden; }
+        .card-header { padding: 14px 20px; border-bottom: 1px solid var(--border-color); background: #fafcff; font-size: 0.9rem; font-weight: 700; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         .card-body { padding: 20px; }
 
-        /* --- FILTER TOOLBAR --- */
-        .table-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; padding: 14px; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 10px; }
+        .table-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; padding: 14px; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 10px; }
         .toolbar-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
         .filter-item { display: flex; flex-direction: column; gap: 5px; }
-        .filter-item label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
-        .filter-control { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; background: #fff; color: var(--text-dark); outline: none; transition: var(--transition); }
-        .filter-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45, 50, 138, 0.1); }
+        .filter-item label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+        .filter-control { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.84rem; background: #fff; color: var(--text-dark); outline: none; transition: var(--transition); }
+        .filter-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 94, 201, 0.12); }
         .search-wrap { position: relative; }
-        .search-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.85rem; }
-        .search-wrap input { padding-left: 34px; width: 230px; }
+        .search-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.84rem; }
+        .search-wrap input { padding-left: 34px; width: 225px; }
         .btn-reset-filter { padding: 8px 13px; background: #fff; border: 1px solid #cbd5e1; color: var(--text-muted); border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
         .btn-reset-filter:hover:not(:disabled) { background: #f1f5f9; color: var(--text-dark); }
-        .btn-reset-filter:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* --- FORMS --- */
         .form-setting { max-width: 880px; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
         .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 0.83rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font-family: inherit; font-size: 0.88rem; transition: var(--transition); }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45, 50, 138, 0.1); }
-        .btn-save-setting { background: var(--btn-teal); color: white; padding: 12px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 8px; font-size: 0.92rem; transition: var(--transition); }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font-family: inherit; font-size: 0.86rem; transition: var(--transition); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 94, 201, 0.12); }
+        .btn-save-setting { background: var(--btn-teal); color: white; padding: 12px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 8px; font-size: 0.9rem; transition: var(--transition); }
         .btn-save-setting:hover { background: var(--btn-teal-hover); }
-        .schedule-save-container { display: flex; justify-content: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-color); }
-        .btn-save-schedule { background: var(--primary); color: white; padding: 12px 32px; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); box-shadow: 0 4px 14px rgba(45, 50, 138, 0.22); }
-        .btn-save-schedule:hover { background: var(--primary-light); transform: translateY(-2px); }
-        .section-divider { margin: 24px 0 16px 0; border: 0; border-top: 1.5px dashed #cbd5e1; }
-        .section-subtitle { margin-bottom: 14px; color: var(--primary); font-size: 0.98rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-        .faq-box, .rule-box { border: 1px solid var(--border-color); padding: 16px; border-radius: 10px; margin-bottom: 14px; background: #f8fafc; }
+        .schedule-save-container { display: flex; justify-content: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+        .btn-save-schedule { background: var(--primary); color: white; padding: 11px 30px; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); }
+        .btn-save-schedule:hover { background: var(--primary-dark); transform: translateY(-1px); }
+        .section-divider { margin: 22px 0 16px; border: 0; border-top: 1.5px dashed #cbd5e1; }
+        .section-subtitle { margin-bottom: 14px; color: var(--primary); font-size: 0.96rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .faq-box { border: 1px solid var(--border-color); padding: 16px; border-radius: 10px; margin-bottom: 14px; background: #f8fafc; }
 
-        /* --- TABLES --- */
         .table-container { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 10px; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 1120px; background: #fff; }
-        th { background: #f8fafc; padding: 13px 10px; text-align: left; border-bottom: 1.5px solid var(--border-color); color: #475569; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 1100px; background: #fff; }
+        th { background: #f8fafc; padding: 12px 10px; text-align: left; border-bottom: 1.5px solid var(--border-color); color: #475569; font-weight: 700; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }
         td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
         tbody tr:hover { background: #f8fafc; }
-        .inline-select, .inline-date, .inline-input { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.82rem; outline: none; background: #fff; color: var(--text-dark); transition: var(--transition); }
-        .inline-select:focus, .inline-date:focus, .inline-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(45, 50, 138, 0.12); }
+        .inline-select, .inline-date, .inline-input { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.81rem; outline: none; background: #fff; color: var(--text-dark); transition: var(--transition); }
+        .inline-select:focus, .inline-date:focus, .inline-input:focus { border-color: var(--primary); }
         .st-success { background-color: #ecfdf5 !important; border-color: #6ee7b7 !important; color: #065f46 !important; font-weight: 600; }
         .st-danger  { background-color: #fef2f2 !important; border-color: #fca5a5 !important; color: #991b1b !important; font-weight: 600; }
         .st-warning { background-color: #fffbeb !important; border-color: #fcd34d !important; color: #92400e !important; font-weight: 600; }
@@ -144,72 +339,92 @@
         .btn-delete { background: #fef2f2; color: var(--btn-red); padding: 7px 10px; border: 1px solid #fecaca; border-radius: 7px; cursor: pointer; transition: var(--transition); }
         .btn-delete:hover { background: var(--btn-red); color: white; }
 
-        /* --- PAGINATION --- */
         .pagination-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-color); }
-        .pagination-info { font-size: 0.83rem; color: var(--text-muted); font-weight: 500; }
+        .pagination-info { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
         .pagination-info b { color: var(--text-dark); }
         .pagination-controls { display: flex; align-items: center; gap: 6px; }
-        .page-btn { background: #fff; border: 1px solid #cbd5e1; color: var(--text-dark); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
-        .page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: #eef2ff; }
+        .page-btn { background: #fff; border: 1px solid #cbd5e1; color: var(--text-dark); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; transition: var(--transition); }
+        .page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
         .page-btn.active-page { background: var(--primary); color: #fff; border-color: var(--primary); }
         .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-        .pagination-admin { display: flex; justify-content: center; align-items: center; gap: 15px; margin: 18px 0 6px; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border-color); }
+        .pagination-admin { display: flex; justify-content: center; align-items: center; gap: 15px; margin: 16px 0 6px; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border-color); }
         .pagination-admin button { background: #fff; border: 1px solid var(--primary); color: var(--primary); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
         .pagination-admin button:disabled { opacity: 0.4; cursor: not-allowed; }
-        .pagination-admin span { font-size: 0.85rem; font-weight: 700; color: #334155; }
+        .pagination-admin span { font-size: 0.84rem; font-weight: 700; color: #334155; }
 
         .net-info-hint { background: #eff6ff; border-left: 4px solid var(--primary); padding: 12px 14px; font-size: 0.82rem; color: #334155; border-radius: 6px; margin-bottom: 14px; }
         .net-info-hint b { color: var(--primary); }
 
         /* --- STATUS & MODAL BERKAS MASUK PDM --- */
         .badge-tipe { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
-        .badge-satuan { background: #eef2ff; color: var(--primary); }
+        .badge-satuan { background: var(--primary-soft); color: var(--primary); }
         .badge-link { background: #ecfeff; color: #0e7490; }
         .badge-zip { background: #fef3c7; color: #b45309; }
 
         tr.row-belum-proses { background: #fffbeb; }
         tr.row-belum-proses:hover { background: #fef3c7 !important; }
-        tr.row-sudah-proses { background: #ffffff; opacity: 0.82; }
+        tr.row-sudah-proses { background: #ffffff; opacity: 0.84; }
         tr.row-sudah-proses:hover { opacity: 1; }
 
-        .btn-status-belum { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 11px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
+        .btn-status-belum { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 11px; border-radius: 20px; font-size: 0.74rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
         .btn-status-belum:hover { background: #dc2626; color: #fff; }
-        .btn-status-sudah { background: #ecfdf5; color: #059669; border: 1px solid #6ee7b7; padding: 6px 11px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
+        .btn-status-sudah { background: #ecfdf5; color: #059669; border: 1px solid #6ee7b7; padding: 6px 11px; border-radius: 20px; font-size: 0.74rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
         .btn-status-sudah:hover { background: #059669; color: #fff; }
 
         .pdm-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); z-index: 9500; align-items: center; justify-content: center; padding: 16px; }
         .pdm-modal-overlay.show { display: flex; }
         .pdm-modal-box { background: #fff; width: 100%; max-width: 720px; max-height: 88vh; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
-        .pdm-modal-head { background: linear-gradient(135deg, var(--primary), #1a1d5c); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .pdm-modal-head { background: linear-gradient(90deg, #16489c, #1d5ec9); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .pdm-modal-head h3 { font-size: 1rem; font-weight: 800; }
-        .pdm-modal-head p { font-size: 0.78rem; opacity: 0.88; margin-top: 2px; }
+        .pdm-modal-head p { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
         .pdm-modal-close { background: rgba(255,255,255,0.18); border: none; color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
         .pdm-modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; background: #f8fafc; }
         .pdm-file-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; flex-wrap: wrap; }
         .pdm-file-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-        .pdm-file-info i { font-size: 1.35rem; color: #ef4444; flex-shrink: 0; }
+        .pdm-file-info i { font-size: 1.35rem; flex-shrink: 0; }
         .pdm-file-name { font-weight: 700; font-size: 0.86rem; color: var(--text-dark); word-break: break-all; }
         .pdm-file-size { font-size: 0.74rem; color: var(--text-muted); }
         .pdm-file-actions { display: flex; gap: 8px; flex-shrink: 0; }
-        .btn-mini-preview { background: #eef2ff; color: var(--primary); padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-mini-preview { background: var(--primary-soft); color: var(--primary); padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
         .btn-mini-download { background: var(--btn-teal); color: #fff; padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
         .pdm-modal-foot { padding: 12px 20px; background: #fff; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-        #toast { visibility: hidden; min-width: 260px; background-color: var(--btn-teal); color: #fff; text-align: center; border-radius: 10px; padding: 13px 20px; position: fixed; z-index: 9999; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
+        #toast { visibility: hidden; min-width: 260px; background-color: var(--btn-teal); color: #fff; text-align: center; border-radius: 10px; padding: 12px 20px; position: fixed; z-index: 9999; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 0.86rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
         #toast.show { visibility: visible; animation: fadein 0.3s, fadeout 0.4s 2.4s; }
-        @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
-        @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+        @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 28px; opacity: 1; } }
+        @keyframes fadeout { from { bottom: 28px; opacity: 1; } to { bottom: 0; opacity: 0; } }
 
-        @media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 992px) { .btn-menu-toggle { display: inline-flex; } .sidebar { position: fixed; left: -275px; top: 0; bottom: 0; box-shadow: 4px 0 25px rgba(0,0,0,0.2); } .sidebar.open { left: 0; } .form-row { grid-template-columns: 1fr; } }
-        @media (max-width: 640px) { .content-section { padding: 16px; } .stats-grid { grid-template-columns: 1fr; } .topbar { padding: 10px 16px; } .topbar-right span { display: none; } .search-wrap input, .filter-item, .toolbar-group { width: 100%; } .pagination-bar { justify-content: center; text-align: center; } }
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1180px) {
+            .feeder-cards-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-pt-card { grid-template-columns: 1fr; }
+            .hero-pt-visual { border-radius: 0; padding: 26px 20px; }
+            .hero-pt-info { padding: 26px 24px; }
+        }
+        @media (max-width: 992px) {
+            .sidebar { position: fixed; top: 64px; bottom: 0; left: 0; transform: translateX(-100%); margin-left: 0 !important; box-shadow: 6px 0 24px rgba(15, 23, 42, 0.14); }
+            .sidebar.open { transform: translateX(0); }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .topbar { padding: 0 14px; }
+            .topbar-inst { display: none; }
+            .content-section { padding: 16px 14px 24px; }
+            .feeder-cards-grid, .stats-grid { grid-template-columns: 1fr; }
+            .pt-meta-row { grid-template-columns: 1fr; gap: 2px; }
+            .pt-name { font-size: 1.25rem; }
+            .search-wrap input, .filter-item, .toolbar-group { width: 100%; }
+            .pagination-bar { justify-content: center; text-align: center; }
+        }
     </style>
 </head>
 <body>
 
     <div id="loginPage">
         <div class="login-box">
-            <div class="login-logo"><i class="fas fa-shield-alt"></i></div>
+            <div class="login-logo">
+                <img src="https://umkoe.ac.id/wp-content/uploads/2025/07/Logo-UMKOE-Warna-1.png" alt="Logo UMK">
+            </div>
             <div class="login-header"><h2>PUSDATIN UMK</h2><p>Portal Login Administrator</p></div>
             <div id="loginErrorMsg" class="login-error"><i class="fas fa-exclamation-triangle"></i> Username atau Password salah!</div>
             <form onsubmit="handleLogin(event)">
@@ -223,396 +438,575 @@
     <div id="toast">Berhasil disimpan!</div>
 
     <div id="dashboardPage">
-        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
-
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-profile">
-                <div class="profile-img"><i class="fas fa-user-shield"></i></div>
-                <div class="profile-info"><h4>Admin PUSDATIN</h4><p>Universitas Muhammadiyah Kupang</p></div>
+        <!-- TOPBAR PENUH (ALA NEO FEEDER) -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-brand" onclick="switchMenu('menuDashboard')">
+                    <div class="brand-badge"><i class="fas fa-chart-line"></i></div>
+                    <span class="brand-title">PUSDATIN UMK</span>
+                </div>
+                <button class="btn-menu-toggle" onclick="toggleSidebar()" title="Tampilkan / Sembunyikan Sidebar" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
-            <ul class="sidebar-menu">
-                <li onclick="switchMenu('menuDataMahasiswa')"><a href="javascript:void(0)" id="navDataMahasiswa" class="active"><i class="fas fa-database"></i> Data Mahasiswa</a></li>
-                <li onclick="switchMenu('menuBerkasMasuk')">
-                    <a href="javascript:void(0)" id="navBerkasMasuk">
-                        <i class="fas fa-inbox"></i>
-                        <span style="flex:1;">Berkas Masuk PDM</span>
-                        <span id="pdmNotifBadge" class="sidebar-notif-badge" style="display:none;" title="Berkas PDM baru belum diproses">
-                            <i class="fas fa-envelope"></i> <span id="pdmNotifCount">0</span>
-                        </span>
-                    </a>
-                </li>
-                <li onclick="switchMenu('menuBerkasPDM')"><a href="javascript:void(0)" id="navBerkasPDM"><i class="fas fa-file-upload"></i> Berkas Persyaratan PDM</a></li>
-                <li onclick="switchMenu('menuAkreditasi')"><a href="javascript:void(0)" id="navAkreditasi"><i class="fas fa-award"></i> Sertifikat Akreditasi</a></li>
-                <li onclick="switchMenu('menuInfra')"><a href="javascript:void(0)" id="navInfra"><i class="fas fa-network-wired"></i> Info Infrastruktur</a></li>
-                <li onclick="switchMenu('menuLab')"><a href="javascript:void(0)" id="navLab"><i class="fas fa-desktop"></i> Halaman Lab Komputer</a></li>
-                <li onclick="switchMenu('menuSupport')"><a href="javascript:void(0)" id="navSupport"><i class="fas fa-headset"></i> Support IT</a></li>
-                <li onclick="switchMenu('menuPengaturanAkun')"><a href="javascript:void(0)" id="navPengaturanAkun"><i class="fas fa-user-cog"></i> Pengaturan Akun</a></li>
-            </ul>
-        </aside>
 
-        <main class="main-wrapper">
-            <header class="topbar">
-                <div class="topbar-left">
-                    <button class="btn-menu-toggle" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-bars"></i></button>
-                    <div class="brand"><i class="fas fa-server"></i> PUSDATIN UMK</div>
+            <div class="topbar-right">
+                <div class="topbar-inst">
+                    <b>Universitas Muhammadiyah Kupang</b>
+                    <span>Periode : [ 2026/2027 Ganjil ]</span>
                 </div>
-                <div class="topbar-right">
-                    <span>Halo, Admin</span>
-                    <button class="btn-logout" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+                <button class="profile-trigger" onclick="toggleProfileDropdown(event)" aria-label="Profil Admin">
+                    <div class="profile-circle"><i class="fas fa-university"></i></div>
+                    <i class="fas fa-caret-down" style="color:#64748b; font-size:0.78rem;"></i>
+                </button>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <button class="profile-dropdown-item" onclick="switchMenu('menuPengaturanAkun'); closeProfileDropdown();">
+                        <i class="fas fa-user-cog"></i> Pengaturan Akun
+                    </button>
+                    <button class="profile-dropdown-item" onclick="window.open('index.html', '_blank'); closeProfileDropdown();">
+                        <i class="fas fa-globe"></i> Lihat Website Publik
+                    </button>
+                    <div class="sidebar-divider"></div>
+                    <button class="profile-dropdown-item danger" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </button>
                 </div>
-            </header>
+            </div>
+        </header>
 
-            <!-- ==================== MENU DATA MAHASISWA ==================== -->
-            <section id="menuDataMahasiswa" class="content-section active">
-                <div class="page-header">
-                    <h2>Pemantauan Status Data Mahasiswa</h2>
-                    <div class="page-header-actions">
-                        <button class="btn-excel" onclick="exportToExcel()"><i class="fas fa-file-excel"></i> Export Excel</button>
-                        <button class="btn-new" onclick="addNewRow()"><i class="fas fa-plus"></i> Tambah Baris Baru</button>
+        <div class="workspace-body">
+            <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+            <!-- SIDEBAR PUTIH BERSIH (ALA NEO FEEDER) -->
+            <aside class="sidebar" id="sidebar">
+                <ul class="sidebar-menu">
+                    <li onclick="switchMenu('menuDashboard')">
+                        <a href="javascript:void(0)" id="navDashboard" class="active">
+                            <i class="fas fa-th-large menu-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li onclick="switchMenu('menuDataMahasiswa')">
+                        <a href="javascript:void(0)" id="navDataMahasiswa">
+                            <i class="fas fa-user-graduate menu-icon"></i>
+                            <span>Data Mahasiswa</span>
+                            <i class="fas fa-chevron-right menu-chevron"></i>
+                        </a>
+                    </li>
+                    <li onclick="switchMenu('menuBerkasMasuk')">
+                        <a href="javascript:void(0)" id="navBerkasMasuk">
+                            <i class="fas fa-inbox menu-icon"></i>
+                            <span style="flex:1;">Berkas Masuk PDM</span>
+                            <span id="pdmNotifBadge" class="sidebar-notif-badge" style="display:none;" title="Berkas PDM baru belum diproses">
+                                <i class="fas fa-envelope"></i> <span id="pdmNotifCount">0</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li onclick="switchMenu('menuBerkasPDM')">
+                        <a href="javascript:void(0)" id="navBerkasPDM">
+                            <i class="fas fa-file-upload menu-icon"></i>
+                            <span>Persyaratan PDM</span>
+                            <i class="fas fa-chevron-right menu-chevron"></i>
+                        </a>
+                    </li>
+                    <li onclick="switchMenu('menuAkreditasi')">
+                        <a href="javascript:void(0)" id="navAkreditasi">
+                            <i class="fas fa-award menu-icon"></i>
+                            <span>Sertifikat Akreditasi</span>
+                            <i class="fas fa-chevron-right menu-chevron"></i>
+                        </a>
+                    </li>
+                    <div class="sidebar-divider"></div>
+                    <li onclick="switchMenu('menuInfra')">
+                        <a href="javascript:void(0)" id="navInfra">
+                            <i class="fas fa-network-wired menu-icon"></i>
+                            <span>Info Infrastruktur</span>
+                            <i class="fas fa-chevron-right menu-chevron"></i>
+                        </a>
+                    </li>
+                    <li onclick="switchMenu('menuLab')">
+                        <a href="javascript:void(0)" id="navLab">
+                            <i class="fas fa-desktop menu-icon"></i>
+                            <span>Lab Komputer</span>
+                            <i class="fas fa-chevron-right menu-chevron"></i>
+                        </a>
+                    </li>
+                    <li onclick="switchMenu('menuSupport')">
+                        <a href="javascript:void(0)" id="navSupport">
+                            <i class="fas fa-headset menu-icon"></i>
+                            <span>Support IT</span>
+                            <i class="fas fa-chevron-right menu-chevron"></i>
+                        </a>
+                    </li>
+                    <li onclick="switchMenu('menuPengaturanAkun')">
+                        <a href="javascript:void(0)" id="navPengaturanAkun">
+                            <i class="fas fa-cog menu-icon"></i>
+                            <span>Pengaturan Akun</span>
+                            <i class="fas fa-chevron-right menu-chevron"></i>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="main-wrapper">
+                <!-- ==================== MENU DASHBOARD UTAMA (ALA NEO FEEDER) ==================== -->
+                <section id="menuDashboard" class="content-section active">
+                    <div class="welcome-banner">
+                        <div class="welcome-left">
+                            <h2>Selamat datang, <span id="welcomeAdminName">Admin PUSDATIN</span></h2>
+                            <div class="welcome-sub">
+                                <span>Sistem Informasi PUSDATIN UMK</span> •
+                                <span class="role-pill">Role: Admin PUSDATIN</span>
+                            </div>
+                        </div>
+                        <button class="btn-banner-sync" onclick="refreshAllDashboardData()">
+                            <i class="fas fa-sync-alt"></i> Sinkronkan Data
+                        </button>
                     </div>
-                </div>
-                <div class="stats-grid">
-                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-users"></i></div><div class="stat-info"><span>Total Pengajuan</span><b id="statTotal">0</b></div></div>
-                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-check-circle"></i></div><div class="stat-info"><span>Status Selesai</span><b id="statSelesai">0</b></div></div>
-                    <div class="stat-card"><div class="stat-icon amber"><i class="fas fa-clock"></i></div><div class="stat-info"><span>Belum Selesai</span><b id="statBelum">0</b></div></div>
-                    <div class="stat-card"><div class="stat-icon cyan"><i class="fas fa-file-check"></i></div><div class="stat-info"><span>Dokumen Valid</span><b id="statValid">0</b></div></div>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <span><i class="fas fa-table" style="color:var(--primary); margin-right:6px;"></i> Rekapitulasi Pemutakhiran Data Mandiri (PDM)</span>
-                        <span id="activeFilterBadge" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;"></span>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-toolbar">
-                            <div class="toolbar-group">
-                                <div class="filter-item">
-                                    <label for="entriesPerPage">Tampilkan</label>
-                                    <select id="entriesPerPage" class="filter-control" onchange="changeEntriesPerPage()">
-                                        <option value="10" selected>10 data</option><option value="50">50 data</option><option value="100">100 data</option>
-                                    </select>
+
+                    <div class="hero-pt-card">
+                        <div class="hero-pt-visual">
+                            <div class="floating-icons-row">
+                                <div class="float-circle c1" title="Data Mahasiswa"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="float-circle c2" title="Analitik PUSDATIN"><i class="fas fa-chart-line"></i></div>
+                                <div class="float-circle c3" title="Sertifikat Akreditasi"><i class="fas fa-certificate"></i></div>
+                            </div>
+                            <div class="mock-screen">
+                                <div class="mock-screen-head">
+                                    <span><i class="fas fa-server"></i> PUSDATIN UMK Portal</span>
+                                    <span style="color:#10b981;">● Online</span>
                                 </div>
-                                <div class="filter-item">
-                                    <label for="searchInput">Cari Nama / NIM</label>
-                                    <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput" class="filter-control" placeholder="Ketik Nama atau NIM..." oninput="applyFilters()"></div>
+                                <div class="mock-kpis">
+                                    <div class="mock-kpi"><span>PDM</span><b id="mockKpiMhs">0</b></div>
+                                    <div class="mock-kpi"><span>Akreditasi</span><b id="mockKpiAkr">0</b></div>
+                                    <div class="mock-kpi"><span>Selesai</span><b id="mockKpiPct">0%</b></div>
+                                </div>
+                                <div class="mock-bars">
+                                    <div class="mock-bar" style="height:45%;"></div>
+                                    <div class="mock-bar" style="height:70%;"></div>
+                                    <div class="mock-bar" style="height:58%;"></div>
+                                    <div class="mock-bar" style="height:88%;"></div>
+                                    <div class="mock-bar" style="height:95%;"></div>
                                 </div>
                             </div>
-                            <div class="toolbar-group">
-                                <div class="filter-item"><label for="filterDateStart">Tanggal Proses (Dari)</label><input type="date" id="filterDateStart" class="filter-control" onchange="applyFilters()"></div>
-                                <div class="filter-item"><label for="filterDateEnd">Sampai Tanggal (Opsional)</label><input type="date" id="filterDateEnd" class="filter-control" onchange="applyFilters()"></div>
-                                <button type="button" class="btn-reset-filter" onclick="resetFilters()" title="Reset semua filter"><i class="fas fa-undo"></i> Reset</button>
+                        </div>
+
+                        <div class="hero-pt-info">
+                            <span class="pt-eyebrow">Informasi Perguruan Tinggi</span>
+                            <h1 class="pt-name">UNIVERSITAS MUHAMMADIYAH KUPANG</h1>
+                            <div class="pt-meta-list">
+                                <div class="pt-meta-row">
+                                    <span class="pt-meta-label"><i class="fas fa-map-marker-alt"></i> Alamat</span>
+                                    <span class="pt-meta-val" id="dashPtAlamat">Jl. KH Ahmad Dahlan No. 17, Kayu Putih, Kupang</span>
+                                </div>
+                                <div class="pt-meta-row">
+                                    <span class="pt-meta-label"><i class="fas fa-phone-alt"></i> Telepon / WA</span>
+                                    <span class="pt-meta-val" id="dashPtTelp">628123456789</span>
+                                </div>
+                                <div class="pt-meta-row">
+                                    <span class="pt-meta-label"><i class="fas fa-envelope"></i> Email</span>
+                                    <span class="pt-meta-val" id="dashPtEmail">support@umkoe.ac.id</span>
+                                </div>
+                                <div class="pt-meta-row">
+                                    <span class="pt-meta-label"><i class="fas fa-globe"></i> Website</span>
+                                    <span class="pt-meta-val">https://umkoe.ac.id</span>
+                                </div>
+                                <div class="pt-meta-row">
+                                    <span class="pt-meta-label"><i class="fas fa-user-shield"></i> Pengelola</span>
+                                    <span class="pt-meta-val">Pusat Data dan Informasi (PUSDATIN)</span>
+                                </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="feeder-cards-grid">
+                        <div class="feeder-stat-card f-blue" onclick="switchMenu('menuDataMahasiswa')">
+                            <div class="feeder-icon-box"><i class="fas fa-users"></i></div>
+                            <div class="feeder-stat-text">
+                                <span class="feeder-stat-label">Data Pengajuan PDM</span>
+                                <div class="feeder-stat-value"><span id="dashStatTotal">0</span> <small>mahasiswa</small></div>
+                            </div>
+                        </div>
+
+                        <div class="feeder-stat-card f-green" onclick="switchMenu('menuBerkasMasuk')">
+                            <div class="feeder-icon-box"><i class="fas fa-sync-alt"></i></div>
+                            <div class="feeder-stat-text">
+                                <span class="feeder-stat-label">Berkas Masuk PDM</span>
+                                <span class="feeder-stat-sub" id="dashSyncStatus">● Sinkron</span>
+                                <div class="feeder-stat-value"><span id="dashStatMasuk">0</span> <small>baru</small></div>
+                            </div>
+                        </div>
+
+                        <div class="feeder-stat-card f-purple" onclick="switchMenu('menuAkreditasi')">
+                            <div class="feeder-icon-box"><i class="fas fa-award"></i></div>
+                            <div class="feeder-stat-text">
+                                <span class="feeder-stat-label">Sertifikat Akreditasi</span>
+                                <div class="feeder-stat-value"><span id="dashStatAkreditasi">0</span> <small>dokumen</small></div>
+                            </div>
+                        </div>
+
+                        <div class="feeder-stat-card f-amber" onclick="switchMenu('menuLab')">
+                            <div class="feeder-icon-box"><i class="fas fa-calendar-check"></i></div>
+                            <div class="feeder-stat-text">
+                                <span class="feeder-stat-label">Jadwal Lab Komputer</span>
+                                <div class="feeder-stat-value"><span id="dashStatJadwal">0</span> <small>jadwal</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== MENU DATA MAHASISWA ==================== -->
+                <section id="menuDataMahasiswa" class="content-section">
+                    <div class="page-header">
+                        <h2>Pemantauan Status Data Mahasiswa</h2>
+                        <div class="page-header-actions">
+                            <button class="btn-excel" onclick="exportToExcel()"><i class="fas fa-file-excel"></i> Export Excel</button>
+                            <button class="btn-new" onclick="addNewRow()"><i class="fas fa-plus"></i> Tambah Baris Baru</button>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-users"></i></div><div class="stat-info"><span>Total Pengajuan</span><b id="statTotal">0</b></div></div>
+                        <div class="stat-card"><div class="stat-icon green"><i class="fas fa-check-circle"></i></div><div class="stat-info"><span>Status Selesai</span><b id="statSelesai">0</b></div></div>
+                        <div class="stat-card"><div class="stat-icon amber"><i class="fas fa-clock"></i></div><div class="stat-info"><span>Belum Selesai</span><b id="statBelum">0</b></div></div>
+                        <div class="stat-card"><div class="stat-icon cyan"><i class="fas fa-file-check"></i></div><div class="stat-info"><span>Dokumen Valid</span><b id="statValid">0</b></div></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span><i class="fas fa-table" style="color:var(--primary); margin-right:6px;"></i> Rekapitulasi Pemutakhiran Data Mandiri (PDM)</span>
+                            <span id="activeFilterBadge" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;"></span>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-toolbar">
+                                <div class="toolbar-group">
+                                    <div class="filter-item">
+                                        <label for="entriesPerPage">Tampilkan</label>
+                                        <select id="entriesPerPage" class="filter-control" onchange="changeEntriesPerPage()">
+                                            <option value="10" selected>10 data</option><option value="50">50 data</option><option value="100">100 data</option>
+                                        </select>
+                                    </div>
+                                    <div class="filter-item">
+                                        <label for="searchInput">Cari Nama / NIM</label>
+                                        <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput" class="filter-control" placeholder="Ketik Nama atau NIM..." oninput="applyFilters()"></div>
+                                    </div>
+                                </div>
+                                <div class="toolbar-group">
+                                    <div class="filter-item"><label for="filterDateStart">Tanggal Proses (Dari)</label><input type="date" id="filterDateStart" class="filter-control" onchange="applyFilters()"></div>
+                                    <div class="filter-item"><label for="filterDateEnd">Sampai Tanggal (Opsional)</label><input type="date" id="filterDateEnd" class="filter-control" onchange="applyFilters()"></div>
+                                    <button type="button" class="btn-reset-filter" onclick="resetFilters()" title="Reset semua filter"><i class="fas fa-undo"></i> Reset</button>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th style="width:45px;">No</th><th style="width:18%;">Nama Lengkap</th><th style="width:12%;">NIM</th>
+                                            <th style="width:12%;">Keterangan</th><th style="width:13%;">Dokumen & Status</th><th style="width:18%;">Catatan</th>
+                                            <th style="width:11%;">Tanggal</th><th style="width:11%;">Status Akhir</th><th style="width:55px; text-align:center;">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBody"><tr><td colspan="9" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Memuat data mahasiswa...</td></tr></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination-bar">
+                                <div class="pagination-info" id="mhsPageInfo">Menampilkan 0 - 0 dari 0 data</div>
+                                <div class="pagination-controls">
+                                    <button class="page-btn" id="mhsPrevBtn" onclick="changeMhsPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                                    <span id="mhsPageNumbers" style="display:inline-flex; gap:5px;"></span>
+                                    <button class="page-btn" id="mhsNextBtn" onclick="changeMhsPage(1)">Next <i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== MENU BERKAS MASUK PDM MAHASISWA ==================== -->
+                <section id="menuBerkasMasuk" class="content-section">
+                    <div class="page-header">
+                        <h2>Berkas Masuk PDM Mahasiswa</h2>
+                        <div class="page-header-actions">
+                            <button class="btn-new" onclick="loadRekapBerkasMasuk(true)"><i class="fas fa-sync-alt"></i> Muat Ulang Data</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span><i class="fas fa-inbox" style="color:var(--primary); margin-right:6px;"></i> Daftar Kiriman File Perubahan Data Mahasiswa (Nama / NIM)</span>
+                            <span id="berkasMasukTotalBadge" style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">0 kiriman</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-toolbar">
+                                <div class="toolbar-group">
+                                    <div class="filter-item">
+                                        <label for="berkasMasukPerPage">Tampilkan</label>
+                                        <select id="berkasMasukPerPage" class="filter-control" onchange="changeBerkasMasukPerPage()">
+                                            <option value="10" selected>10 data</option><option value="50">50 data</option><option value="100">100 data</option><option value="all">Tampilkan Semua</option>
+                                        </select>
+                                    </div>
+                                    <div class="filter-item">
+                                        <label for="filterStatusMasuk">Status Proses</label>
+                                        <select id="filterStatusMasuk" class="filter-control" onchange="filterBerkasMasuk()">
+                                            <option value="ALL">Semua Status</option><option value="Belum Diproses">Baru / Belum Diproses</option><option value="Sudah Diproses">Sudah Diproses</option>
+                                        </select>
+                                    </div>
+                                    <div class="filter-item">
+                                        <label for="filterTipeMasuk">Tipe Upload</label>
+                                        <select id="filterTipeMasuk" class="filter-control" onchange="filterBerkasMasuk()">
+                                            <option value="ALL">Semua Tipe</option><option value="SATUAN">SATUAN</option><option value="LINK">LINK</option><option value="ZIP">ZIP</option>
+                                        </select>
+                                    </div>
+                                    <div class="filter-item">
+                                        <label for="searchBerkasMasuk">Cari Nama / NIM</label>
+                                        <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchBerkasMasuk" class="filter-control" placeholder="Ketik Nama atau NIM..." oninput="filterBerkasMasuk()"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-container">
+                                <table style="min-width: 1050px;">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:45px;">No</th><th style="width:14%;">Tanggal Kirim</th><th style="width:12%;">NIM</th>
+                                            <th style="width:22%;">Nama Mahasiswa</th><th style="width:9%; text-align:center;">Tipe</th>
+                                            <th style="width:16%; text-align:center;">Status Proses</th><th style="width:24%; text-align:center;">Aksi Berkas</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="berkasMasukTableBody"><tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas masuk...</td></tr></tbody>
+                                </table>
+                            </div>
+
+                            <div class="pagination-bar">
+                                <div class="pagination-info" id="berkasMasukPageInfo">Menampilkan 0 - 0 dari 0 kiriman</div>
+                                <div class="pagination-controls">
+                                    <button class="page-btn" id="berkasMasukPrevBtn" onclick="changeBerkasMasukPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                                    <span id="berkasMasukPageNumbers" style="display:inline-flex; gap:5px;"></span>
+                                    <button class="page-btn" id="berkasMasukNextBtn" onclick="changeBerkasMasukPage(1)">Next <i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== MENU BERKAS PERSYARATAN PDM ==================== -->
+                <section id="menuBerkasPDM" class="content-section">
+                    <div class="page-header">
+                        <h2>Manajemen Berkas Persyaratan PDM</h2>
+                        <div class="page-header-actions">
+                            <a href="persyaratan pdm.html" target="_blank" class="btn-excel" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Lihat Halaman Publik</a>
+                            <button class="btn-new" onclick="addBerkasRow()"><i class="fas fa-plus"></i> Tambah Berkas</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span><i class="fas fa-folder-open" style="color:var(--primary); margin-right:6px;"></i> Daftar Persyaratan & Upload File PDM</span>
+                            <button class="btn-save-top" onclick="saveBerkasPDM()"><i class="fas fa-cloud-upload-alt"></i> Simpan Berkas PDM</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="net-info-hint"><i class="fas fa-info-circle"></i> Tempelkan <b>link file Google Drive</b> (akses <i>Siapa saja yang memiliki link</i>) agar tampil di semua HP mahasiswa. Setelah selesai, klik <b>Simpan Berkas PDM</b>.</div>
+                            <div class="table-container">
+                                <table style="min-width: 1150px;">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:45px;">No</th><th style="width:20%;">Nama Berkas</th><th style="width:12%;">Kategori</th>
+                                            <th style="width:10%;">Sifat</th><th style="width:14%;">Format & Ukuran</th><th style="width:18%;">Keterangan</th>
+                                            <th style="width:20%;">Upload File / Link Drive</th><th style="width:55px; text-align:center;">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="berkasPDMTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== MENU SERTIFIKAT AKREDITASI ==================== -->
+                <section id="menuAkreditasi" class="content-section">
+                    <div class="page-header">
+                        <h2>Manajemen Sertifikat & SK Akreditasi</h2>
+                        <div class="page-header-actions">
+                            <a href="sertifikat akreditasi.html" target="_blank" class="btn-excel" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Lihat Halaman Publik</a>
+                            <button class="btn-new" onclick="addAkreditasiRow()"><i class="fas fa-plus"></i> Tambah Berkas Akreditasi</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span><i class="fas fa-award" style="color:var(--primary); margin-right:6px;"></i> Daftar Berkas Akreditasi Institusi & Program Studi</span>
+                            <button class="btn-save-top" onclick="saveAkreditasi()"><i class="fas fa-cloud-upload-alt"></i> Simpan Berkas</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="net-info-hint"><i class="fas fa-info-circle"></i> Tempelkan <b>Link File Google Drive</b> (contoh: <code>https://drive.google.com/file/d/.../view</code>) dengan akses <i>Siapa saja yang memiliki link</i> agar gambar pratinjau muncul otomatis di semua perangkat.</div>
+                            <div class="table-toolbar" style="margin-bottom: 14px;">
+                                <div class="toolbar-group">
+                                    <div class="filter-item">
+                                        <label for="akreditasiPerPageSelect">Tampilkan</label>
+                                        <select id="akreditasiPerPageSelect" class="filter-control" onchange="changeAkreditasiPerPage()">
+                                            <option value="10" selected>10 data</option><option value="50">50 data</option><option value="100">100 data</option><option value="all">Tampilkan Semua</option>
+                                        </select>
+                                    </div>
+                                    <div class="filter-item">
+                                        <label for="searchAkreditasi">Cari Dokumen / Folder</label>
+                                        <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchAkreditasi" class="filter-control" placeholder="Cari SK, prodi, peringkat..." oninput="filterAkreditasi()"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <datalist id="daftarFolderProdi">
+                                <option value="Perguruan Tinggi"><option value="Antropologi"><option value="Ilmu Politik"><option value="Ilmu Kesejahteraan Sosial">
+                                <option value="Ilmu Hukum"><option value="Sosiologi"><option value="Sosiologi S2"><option value="Manajemen"><option value="Akuntansi">
+                                <option value="PGSD"><option value="Pendidikan Biologi"><option value="Pendidikan Matematika"><option value="Pendidikan Sosiologi">
+                                <option value="PBSI"><option value="PAI"><option value="Ahwal Al Syakhshiyah"><option value="Agrobisnis Perikanan"><option value="PSP">
+                            </datalist>
+                            <div class="table-container">
+                                <table style="min-width: 1120px;">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:45px;">No</th><th style="width:22%;">Nama Dokumen / SK</th><th style="width:16%;">Folder (Institusi / Prodi)</th>
+                                            <th style="width:13%;">Peringkat / Jenis</th><th style="width:20%;">Keterangan</th><th style="width:24%;">Link Google Drive</th>
+                                            <th style="width:55px; text-align:center;">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="akreditasiTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination-bar">
+                                <div class="pagination-info" id="akreditasiPageInfo">Menampilkan 0 - 0 dari 0 berkas</div>
+                                <div class="pagination-controls">
+                                    <button class="page-btn" id="akreditasiPrevBtn" onclick="changeAkreditasiPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                                    <span id="akreditasiPageNumbers" style="display:inline-flex; gap:5px;"></span>
+                                    <button class="page-btn" id="akreditasiNextBtn" onclick="changeAkreditasiPage(1)">Next <i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== MENU INFRASTRUKTUR ==================== -->
+                <section id="menuInfra" class="content-section">
+                    <div class="page-header"><h2>Pengaturan Konten Infrastruktur</h2></div>
+                    <div class="card"><div class="card-body"><form class="form-setting" onsubmit="saveInfra(event)">
+                        <h4 class="section-subtitle"><i class="fas fa-server"></i> Status Server & Jaringan</h4>
+                        <div class="form-row"><div class="form-group"><label>SIAKAD Cloud</label><select id="setSiakad"><option value="Online">Online</option><option value="Gangguan">Gangguan</option></select></div><div class="form-group"><label>Web Utama</label><select id="setWeb"><option value="Online">Online</option><option value="Gangguan">Gangguan</option></select></div></div>
+                        <div class="form-group"><label>Intranet Kampus</label><select id="setIntranet"><option value="Stabil">Stabil</option><option value="Lambat">Lambat</option><option value="Gangguan">Gangguan</option></select></div>
+                        <hr class="section-divider">
+                        <h4 class="section-subtitle"><i class="fas fa-wifi"></i> Hotspot</h4>
+                        <div class="form-row"><div class="form-group"><label>Nama WiFi 1</label><input type="text" id="setWifi1Name"></div><div class="form-group"><label>Signal WiFi 1</label><input type="text" id="setWifi1Signal"></div></div>
+                        <div class="form-group"><label>Area WiFi 1</label><input type="text" id="setWifi1Area"></div>
+                        <div class="form-row"><div class="form-group"><label>Nama WiFi 2</label><input type="text" id="setWifi2Name"></div><div class="form-group"><label>Signal WiFi 2</label><input type="text" id="setWifi2Signal"></div></div>
+                        <div class="form-group"><label>Area WiFi 2</label><input type="text" id="setWifi2Area"></div>
+                        <hr class="section-divider">
+                        <h4 class="section-subtitle"><i class="fas fa-shield-alt"></i> Security & Data Center</h4>
+                        <div class="form-row"><div class="form-group"><label>Bandwidth</label><input type="text" id="setDcBandwidth"></div><div class="form-group"><label>Storage</label><input type="text" id="setDcStorage"></div></div>
+                        <div class="form-row"><div class="form-group"><label>Security</label><input type="text" id="setDcSecurity"></div><div class="form-group"><label>Backup</label><input type="text" id="setDcBackup"></div></div>
+                        <div class="form-group"><label>Teks Keamanan</label><textarea id="setCyberText" rows="2"></textarea></div>
+                        <button type="submit" class="btn-save-setting" style="width:100%;"><i class="fas fa-save"></i> SIMPAN INFRASTRUKTUR UTAMA</button>
+                    </form></div></div>
+
+                    <div class="card">
+                        <div class="card-header"><span><i class="fas fa-wifi" style="color:var(--primary); margin-right:6px;"></i> Manajemen SSID WiFi &mdash; Status Jaringan Kampus</span></div>
+                        <div class="card-body">
+                            <div class="net-info-hint"><i class="fas fa-info-circle"></i> Daftar SSID di bawah ini tampil di halaman publik <code>info-infrastruktur.html</code>. Klik <b>SIMPAN DAFTAR SSID WIFI</b> untuk menerapkan.</div>
+                            <div class="page-header" style="margin-top:10px;">
+                                <h4 class="section-subtitle" style="margin-bottom:0;"><i class="fas fa-broadcast-tower"></i> Daftar SSID Aktif</h4>
+                                <button class="btn-new" onclick="addNetworkRow()"><i class="fas fa-plus"></i> Tambah SSID</button>
+                            </div>
+                            <div class="table-container">
+                                <table style="min-width:1150px;">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:14%">Nama SSID</th><th style="width:16%">Area Coverage</th><th style="width:9%">Status</th>
+                                            <th style="width:8%">Experience (%)</th><th style="width:9%">Uptime</th><th style="width:6%">Clients</th>
+                                            <th style="width:9%">Bandwidth Up</th><th style="width:9%">Bandwidth Down</th><th style="width:9%">Security</th><th style="width:5%">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="networksTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination-admin">
+                                <button id="netPrevBtn" onclick="changeNetworkPage(-1)"><i class="fas fa-chevron-left"></i></button>
+                                <span id="netPageInfo">Halaman 1 / 1</span>
+                                <button id="netNextBtn" onclick="changeNetworkPage(1)"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="schedule-save-container">
+                                <button class="btn-save-schedule" onclick="saveNetworksToLocal()"><i class="fas fa-cloud-upload-alt"></i> SIMPAN DAFTAR SSID WIFI</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== MENU LAB KOMPUTER ==================== -->
+                <section id="menuLab" class="content-section">
+                    <div class="page-header"><h2>Pengaturan Konten Halaman Lab Komputer</h2></div>
+                    <div class="card"><div class="card-body">
+                        <form class="form-setting" onsubmit="saveLab(event)">
+                            <h4 class="section-subtitle"><i class="fas fa-heading"></i> Info Halaman Utama</h4>
+                            <div class="form-group"><label>Judul Halaman Lab</label><input type="text" id="setLabHeroTitle"></div>
+                            <div class="form-group"><label>Deskripsi Halaman Lab</label><textarea id="setLabHeroDesc" rows="2"></textarea></div>
+                            <button type="submit" class="btn-save-setting" style="width:100%;"><i class="fas fa-save"></i> SIMPAN KONTEN TEKS LAB</button>
+                        </form>
+                        <hr class="section-divider" style="margin-top:32px;">
+                        <div class="page-header" style="margin-top:18px;">
+                            <h4 class="section-subtitle" style="margin-bottom:0;"><i class="fas fa-calendar-alt"></i> Pengaturan Jadwal Praktikum</h4>
+                            <button class="btn-new" onclick="addScheduleRow()"><i class="fas fa-plus"></i> Tambah Jadwal</button>
                         </div>
                         <div class="table-container">
-                            <table>
+                            <table style="min-width:900px;">
                                 <thead>
-                                    <tr>
-                                        <th style="width:45px;">No</th><th style="width:18%;">Nama Lengkap</th><th style="width:12%;">NIM</th>
-                                        <th style="width:12%;">Keterangan</th><th style="width:13%;">Dokumen & Status</th><th style="width:18%;">Catatan</th>
-                                        <th style="width:11%;">Tanggal</th><th style="width:11%;">Status Akhir</th><th style="width:55px; text-align:center;">Aksi</th>
-                                    </tr>
+                                    <tr><th style="width:15%">Hari</th><th style="width:15%">Waktu</th><th style="width:25%">Mata Kuliah / Kegiatan</th><th style="width:20%">Program Studi</th><th style="width:20%">Dosen Pengampu</th><th style="width:5%">Aksi</th></tr>
                                 </thead>
-                                <tbody id="tableBody"><tr><td colspan="9" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Memuat data mahasiswa...</td></tr></tbody>
-                            </table>
-                        </div>
-                        <div class="pagination-bar">
-                            <div class="pagination-info" id="mhsPageInfo">Menampilkan 0 - 0 dari 0 data</div>
-                            <div class="pagination-controls">
-                                <button class="page-btn" id="mhsPrevBtn" onclick="changeMhsPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
-                                <span id="mhsPageNumbers" style="display:inline-flex; gap:5px;"></span>
-                                <button class="page-btn" id="mhsNextBtn" onclick="changeMhsPage(1)">Next <i class="fas fa-chevron-right"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==================== MENU BERKAS MASUK PDM MAHASISWA ==================== -->
-            <section id="menuBerkasMasuk" class="content-section">
-                <div class="page-header">
-                    <h2>Berkas Masuk PDM Mahasiswa</h2>
-                    <div class="page-header-actions">
-                        <button class="btn-new" onclick="loadRekapBerkasMasuk(true)"><i class="fas fa-sync-alt"></i> Muat Ulang Data</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <span><i class="fas fa-inbox" style="color:var(--primary); margin-right:6px;"></i> Daftar Kiriman File Perubahan Data Mahasiswa (Nama / NIM)</span>
-                        <span id="berkasMasukTotalBadge" style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">0 kiriman</span>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-toolbar">
-                            <div class="toolbar-group">
-                                <div class="filter-item">
-                                    <label for="berkasMasukPerPage">Tampilkan</label>
-                                    <select id="berkasMasukPerPage" class="filter-control" onchange="changeBerkasMasukPerPage()">
-                                        <option value="10" selected>10 data</option><option value="50">50 data</option><option value="100">100 data</option><option value="all">Tampilkan Semua</option>
-                                    </select>
-                                </div>
-                                <div class="filter-item">
-                                    <label for="filterStatusMasuk">Status Proses</label>
-                                    <select id="filterStatusMasuk" class="filter-control" onchange="filterBerkasMasuk()">
-                                        <option value="ALL">Semua Status</option><option value="Belum Diproses">Baru / Belum Diproses</option><option value="Sudah Diproses">Sudah Diproses</option>
-                                    </select>
-                                </div>
-                                <div class="filter-item">
-                                    <label for="filterTipeMasuk">Tipe Upload</label>
-                                    <select id="filterTipeMasuk" class="filter-control" onchange="filterBerkasMasuk()">
-                                        <option value="ALL">Semua Tipe</option><option value="SATUAN">SATUAN</option><option value="LINK">LINK</option><option value="ZIP">ZIP</option>
-                                    </select>
-                                </div>
-                                <div class="filter-item">
-                                    <label for="searchBerkasMasuk">Cari Nama / NIM</label>
-                                    <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchBerkasMasuk" class="filter-control" placeholder="Ketik Nama atau NIM..." oninput="filterBerkasMasuk()"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="table-container">
-                            <table style="min-width: 1050px;">
-                                <thead>
-                                    <tr>
-                                        <th style="width:45px;">No</th><th style="width:14%;">Tanggal Kirim</th><th style="width:12%;">NIM</th>
-                                        <th style="width:22%;">Nama Mahasiswa</th><th style="width:9%; text-align:center;">Tipe</th>
-                                        <th style="width:16%; text-align:center;">Status Proses</th><th style="width:24%; text-align:center;">Aksi Berkas</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="berkasMasukTableBody"><tr><td colspan="7" style="text-align:center; padding:30px; color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Memuat berkas masuk...</td></tr></tbody>
-                            </table>
-                        </div>
-
-                        <div class="pagination-bar">
-                            <div class="pagination-info" id="berkasMasukPageInfo">Menampilkan 0 - 0 dari 0 kiriman</div>
-                            <div class="pagination-controls">
-                                <button class="page-btn" id="berkasMasukPrevBtn" onclick="changeBerkasMasukPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
-                                <span id="berkasMasukPageNumbers" style="display:inline-flex; gap:5px;"></span>
-                                <button class="page-btn" id="berkasMasukNextBtn" onclick="changeBerkasMasukPage(1)">Next <i class="fas fa-chevron-right"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==================== MENU BERKAS PERSYARATAN PDM ==================== -->
-            <section id="menuBerkasPDM" class="content-section">
-                <div class="page-header">
-                    <h2>Manajemen Berkas Persyaratan PDM</h2>
-                    <div class="page-header-actions">
-                        <a href="persyaratan pdm.html" target="_blank" class="btn-excel" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Lihat Halaman Publik</a>
-                        <button class="btn-new" onclick="addBerkasRow()"><i class="fas fa-plus"></i> Tambah Berkas</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <span><i class="fas fa-folder-open" style="color:var(--primary); margin-right:6px;"></i> Daftar Persyaratan & Upload File PDM</span>
-                        <button class="btn-save-top" onclick="saveBerkasPDM()"><i class="fas fa-cloud-upload-alt"></i> Simpan Berkas PDM</button>
-                    </div>
-                    <div class="card-body">
-                        <div class="net-info-hint"><i class="fas fa-info-circle"></i> Tempelkan <b>link file Google Drive</b> (akses <i>Siapa saja yang memiliki link</i>) agar tampil di semua HP mahasiswa. Setelah selesai, klik <b>Simpan Berkas PDM</b>.</div>
-                        <div class="table-container">
-                            <table style="min-width: 1150px;">
-                                <thead>
-                                    <tr>
-                                        <th style="width:45px;">No</th><th style="width:20%;">Nama Berkas</th><th style="width:12%;">Kategori</th>
-                                        <th style="width:10%;">Sifat</th><th style="width:14%;">Format & Ukuran</th><th style="width:18%;">Keterangan</th>
-                                        <th style="width:20%;">Upload File / Link Drive</th><th style="width:55px; text-align:center;">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="berkasPDMTableBody"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==================== MENU SERTIFIKAT AKREDITASI ==================== -->
-            <section id="menuAkreditasi" class="content-section">
-                <div class="page-header">
-                    <h2>Manajemen Sertifikat & SK Akreditasi</h2>
-                    <div class="page-header-actions">
-                        <a href="sertifikat akreditasi.html" target="_blank" class="btn-excel" style="text-decoration:none;"><i class="fas fa-external-link-alt"></i> Lihat Halaman Publik</a>
-                        <button class="btn-new" onclick="addAkreditasiRow()"><i class="fas fa-plus"></i> Tambah Berkas Akreditasi</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <span><i class="fas fa-award" style="color:var(--primary); margin-right:6px;"></i> Daftar Berkas Akreditasi Institusi & Program Studi</span>
-                        <button class="btn-save-top" onclick="saveAkreditasi()"><i class="fas fa-cloud-upload-alt"></i> Simpan Berkas</button>
-                    </div>
-                    <div class="card-body">
-                        <div class="net-info-hint"><i class="fas fa-info-circle"></i> Tempelkan <b>Link File Google Drive</b> (contoh: <code>https://drive.google.com/file/d/.../view</code>) dengan akses <i>Siapa saja yang memiliki link</i> agar gambar pratinjau muncul otomatis di semua perangkat.</div>
-                        <div class="table-toolbar" style="margin-bottom: 14px;">
-                            <div class="toolbar-group">
-                                <div class="filter-item">
-                                    <label for="akreditasiPerPageSelect">Tampilkan</label>
-                                    <select id="akreditasiPerPageSelect" class="filter-control" onchange="changeAkreditasiPerPage()">
-                                        <option value="10" selected>10 data</option><option value="50">50 data</option><option value="100">100 data</option><option value="all">Tampilkan Semua</option>
-                                    </select>
-                                </div>
-                                <div class="filter-item">
-                                    <label for="searchAkreditasi">Cari Dokumen / Folder</label>
-                                    <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchAkreditasi" class="filter-control" placeholder="Cari SK, prodi, peringkat..." oninput="filterAkreditasi()"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <datalist id="daftarFolderProdi">
-                            <option value="Perguruan Tinggi"><option value="Antropologi"><option value="Ilmu Politik"><option value="Ilmu Kesejahteraan Sosial">
-                            <option value="Ilmu Hukum"><option value="Sosiologi"><option value="Sosiologi S2"><option value="Manajemen"><option value="Akuntansi">
-                            <option value="PGSD"><option value="Pendidikan Biologi"><option value="Pendidikan Matematika"><option value="Pendidikan Sosiologi">
-                            <option value="PBSI"><option value="PAI"><option value="Ahwal Al Syakhshiyah"><option value="Agrobisnis Perikanan"><option value="PSP">
-                        </datalist>
-                        <div class="table-container">
-                            <table style="min-width: 1120px;">
-                                <thead>
-                                    <tr>
-                                        <th style="width:45px;">No</th><th style="width:22%;">Nama Dokumen / SK</th><th style="width:16%;">Folder (Institusi / Prodi)</th>
-                                        <th style="width:13%;">Peringkat / Jenis</th><th style="width:20%;">Keterangan</th><th style="width:24%;">Link Google Drive</th>
-                                        <th style="width:55px; text-align:center;">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="akreditasiTableBody"></tbody>
-                            </table>
-                        </div>
-                        <div class="pagination-bar">
-                            <div class="pagination-info" id="akreditasiPageInfo">Menampilkan 0 - 0 dari 0 berkas</div>
-                            <div class="pagination-controls">
-                                <button class="page-btn" id="akreditasiPrevBtn" onclick="changeAkreditasiPage(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
-                                <span id="akreditasiPageNumbers" style="display:inline-flex; gap:5px;"></span>
-                                <button class="page-btn" id="akreditasiNextBtn" onclick="changeAkreditasiPage(1)">Next <i class="fas fa-chevron-right"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==================== MENU INFRASTRUKTUR ==================== -->
-            <section id="menuInfra" class="content-section">
-                <div class="page-header"><h2>Pengaturan Konten Infrastruktur</h2></div>
-                <div class="card"><div class="card-body"><form class="form-setting" onsubmit="saveInfra(event)">
-                    <h4 class="section-subtitle"><i class="fas fa-server"></i> Status Server & Jaringan</h4>
-                    <div class="form-row"><div class="form-group"><label>SIAKAD Cloud</label><select id="setSiakad"><option value="Online">Online</option><option value="Gangguan">Gangguan</option></select></div><div class="form-group"><label>Web Utama</label><select id="setWeb"><option value="Online">Online</option><option value="Gangguan">Gangguan</option></select></div></div>
-                    <div class="form-group"><label>Intranet Kampus</label><select id="setIntranet"><option value="Stabil">Stabil</option><option value="Lambat">Lambat</option><option value="Gangguan">Gangguan</option></select></div>
-                    <hr class="section-divider">
-                    <h4 class="section-subtitle"><i class="fas fa-wifi"></i> Hotspot</h4>
-                    <div class="form-row"><div class="form-group"><label>Nama WiFi 1</label><input type="text" id="setWifi1Name"></div><div class="form-group"><label>Signal WiFi 1</label><input type="text" id="setWifi1Signal"></div></div>
-                    <div class="form-group"><label>Area WiFi 1</label><input type="text" id="setWifi1Area"></div>
-                    <div class="form-row"><div class="form-group"><label>Nama WiFi 2</label><input type="text" id="setWifi2Name"></div><div class="form-group"><label>Signal WiFi 2</label><input type="text" id="setWifi2Signal"></div></div>
-                    <div class="form-group"><label>Area WiFi 2</label><input type="text" id="setWifi2Area"></div>
-                    <hr class="section-divider">
-                    <h4 class="section-subtitle"><i class="fas fa-shield-alt"></i> Security & Data Center</h4>
-                    <div class="form-row"><div class="form-group"><label>Bandwidth</label><input type="text" id="setDcBandwidth"></div><div class="form-group"><label>Storage</label><input type="text" id="setDcStorage"></div></div>
-                    <div class="form-row"><div class="form-group"><label>Security</label><input type="text" id="setDcSecurity"></div><div class="form-group"><label>Backup</label><input type="text" id="setDcBackup"></div></div>
-                    <div class="form-group"><label>Teks Keamanan</label><textarea id="setCyberText" rows="2"></textarea></div>
-                    <button type="submit" class="btn-save-setting" style="width:100%;"><i class="fas fa-save"></i> SIMPAN INFRASTRUKTUR UTAMA</button>
-                </form></div></div>
-
-                <div class="card">
-                    <div class="card-header"><span><i class="fas fa-wifi" style="color:var(--primary); margin-right:6px;"></i> Manajemen SSID WiFi &mdash; Status Jaringan Kampus</span></div>
-                    <div class="card-body">
-                        <div class="net-info-hint"><i class="fas fa-info-circle"></i> Daftar SSID di bawah ini tampil di halaman publik <code>info-infrastruktur.html</code>. Klik <b>SIMPAN DAFTAR SSID WIFI</b> untuk menerapkan.</div>
-                        <div class="page-header" style="margin-top:10px;">
-                            <h4 class="section-subtitle" style="margin-bottom:0;"><i class="fas fa-broadcast-tower"></i> Daftar SSID Aktif</h4>
-                            <button class="btn-new" onclick="addNetworkRow()"><i class="fas fa-plus"></i> Tambah SSID</button>
-                        </div>
-                        <div class="table-container">
-                            <table style="min-width:1150px;">
-                                <thead>
-                                    <tr>
-                                        <th style="width:14%">Nama SSID</th><th style="width:16%">Area Coverage</th><th style="width:9%">Status</th>
-                                        <th style="width:8%">Experience (%)</th><th style="width:9%">Uptime</th><th style="width:6%">Clients</th>
-                                        <th style="width:9%">Bandwidth Up</th><th style="width:9%">Bandwidth Down</th><th style="width:9%">Security</th><th style="width:5%">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="networksTableBody"></tbody>
+                                <tbody id="scheduleTableBody"></tbody>
                             </table>
                         </div>
                         <div class="pagination-admin">
-                            <button id="netPrevBtn" onclick="changeNetworkPage(-1)"><i class="fas fa-chevron-left"></i></button>
-                            <span id="netPageInfo">Halaman 1 / 1</span>
-                            <button id="netNextBtn" onclick="changeNetworkPage(1)"><i class="fas fa-chevron-right"></i></button>
+                            <button id="adminPrevBtn" onclick="changeAdminPage(-1)"><i class="fas fa-chevron-left"></i></button>
+                            <span id="adminPageInfo">Halaman 1 / 1</span>
+                            <button id="adminNextBtn" onclick="changeAdminPage(1)"><i class="fas fa-chevron-right"></i></button>
                         </div>
                         <div class="schedule-save-container">
-                            <button class="btn-save-schedule" onclick="saveNetworksToLocal()"><i class="fas fa-cloud-upload-alt"></i> SIMPAN DAFTAR SSID WIFI</button>
+                            <button class="btn-save-schedule" onclick="saveScheduleToLocal()"><i class="fas fa-cloud-upload-alt"></i> SIMPAN JADWAL LAB</button>
+                        </div>
+                    </div></div>
+                </section>
+
+                <!-- ==================== MENU SUPPORT IT ==================== -->
+                <section id="menuSupport" class="content-section">
+                    <div class="page-header"><h2>Pengaturan Halaman Support IT</h2></div>
+                    <div class="card"><div class="card-body"><form class="form-setting" onsubmit="saveSupport(event)">
+                        <h4 class="section-subtitle"><i class="fas fa-headset"></i> Saluran Kontak Darurat</h4>
+                        <div class="form-row">
+                            <div class="form-group"><label>Nomor WhatsApp</label><input type="text" id="setSupWa" placeholder="6281234567890" required></div>
+                            <div class="form-group"><label>Alamat Email Helpdesk</label><input type="email" id="setSupEmail" placeholder="support@umkoe.ac.id" required></div>
+                        </div>
+                        <div class="form-group"><label>Alamat Fisik / Lokasi PUSDATIN</label><input type="text" id="setSupLoc" placeholder="Gedung Rektorat Lantai 2..." required></div>
+                        <hr class="section-divider">
+                        <h4 class="section-subtitle"><i class="fas fa-question-circle"></i> Pengaturan FAQ</h4>
+                        <div class="faq-box"><div class="form-group"><label>Pertanyaan FAQ 1</label><input type="text" id="setFaq1Q"></div><div class="form-group"><label>Jawaban FAQ 1</label><textarea id="setFaq1A" rows="2"></textarea></div></div>
+                        <div class="faq-box"><div class="form-group"><label>Pertanyaan FAQ 2</label><input type="text" id="setFaq2Q"></div><div class="form-group"><label>Jawaban FAQ 2</label><textarea id="setFaq2A" rows="2"></textarea></div></div>
+                        <div class="faq-box"><div class="form-group"><label>Pertanyaan FAQ 3</label><input type="text" id="setFaq3Q"></div><div class="form-group"><label>Jawaban FAQ 3</label><textarea id="setFaq3A" rows="2"></textarea></div></div>
+                        <div class="faq-box"><div class="form-group"><label>Pertanyaan FAQ 4</label><input type="text" id="setFaq4Q"></div><div class="form-group"><label>Jawaban FAQ 4</label><textarea id="setFaq4A" rows="2"></textarea></div></div>
+                        <button type="submit" class="btn-save-setting" style="width:100%;"><i class="fas fa-save"></i> SIMPAN DAN TERAPKAN KE WEBSITE</button>
+                    </form></div></div>
+                </section>
+
+                <!-- ==================== MENU PENGATURAN AKUN ==================== -->
+                <section id="menuPengaturanAkun" class="content-section">
+                    <div class="page-header">
+                        <h2>Manajemen Akun Administrator</h2>
+                        <button class="btn-new" onclick="addNewAdminRow()"><i class="fas fa-user-plus"></i> Tambah Akun Baru</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><span><i class="fas fa-user-lock" style="color:var(--primary); margin-right:6px;"></i> Daftar Username & Password Aktif</span></div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table style="min-width:600px;">
+                                    <thead><tr><th style="width:10%">No</th><th style="width:35%">Username</th><th style="width:35%">Password</th><th style="width:20%">Aksi</th></tr></thead>
+                                    <tbody id="adminTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="schedule-save-container">
+                                <button class="btn-save-schedule" onclick="saveAdminAccounts()"><i class="fas fa-save"></i> SIMPAN PERUBAHAN AKUN</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
-
-            <!-- ==================== MENU LAB KOMPUTER ==================== -->
-            <section id="menuLab" class="content-section">
-                <div class="page-header"><h2>Pengaturan Konten Halaman Lab Komputer</h2></div>
-                <div class="card"><div class="card-body">
-                    <form class="form-setting" onsubmit="saveLab(event)">
-                        <h4 class="section-subtitle"><i class="fas fa-heading"></i> Info Halaman Utama</h4>
-                        <div class="form-group"><label>Judul Halaman Lab</label><input type="text" id="setLabHeroTitle"></div>
-                        <div class="form-group"><label>Deskripsi Halaman Lab</label><textarea id="setLabHeroDesc" rows="2"></textarea></div>
-                        <button type="submit" class="btn-save-setting" style="width:100%;"><i class="fas fa-save"></i> SIMPAN KONTEN TEKS LAB</button>
-                    </form>
-                    <hr class="section-divider" style="margin-top:36px;">
-                    <div class="page-header" style="margin-top:20px;">
-                        <h4 class="section-subtitle" style="margin-bottom:0;"><i class="fas fa-calendar-alt"></i> Pengaturan Jadwal Praktikum</h4>
-                        <button class="btn-new" onclick="addScheduleRow()"><i class="fas fa-plus"></i> Tambah Jadwal</button>
-                    </div>
-                    <div class="table-container">
-                        <table style="min-width:900px;">
-                            <thead>
-                                <tr><th style="width:15%">Hari</th><th style="width:15%">Waktu</th><th style="width:25%">Mata Kuliah / Kegiatan</th><th style="width:20%">Program Studi</th><th style="width:20%">Dosen Pengampu</th><th style="width:5%">Aksi</th></tr>
-                            </thead>
-                            <tbody id="scheduleTableBody"></tbody>
-                        </table>
-                    </div>
-                    <div class="pagination-admin">
-                        <button id="adminPrevBtn" onclick="changeAdminPage(-1)"><i class="fas fa-chevron-left"></i></button>
-                        <span id="adminPageInfo">Halaman 1 / 1</span>
-                        <button id="adminNextBtn" onclick="changeAdminPage(1)"><i class="fas fa-chevron-right"></i></button>
-                    </div>
-                    <div class="schedule-save-container">
-                        <button class="btn-save-schedule" onclick="saveScheduleToLocal()"><i class="fas fa-cloud-upload-alt"></i> SIMPAN JADWAL LAB</button>
-                    </div>
-                </div></div>
-            </section>
-
-            <!-- ==================== MENU SUPPORT IT ==================== -->
-            <section id="menuSupport" class="content-section">
-                <div class="page-header"><h2>Pengaturan Halaman Support IT</h2></div>
-                <div class="card"><div class="card-body"><form class="form-setting" onsubmit="saveSupport(event)">
-                    <h4 class="section-subtitle"><i class="fas fa-headset"></i> Saluran Kontak Darurat</h4>
-                    <div class="form-row">
-                        <div class="form-group"><label>Nomor WhatsApp</label><input type="text" id="setSupWa" placeholder="6281234567890" required></div>
-                        <div class="form-group"><label>Alamat Email Helpdesk</label><input type="email" id="setSupEmail" placeholder="support@umkoe.ac.id" required></div>
-                    </div>
-                    <div class="form-group"><label>Alamat Fisik / Lokasi PUSDATIN</label><input type="text" id="setSupLoc" placeholder="Gedung Rektorat Lantai 2..." required></div>
-                    <hr class="section-divider">
-                    <h4 class="section-subtitle"><i class="fas fa-question-circle"></i> Pengaturan FAQ</h4>
-                    <div class="faq-box"><div class="form-group"><label>Pertanyaan FAQ 1</label><input type="text" id="setFaq1Q"></div><div class="form-group"><label>Jawaban FAQ 1</label><textarea id="setFaq1A" rows="2"></textarea></div></div>
-                    <div class="faq-box"><div class="form-group"><label>Pertanyaan FAQ 2</label><input type="text" id="setFaq2Q"></div><div class="form-group"><label>Jawaban FAQ 2</label><textarea id="setFaq2A" rows="2"></textarea></div></div>
-                    <div class="faq-box"><div class="form-group"><label>Pertanyaan FAQ 3</label><input type="text" id="setFaq3Q"></div><div class="form-group"><label>Jawaban FAQ 3</label><textarea id="setFaq3A" rows="2"></textarea></div></div>
-                    <div class="faq-box"><div class="form-group"><label>Pertanyaan FAQ 4</label><input type="text" id="setFaq4Q"></div><div class="form-group"><label>Jawaban FAQ 4</label><textarea id="setFaq4A" rows="2"></textarea></div></div>
-                    <button type="submit" class="btn-save-setting" style="width:100%;"><i class="fas fa-save"></i> SIMPAN DAN TERAPKAN KE WEBSITE</button>
-                </form></div></div>
-            </section>
-
-            <!-- ==================== MENU PENGATURAN AKUN ==================== -->
-            <section id="menuPengaturanAkun" class="content-section">
-                <div class="page-header">
-                    <h2>Manajemen Akun Administrator</h2>
-                    <button class="btn-new" onclick="addNewAdminRow()"><i class="fas fa-user-plus"></i> Tambah Akun Baru</button>
-                </div>
-                <div class="card">
-                    <div class="card-header"><span><i class="fas fa-user-lock" style="color:var(--primary); margin-right:6px;"></i> Daftar Username & Password Aktif</span></div>
-                    <div class="card-body">
-                        <div class="table-container">
-                            <table style="min-width:600px;">
-                                <thead><tr><th style="width:10%">No</th><th style="width:35%">Username</th><th style="width:35%">Password</th><th style="width:20%">Aksi</th></tr></thead>
-                                <tbody id="adminTableBody"></tbody>
-                            </table>
-                        </div>
-                        <div class="schedule-save-container">
-                            <button class="btn-save-schedule" onclick="saveAdminAccounts()"><i class="fas fa-save"></i> SIMPAN PERUBAHAN AKUN</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
+                </section>
+            </main>
+        </div>
     </div>
 
     <!-- MODAL DAFTAR FILE & DOWNLOAD BERKAS MAHASISWA -->
@@ -667,6 +1061,42 @@
     function getStatusClass(val) { return val === 'Selesai' ? 'st-success' : 'st-warning'; }
     function escapeAttr(str) { return (str === undefined || str === null) ? "" : String(str).replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+    // --- UPDATE RINGKASAN DASHBOARD NEO FEEDER ---
+    function updateDashboardOverview() {
+        const totalMhs = dbMahasiswa.length;
+        const selesaiMhs = dbMahasiswa.filter(i => i.status === 'Selesai').length;
+        const pct = totalMhs ? Math.round((selesaiMhs / totalMhs) * 100) : 0;
+        const belumMasuk = dbBerkasMasuk.filter(i => i.status !== 'Sudah Diproses').length;
+
+        const elTotal = document.getElementById('dashStatTotal');
+        const elMasuk = document.getElementById('dashStatMasuk');
+        const elAkr = document.getElementById('dashStatAkreditasi');
+        const elJadwal = document.getElementById('dashStatJadwal');
+        if (elTotal) elTotal.innerText = totalMhs;
+        if (elMasuk) elMasuk.innerText = belumMasuk;
+        if (elAkr) elAkr.innerText = dbAkreditasi.length;
+        if (elJadwal) elJadwal.innerText = dbSchedule.length;
+
+        const mMhs = document.getElementById('mockKpiMhs');
+        const mAkr = document.getElementById('mockKpiAkr');
+        const mPct = document.getElementById('mockKpiPct');
+        if (mMhs) mMhs.innerText = totalMhs;
+        if (mAkr) mAkr.innerText = dbAkreditasi.length;
+        if (mPct) mPct.innerText = pct + '%';
+
+        const sup = JSON.parse(localStorage.getItem('dbSupport_UMK')) || {};
+        if (sup.wa && document.getElementById('dashPtTelp')) document.getElementById('dashPtTelp').innerText = sup.wa;
+        if (sup.email && document.getElementById('dashPtEmail')) document.getElementById('dashPtEmail').innerText = sup.email;
+        if (sup.loc && document.getElementById('dashPtAlamat')) document.getElementById('dashPtAlamat').innerText = sup.loc;
+    }
+
+    async function refreshAllDashboardData() {
+        showToast("Menyinkronkan seluruh data...");
+        await Promise.all([fetchFromSheet(), loadRekapBerkasMasuk(false)]);
+        updateDashboardOverview();
+        showToast("Semua data berhasil disinkronkan!");
+    }
+
     // --- FILTER & TABEL MAHASISWA ---
     function getFilteredMahasiswa() {
         const kw = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
@@ -691,6 +1121,7 @@
         document.getElementById("statSelesai").innerText = selesai;
         document.getElementById("statBelum").innerText = total - selesai;
         document.getElementById("statValid").innerText = dataList.filter(i => i.doc === 'Valid').length;
+        updateDashboardOverview();
     }
 
     function applyFilters() { currentMhsPage = 1; renderTable(); }
@@ -787,6 +1218,7 @@
         document.getElementById("adminPageInfo").innerText = `Halaman ${currentAdminSchedulePage} / ${tp}`;
         document.getElementById("adminPrevBtn").disabled = currentAdminSchedulePage === 1;
         document.getElementById("adminNextBtn").disabled = currentAdminSchedulePage === tp;
+        updateDashboardOverview();
     }
 
     function renderNetworksTable() {
@@ -845,6 +1277,8 @@
         if (adminAccounts.some(acc => acc.user === u && acc.pass === p)) {
             document.getElementById('loginPage').style.display = 'none';
             document.getElementById('dashboardPage').style.display = 'flex';
+            const wel = document.getElementById('welcomeAdminName');
+            if (wel) wel.innerText = u.toUpperCase();
             loadCMSData(); renderAdminTable(); renderNetworksTable(); loadBerkasPDM(); loadAkreditasi();
             fetchFromSheet();
             loadRekapBerkasMasuk(false);
@@ -878,6 +1312,7 @@
             let cmsData = await cmsRes.json();
             if (Array.isArray(cmsData.berkas_pdm) && cmsData.berkas_pdm.length > 0) { dbBerkasPDM = cmsData.berkas_pdm; localStorage.setItem('dbBerkasPDM_UMK', JSON.stringify(dbBerkasPDM)); renderBerkasPDMTable(); }
             if (Array.isArray(cmsData.akreditasi) && cmsData.akreditasi.length > 0) { dbAkreditasi = cmsData.akreditasi; localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi)); renderAkreditasiTable(); }
+            updateDashboardOverview();
         } catch (err) {}
     }
 
@@ -930,7 +1365,7 @@
             const thumb = driveId ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w200` : url;
             return `<div style="display:flex; align-items:center; gap:8px; margin-top:6px; padding:5px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px;"><img src="${escapeAttr(thumb)}" alt="Preview" style="width:38px; height:38px; object-fit:cover; border-radius:4px; background:#e2e8f0;" onerror="this.style.display='none'"><span style="font-size:0.72rem; color:#059669; font-weight:700;"><i class="fas fa-check-circle"></i> Preview aktif${item.fileName ? ': ' + escapeAttr(item.fileName) : ''}</span></div>`;
         }
-        if (isPdf) return `<div style="font-size:0.74rem; color:#2d328a; font-weight:700; margin-top:5px;"><i class="fas fa-file-pdf" style="color:#ef4444;"></i> PDF siap dipreview</div>`;
+        if (isPdf) return `<div style="font-size:0.74rem; color:#1d5ec9; font-weight:700; margin-top:5px;"><i class="fas fa-file-pdf" style="color:#ef4444;"></i> PDF siap dipreview</div>`;
         return `<div style="font-size:0.74rem; color:#0284c7; font-weight:600; margin-top:5px;"><i class="fas fa-link"></i> Link tersemat</div>`;
     }
 
@@ -976,7 +1411,7 @@
         { id: 5, nama: "SK Akreditasi Pemanfaatan Sumber Daya Perikanan", folder: "PSP", peringkat: "Baik Sekali", keterangan: "SK & Sertifikat Akreditasi S1 PSP", fileUrl: "" },
         { id: 6, nama: "SK Akreditasi Magister Sosiologi (S2)", folder: "Sosiologi S2", peringkat: "Baik", keterangan: "SK & Sertifikat Akreditasi S2 Sosiologi", fileUrl: "" }
     ];
-    function loadAkreditasi() { const s = JSON.parse(localStorage.getItem('dbAkreditasi_UMK')); dbAkreditasi = Array.isArray(s) && s.length ? s : JSON.parse(JSON.stringify(DEFAULT_AKREDITASI)); renderAkreditasiTable(); }
+    function loadAkreditasi() { const s = JSON.parse(localStorage.getItem('dbAkreditasi_UMK')); dbAkreditasi = Array.isArray(s) && s.length ? s : JSON.parse(JSON.stringify(DEFAULT_AKREDITASI)); renderAkreditasiTable(); updateDashboardOverview(); }
     function getFilteredAkreditasi() { const kw = (document.getElementById('searchAkreditasi')?.value || '').trim().toLowerCase(); return !kw ? dbAkreditasi : dbAkreditasi.filter(i => String(i.nama||'').toLowerCase().includes(kw) || String(i.folder||'').toLowerCase().includes(kw) || String(i.peringkat||'').toLowerCase().includes(kw) || String(i.keterangan||'').toLowerCase().includes(kw)); }
     function filterAkreditasi() { currentAkreditasiPage = 1; renderAkreditasiTable(); }
     function changeAkreditasiPerPage() { const v = document.getElementById('akreditasiPerPageSelect').value; akreditasiPerPage = v === 'all' ? 'all' : (parseInt(v, 10) || 10); currentAkreditasiPage = 1; renderAkreditasiTable(); }
@@ -1006,9 +1441,9 @@
         let sp = Math.max(1, currentAkreditasiPage - 2), ep = Math.min(totalPages, sp + 4); if (ep - sp < 4) sp = Math.max(1, ep - 4);
         for (let p = sp; p <= ep; p++) { const b = document.createElement('button'); b.className = `page-btn ${p === currentAkreditasiPage ? 'active-page' : ''}`; b.innerText = p; b.onclick = () => goToAkreditasiPage(p); pn.appendChild(b); }
     }
-    function addAkreditasiRow() { dbAkreditasi.unshift({ id: Date.now(), nama: "SK Akreditasi Baru", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "", fileUrl: "" }); if (document.getElementById('searchAkreditasi')) document.getElementById('searchAkreditasi').value = ''; currentAkreditasiPage = 1; renderAkreditasiTable(); }
+    function addAkreditasiRow() { dbAkreditasi.unshift({ id: Date.now(), nama: "SK Akreditasi Baru", folder: "Perguruan Tinggi", peringkat: "Baik Sekali", keterangan: "", fileUrl: "" }); if (document.getElementById('searchAkreditasi')) document.getElementById('searchAkreditasi').value = ''; currentAkreditasiPage = 1; renderAkreditasiTable(); updateDashboardOverview(); }
     function updateAkreditasiField(id, f, v) { const i = dbAkreditasi.findIndex(a => a.id === id); if (i !== -1) dbAkreditasi[i][f] = v; }
-    function deleteAkreditasiRow(id) { if (confirm("Hapus berkas akreditasi ini?")) { dbAkreditasi = dbAkreditasi.filter(a => a.id !== id); renderAkreditasiTable(); } }
+    function deleteAkreditasiRow(id) { if (confirm("Hapus berkas akreditasi ini?")) { dbAkreditasi = dbAkreditasi.filter(a => a.id !== id); renderAkreditasiTable(); updateDashboardOverview(); } }
     async function saveAkreditasi() { localStorage.setItem('dbAkreditasi_UMK', JSON.stringify(dbAkreditasi)); await sendToBackend('saveAkreditasi', dbAkreditasi); showToast("Berkas Sertifikat Akreditasi berhasil disimpan!"); }
 
     // ==================== BERKAS MASUK PDM + NOTIFIKASI SURAT ====================
@@ -1016,21 +1451,17 @@
         const belumCount = dbBerkasMasuk.filter(item => item.status !== 'Sudah Diproses').length;
         const badge = document.getElementById('pdmNotifBadge');
         const countEl = document.getElementById('pdmNotifCount');
-        if (!badge || !countEl) return;
-        if (belumCount > 0) {
-            countEl.innerText = belumCount;
-            badge.style.display = 'inline-flex';
-        } else {
-            badge.style.display = 'none';
+        if (badge && countEl) {
+            if (belumCount > 0) { countEl.innerText = belumCount; badge.style.display = 'inline-flex'; }
+            else { badge.style.display = 'none'; }
         }
+        updateDashboardOverview();
     }
 
     function toggleStatusPdm(index) {
-        const item = dbBerkasMasuk[index];
-        if (!item) return;
+        const item = dbBerkasMasuk[index]; if (!item) return;
         item.status = (item.status === 'Sudah Diproses') ? 'Belum Diproses' : 'Sudah Diproses';
-        updatePdmNotifBadge();
-        renderBerkasMasukTable();
+        updatePdmNotifBadge(); renderBerkasMasukTable();
         sendToBackend('updateStatusPdm', { row: item.row, nim: item.nim, status: item.status });
     }
 
@@ -1042,8 +1473,7 @@
             const json = await res.json();
             dbBerkasMasuk = Array.isArray(json.data) ? json.data : [];
             currentBerkasMasukPage = 1;
-            updatePdmNotifBadge();
-            renderBerkasMasukTable();
+            updatePdmNotifBadge(); renderBerkasMasukTable();
             if (showNotif) showToast(`Berhasil memuat ${dbBerkasMasuk.length} kiriman PDM!`);
         } catch (err) {
             if (tbody) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#ef4444;">Gagal memuat data. Pastikan Code.gs sudah di-deploy ulang.</td></tr>`;
@@ -1056,10 +1486,9 @@
         const statusFilter = document.getElementById('filterStatusMasuk')?.value || 'ALL';
         return dbBerkasMasuk.filter(item => {
             const st = item.status === 'Sudah Diproses' ? 'Sudah Diproses' : 'Belum Diproses';
-            const matchStatus = statusFilter === 'ALL' || st === statusFilter;
-            const matchTipe = tipe === 'ALL' || String(item.tipe || '').toUpperCase() === tipe;
-            const matchKw = !kw || String(item.nama || '').toLowerCase().includes(kw) || String(item.nim || '').toLowerCase().includes(kw);
-            return matchStatus && matchTipe && matchKw;
+            return (statusFilter === 'ALL' || st === statusFilter)
+                && (tipe === 'ALL' || String(item.tipe || '').toUpperCase() === tipe)
+                && (!kw || String(item.nama || '').toLowerCase().includes(kw) || String(item.nim || '').toLowerCase().includes(kw));
         });
     }
 
@@ -1087,24 +1516,17 @@
                 const badgeCls = tUpper === 'ZIP' ? 'badge-zip' : (tUpper === 'LINK' ? 'badge-link' : 'badge-satuan');
                 const realIdx = dbBerkasMasuk.indexOf(item);
                 const isDone = item.status === 'Sudah Diproses';
-                const rowClass = isDone ? 'row-sudah-proses' : 'row-belum-proses';
-
                 const statusBtnHtml = isDone
-                    ? `<button class="btn-status-sudah" onclick="toggleStatusPdm(${realIdx})" title="Klik untuk ubah kembali ke Belum Diproses"><i class="fas fa-check-circle"></i> Sudah Diproses</button>`
+                    ? `<button class="btn-status-sudah" onclick="toggleStatusPdm(${realIdx})" title="Klik untuk ubah ke Belum Diproses"><i class="fas fa-check-circle"></i> Sudah Diproses</button>`
                     : `<button class="btn-status-belum" onclick="toggleStatusPdm(${realIdx})" title="Klik untuk tandai Sudah Diproses"><i class="fas fa-envelope"></i> Baru / Belum</button>`;
 
                 let aksiHtml = '';
-                if (item.folderId) {
-                    aksiHtml = `<button class="btn-excel" style="padding:6px 12px; font-size:0.78rem;" onclick="openPdmFilesModal(${realIdx})"><i class="fas fa-download"></i> Cek & Download</button><a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;" title="Buka Folder di Google Drive"><i class="fas fa-external-link-alt"></i></a>`;
-                } else if (item.fileId) {
-                    aksiHtml = `<a href="https://drive.google.com/uc?export=download&id=${escapeAttr(item.fileId)}" target="_blank" rel="noopener" class="btn-excel" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;"><i class="fas fa-download"></i> Download</a><a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;"><i class="fas fa-eye"></i></a>`;
-                } else if (item.link) {
-                    aksiHtml = `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-new" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;"><i class="fas fa-external-link-alt"></i> Buka Link</a>`;
-                } else {
-                    aksiHtml = `<span style="color:#94a3b8; font-size:0.78rem;">Tidak ada link</span>`;
-                }
+                if (item.folderId) aksiHtml = `<button class="btn-excel" style="padding:6px 12px; font-size:0.78rem;" onclick="openPdmFilesModal(${realIdx})"><i class="fas fa-download"></i> Cek & Download</button><a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;" title="Buka Folder di Drive"><i class="fas fa-external-link-alt"></i></a>`;
+                else if (item.fileId) aksiHtml = `<a href="https://drive.google.com/uc?export=download&id=${escapeAttr(item.fileId)}" target="_blank" rel="noopener" class="btn-excel" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;"><i class="fas fa-download"></i> Download</a><a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-reset-filter" style="text-decoration:none; padding:6px 10px; font-size:0.78rem;"><i class="fas fa-eye"></i></a>`;
+                else if (item.link) aksiHtml = `<a href="${escapeAttr(item.link)}" target="_blank" rel="noopener" class="btn-new" style="text-decoration:none; padding:6px 12px; font-size:0.78rem;"><i class="fas fa-external-link-alt"></i> Buka Link</a>`;
+                else aksiHtml = `<span style="color:#94a3b8; font-size:0.78rem;">Tidak ada link</span>`;
 
-                tbody.innerHTML += `<tr class="${rowClass}">
+                tbody.innerHTML += `<tr class="${isDone ? 'row-sudah-proses' : 'row-belum-proses'}">
                     <td style="font-weight:700; color:#64748b;">${startIdx + idx + 1}</td>
                     <td style="font-size:0.8rem; color:#475569;">${escapeAttr(item.tanggal)}</td>
                     <td style="font-family:monospace; font-weight:700;">${escapeAttr(item.nim)}</td>
@@ -1139,7 +1561,7 @@
             if (json.status !== 'ok') { body.innerHTML = `<div style="text-align:center; padding:28px; color:#b91c1c; background:#fef2f2; border-radius:10px; border:1px solid #fecaca;"><i class="fas fa-exclamation-circle" style="font-size:1.6rem; margin-bottom:8px; display:block;"></i>${escapeAttr(json.message || 'Gagal membaca folder.')}</div>`; return; }
             if (!json.files || !json.files.length) { body.innerHTML = `<div style="text-align:center; padding:32px; color:#64748b;">Folder ini kosong (tidak ada file di dalamnya).</div>`; return; }
             body.innerHTML = json.files.map(f => {
-                let icon = 'fa-file-alt', color = '#2d328a';
+                let icon = 'fa-file-alt', color = '#1d5ec9';
                 if (/pdf/i.test(f.mimeType)) { icon = 'fa-file-pdf'; color = '#ef4444'; }
                 else if (/image/i.test(f.mimeType)) { icon = 'fa-file-image'; color = '#0284c7'; }
                 else if (/zip|rar|compressed/i.test(f.mimeType)) { icon = 'fa-file-archive'; color = '#d97706'; }
@@ -1149,19 +1571,42 @@
     }
     function closePdmFilesModal() { document.getElementById('pdmFilesModal').classList.remove('show'); }
 
-    // --- UI & CMS LAINNYA ---
-    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active'); }
+    // --- NAVIGASI SIDEBAR & DROPDOWN PROFIL ---
+    function toggleSidebar() {
+        const sb = document.getElementById('sidebar');
+        const ov = document.getElementById('sidebarOverlay');
+        if (window.innerWidth <= 992) {
+            sb.classList.toggle('open');
+            ov.classList.toggle('active');
+        } else {
+            sb.classList.toggle('collapsed');
+        }
+    }
+
+    function toggleProfileDropdown(e) {
+        e.stopPropagation();
+        document.getElementById('profileDropdown').classList.toggle('show');
+    }
+    function closeProfileDropdown() { document.getElementById('profileDropdown').classList.remove('show'); }
+    document.addEventListener('click', closeProfileDropdown);
+
     function switchMenu(t) {
         document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
         document.getElementById(t).classList.add('active');
-        document.getElementById('nav' + t.replace('menu', '')).classList.add('active');
+        const navEl = document.getElementById('nav' + t.replace('menu', ''));
+        if (navEl) navEl.classList.add('active');
+        if (t === 'menuDashboard') updateDashboardOverview();
         if (t === 'menuInfra') renderNetworksTable();
         if (t === 'menuBerkasPDM') renderBerkasPDMTable();
         if (t === 'menuAkreditasi') renderAkreditasiTable();
         if (t === 'menuBerkasMasuk' && !dbBerkasMasuk.length) loadRekapBerkasMasuk(false);
-        if (window.innerWidth <= 992) { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('active'); }
+        if (window.innerWidth <= 992) {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
     }
+
     function showToast(msg, isErr) { const t = document.getElementById("toast"); t.innerHTML = msg; t.style.backgroundColor = isErr ? "var(--btn-red)" : "var(--btn-teal)"; t.className = "show"; setTimeout(() => t.className = "", 2600); }
     function handleLogout() { window.location.href = "index.html"; }
 
@@ -1177,17 +1622,18 @@
         }
         const lab = JSON.parse(localStorage.getItem('dbLab_UMK')) || { heroT: "Laboratorium Komputer", heroD: "Fasilitas praktikum mahasiswa..." };
         if (document.getElementById('setLabHeroTitle')) { document.getElementById('setLabHeroTitle').value = lab.heroT; document.getElementById('setLabHeroDesc').value = lab.heroD; }
-        const sup = JSON.parse(localStorage.getItem('dbSupport_UMK')) || { wa: "628123456789", email: "support@umkoe.ac.id", loc: "Gedung Rektorat", f1q: "", f1a: "", f2q: "", f2a: "", f3q: "", f3a: "", f4q: "", f4a: "" };
+        const sup = JSON.parse(localStorage.getItem('dbSupport_UMK')) || { wa: "628123456789", email: "support@umkoe.ac.id", loc: "Jl. KH Ahmad Dahlan No. 17, Kayu Putih, Kupang", f1q: "", f1a: "", f2q: "", f2a: "", f3q: "", f3a: "", f4q: "", f4a: "" };
         if (document.getElementById('setSupWa')) {
             document.getElementById('setSupWa').value = sup.wa; document.getElementById('setSupEmail').value = sup.email; document.getElementById('setSupLoc').value = sup.loc;
             document.getElementById('setFaq1Q').value = sup.f1q; document.getElementById('setFaq1A').value = sup.f1a; document.getElementById('setFaq2Q').value = sup.f2q; document.getElementById('setFaq2A').value = sup.f2a;
             document.getElementById('setFaq3Q').value = sup.f3q; document.getElementById('setFaq3A').value = sup.f3a; document.getElementById('setFaq4Q').value = sup.f4q; document.getElementById('setFaq4A').value = sup.f4a;
         }
+        updateDashboardOverview();
     }
 
     function saveInfra(e) { e.preventDefault(); const ex = JSON.parse(localStorage.getItem('dbInfra_UMK')) || {}; localStorage.setItem('dbInfra_UMK', JSON.stringify({ ...ex, siakad: document.getElementById('setSiakad').value, web: document.getElementById('setWeb').value, intranet: document.getElementById('setIntranet').value, wifi1Name: document.getElementById('setWifi1Name').value, wifi1Signal: document.getElementById('setWifi1Signal').value, wifi1Area: document.getElementById('setWifi1Area').value, wifi2Name: document.getElementById('setWifi2Name').value, wifi2Signal: document.getElementById('setWifi2Signal').value, wifi2Area: document.getElementById('setWifi2Area').value, dcBandwidth: document.getElementById('setDcBandwidth').value, dcStorage: document.getElementById('setDcStorage').value, dcSecurity: document.getElementById('setDcSecurity').value, dcBackup: document.getElementById('setDcBackup').value, cyberText: document.getElementById('setCyberText').value })); showToast("Info Infrastruktur Utama diperbarui!"); }
     function saveLab(e) { e.preventDefault(); localStorage.setItem('dbLab_UMK', JSON.stringify({ heroT: document.getElementById('setLabHeroTitle').value, heroD: document.getElementById('setLabHeroDesc').value })); showToast("Teks Halaman Lab diperbarui!"); }
-    function saveSupport(e) { e.preventDefault(); localStorage.setItem('dbSupport_UMK', JSON.stringify({ wa: document.getElementById('setSupWa').value, email: document.getElementById('setSupEmail').value, loc: document.getElementById('setSupLoc').value, f1q: document.getElementById('setFaq1Q').value, f1a: document.getElementById('setFaq1A').value, f2q: document.getElementById('setFaq2Q').value, f2a: document.getElementById('setFaq2A').value, f3q: document.getElementById('setFaq3Q').value, f3a: document.getElementById('setFaq3A').value, f4q: document.getElementById('setFaq4Q').value, f4a: document.getElementById('setFaq4A').value })); showToast("Halaman Support IT diperbarui!"); }
+    function saveSupport(e) { e.preventDefault(); localStorage.setItem('dbSupport_UMK', JSON.stringify({ wa: document.getElementById('setSupWa').value, email: document.getElementById('setSupEmail').value, loc: document.getElementById('setSupLoc').value, f1q: document.getElementById('setFaq1Q').value, f1a: document.getElementById('setFaq1A').value, f2q: document.getElementById('setFaq2Q').value, f2a: document.getElementById('setFaq2A').value, f3q: document.getElementById('setFaq3Q').value, f3a: document.getElementById('setFaq3A').value, f4q: document.getElementById('setFaq4Q').value, f4a: document.getElementById('setFaq4A').value })); updateDashboardOverview(); showToast("Halaman Support IT diperbarui!"); }
 </script>
 </body>
 </html>
