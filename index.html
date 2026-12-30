@@ -451,6 +451,68 @@
             align-self: flex-end; border-bottom-right-radius: 4px;
         }
 
+        /* --- Baris Pesan & Ikon di Sisi Bubble Chat --- */
+        .msg-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            width: 100%;
+            animation: fadeIn 0.22s ease-in-out;
+        }
+        .msg-row.user-row {
+            justify-content: flex-end;
+        }
+        .msg-row.bot-row {
+            justify-content: flex-start;
+        }
+        .msg-row .message {
+            max-width: calc(100% - 40px);
+            animation: none;
+        }
+        .msg-row .user-message {
+            align-self: auto;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 14px;
+        }
+        .msg-row .bot-message {
+            align-self: auto;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+        }
+        .msg-avatar.bot-avatar {
+            background: #ffffff;
+            border: 2px solid var(--accent);
+        }
+        .msg-avatar.bot-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+        }
+        .msg-avatar.bot-avatar i {
+            color: var(--primary);
+            font-size: 14px;
+        }
+        .msg-avatar.user-avatar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            font-size: 13px;
+        }
+
         /* Elemen Kaya di dalam Balon Bot */
         .bot-section { margin-top: 8px; }
         .bot-section-title {
@@ -812,8 +874,8 @@
         </div>
     </section>
 
-    <button class="chat-toggler" onclick="toggleChat()" aria-label="Buka Helpdesk Chat">
-        <img src="maskot-chatbot.png" alt="Maskot Asisten PUSDATIN UMK" class="chat-mascot-img"
+    <button class="chat-toggler" id="chatToggler" onclick="toggleChat()" aria-label="Buka Helpdesk Chat">
+        <img src="maskot-chatbot.png" alt="ASMITA - PUSDATIN UMK" class="chat-mascot-img"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
         <i class="fas fa-comment-dots chat-fallback-icon" style="display:none;"></i>
     </button>
@@ -822,7 +884,7 @@
         <div class="chat-header">
             <div class="chat-header-info">
                 <div class="chat-avatar">
-                    <img src="maskot-chatbot.png" alt="Maskot PUSDATIN"
+                    <img src="maskot-chatbot.png" alt="ASMITA"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
                     <i class="fas fa-robot" style="display:none; color:#2d328a;"></i>
                 </div>
@@ -960,6 +1022,7 @@
         // --- LOGIKA CHATBOT PINTAR (HYBRID KB + LIVE DOM SCANNER) ---
         // ============================================================
         const chatContainer = document.getElementById('chatContainer');
+        const chatToggler = document.querySelector('.chat-toggler');
         const chatBox = document.getElementById('chatBox');
         const userInput = document.getElementById('userInput');
 
@@ -1220,9 +1283,6 @@
         function renderFeatureStatusText(item, labelFallback) {
             if (!item) return `${escapeHtml(labelFallback)} <span class="bot-badge bot-badge-soon">Segera Hadir</span>`;
             const path = [item.category, item.group, item.name].filter(Boolean).join(' › ');
-            if (item.isAvailable) {
-                return `<b>${escapeHtml(path)}</b> ${getStatusBadge(item)}`;
-            }
             return `<b>${escapeHtml(path)}</b> ${getStatusBadge(item)}`;
         }
 
@@ -1248,8 +1308,8 @@
             },
             {
                 id: 'pdm_syarat',
-                exactPhrases: ['persyaratan pdm', 'syarat pdm', 'berkas pdm', 'dokumen pdm', 'cek berkas'],
-                keywords: ['persyaratan', 'syarat', 'berkas'],
+                exactPhrases: ['persyaratan pdm', 'persaratan pdm', 'syarat pdm', 'berkas pdm', 'dokumen pdm', 'cek berkas'],
+                keywords: ['persyaratan', 'persaratan', 'syarat', 'berkas'],
                 respond: () => {
                     const item = findInventoryItem('Cek Berkas Persyaratan PDM', 'persyaratan pdm.html');
                     return `Untuk melihat daftar berkas dan persyaratan pengajuan PDM, silakan buka ${renderFeatureStatusText(item, 'Cek Berkas Persyaratan PDM')}.
@@ -1537,7 +1597,7 @@
             {
                 id: 'about_pusdatin',
                 exactPhrases: ['apa itu pusdatin', 'tentang pusdatin', 'profil pusdatin', 'fungsi pusdatin', 'tugas pusdatin', 'siapa kamu', 'tentang web', 'tentang portal'],
-                keywords: ['pusdatin', 'profil'],
+                keywords: ['pusdatin', 'profil', 'asmita'],
                 respond: () => {
                     const { active, soon } = getInventoryCounts();
                     const support = findInventoryItem('Support IT', 'support it.html');
@@ -1569,7 +1629,7 @@
                 exactPhrases: ['selamat pagi', 'selamat siang', 'selamat sore', 'selamat malam', 'assalamualaikum'],
                 keywords: ['halo', 'hai', 'hi', 'hello', 'permisi', 'ping', 'tes', 'p'],
                 isGreeting: true,
-                respond: () => `Halo! Saya asisten informasi <b>PUSDATIN Universitas Muhammadiyah Kupang</b>. Saya bisa merangkum seluruh fitur website, memandu proses <b>PDM</b>, info <b>akademik/prodi</b>, <b>kompres PDF</b>, <b>Lab &amp; WiFi</b>, hingga <b>kontak Support IT</b>.<br><br>Mau cek info apa sekarang? Atau ketik <b>"semua fitur"</b> untuk melihat peta lengkap portal ini.`
+                respond: () => `Halo! Saya <b>ASMITA</b>, Asisten Manajemen Informasi Terpadu <b>PUSDATIN Universitas Muhammadiyah Kupang</b>. Saya bisa merangkum seluruh fitur website, memandu proses <b>PDM</b>, info <b>akademik/prodi</b>, <b>kompres PDF</b>, <b>Lab &amp; WiFi</b>, hingga <b>kontak Support IT</b>.<br><br>Mau cek info apa sekarang? Atau ketik <b>"semua fitur"</b> untuk melihat peta lengkap portal ini.`
             },
             {
                 id: 'terima_kasih',
@@ -1694,25 +1754,74 @@
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
+        function getBotAvatarSrc() {
+            const headerImg = document.querySelector('.chat-avatar img');
+            return headerImg ? headerImg.getAttribute('src') : 'maskot-chatbot.png';
+        }
+
+        function createBotAvatarEl() {
+            const wrap = document.createElement('div');
+            wrap.className = 'msg-avatar bot-avatar';
+
+            const img = document.createElement('img');
+            img.src = getBotAvatarSrc();
+            img.alt = 'ASMITA';
+
+            const fallback = document.createElement('i');
+            fallback.className = 'fas fa-robot';
+            fallback.style.display = 'none';
+
+            img.onerror = function() {
+                this.style.display = 'none';
+                fallback.style.display = 'inline-block';
+            };
+
+            wrap.appendChild(img);
+            wrap.appendChild(fallback);
+            return wrap;
+        }
+
+        function createUserAvatarEl() {
+            const wrap = document.createElement('div');
+            wrap.className = 'msg-avatar user-avatar';
+            wrap.setAttribute('aria-hidden', 'true');
+            wrap.innerHTML = '<i class="fas fa-user"></i>';
+            return wrap;
+        }
+
         function appendBotMessage(htmlContent) {
-            const div = document.createElement('div');
-            div.className = 'message bot-message';
-            div.innerHTML = htmlContent;
-            chatBox.appendChild(div);
+            const row = document.createElement('div');
+            row.className = 'msg-row bot-row';
+
+            const msg = document.createElement('div');
+            msg.className = 'message bot-message';
+            msg.innerHTML = htmlContent;
+
+            // Urutan: bubble dulu, lalu ikon ASMITA di kanan bawah
+            row.appendChild(msg);
+            row.appendChild(createBotAvatarEl());
+            chatBox.appendChild(row);
             scrollChatBottom();
         }
 
         function appendUserMessage(plainText) {
-            const div = document.createElement('div');
-            div.className = 'message user-message';
-            div.textContent = plainText; // aman dari injeksi HTML/XSS
-            chatBox.appendChild(div);
+            const row = document.createElement('div');
+            row.className = 'msg-row user-row';
+
+            const msg = document.createElement('div');
+            msg.className = 'message user-message';
+            msg.textContent = plainText; // aman dari injeksi HTML/XSS
+
+            // Urutan: ikon pengguna di kiri, lalu bubble di kanan
+            row.appendChild(createUserAvatarEl());
+            row.appendChild(msg);
+            chatBox.appendChild(row);
             scrollChatBottom();
         }
 
         function renderWelcomeMessage() {
             appendBotMessage(
-                `Halo! Selamat datang di layanan Pusat Data dan Informasi <b>(PUSDATIN)</b> Universitas Muhammadiyah Kupang. Saya <b>ASMITA, Asisten Manajemen Informasi Terpadu</b> PUSDATIN. Ada yang bisa saya bantu?`
+                `Halo! Selamat datang di Pusat Data dan Informasi (<b>PUSDATIN</b>) Universitas Muhammadiyah Kupang. Saya <b>ASMITA</b>, <b>Asisten Manajemen Informasi Terpadu</b> PUSDATIN. Ada yang bisa saya bantu?`
             );
         }
 
@@ -1726,9 +1835,33 @@
         function toggleChat() {
             chatContainer.classList.toggle('show');
             if (chatContainer.classList.contains('show')) {
-                setTimeout(() => userInput.focus(), 200);
+                setTimeout(() => {
+                    if (chatContainer.classList.contains('show')) userInput.focus();
+                }, 200);
             }
         }
+
+        // --- TUTUP OTOMATIS PANEL CHATBOT SAAT KLIK DI LUAR KOTAK DIALOG ---
+        let mouseDownTargetInsideChat = false;
+        document.addEventListener('mousedown', (e) => {
+            const path = e.composedPath ? e.composedPath() : [];
+            mouseDownTargetInsideChat = chatContainer.contains(e.target) || path.includes(chatContainer);
+        }, true);
+
+        document.addEventListener('click', (e) => {
+            const wasInside = mouseDownTargetInsideChat;
+            mouseDownTargetInsideChat = false;
+
+            if (!chatContainer.classList.contains('show')) return;
+
+            const path = e.composedPath ? e.composedPath() : [];
+            const clickedInsideChat = chatContainer.contains(e.target) || path.includes(chatContainer);
+            const clickedToggler = chatToggler && (chatToggler.contains(e.target) || path.includes(chatToggler));
+
+            if (!clickedInsideChat && !clickedToggler && !wasInside) {
+                chatContainer.classList.remove('show');
+            }
+        });
 
         function handleEnter(event) {
             if (event.key === 'Enter' && !event.shiftKey) {
@@ -1752,14 +1885,20 @@
             userInput.value = '';
             isBotTyping = true;
 
+            const typingRow = document.createElement('div');
+            typingRow.className = 'msg-row bot-row';
+
             const typingEl = document.createElement('div');
             typingEl.className = 'message bot-message bot-typing';
             typingEl.innerHTML = '<span></span><span></span><span></span>';
-            chatBox.appendChild(typingEl);
+
+            typingRow.appendChild(typingEl);
+            typingRow.appendChild(createBotAvatarEl());
+            chatBox.appendChild(typingRow);
             scrollChatBottom();
 
             setTimeout(() => {
-                typingEl.remove();
+                typingRow.remove();
                 const responseHtml = generateBotResponse(userText);
                 appendBotMessage(responseHtml);
                 isBotTyping = false;
