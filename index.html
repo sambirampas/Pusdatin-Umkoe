@@ -1050,9 +1050,81 @@
                 .replace(/pd dikti/g, 'pddikti')
                 .replace(/sia kad/g, 'siakad')
                 .replace(/help desk/g, 'helpdesk')
+                .replace(/assalamu\s*'?alaikum/g, 'assalamualaikum')
+                .replace(/wa\s*'?alaikum\s*salam/g, 'waalaikumsalam')
+                .replace(/wassalamu\s*'?alaikum/g, 'wassalamualaikum')
                 .replace(/[^a-z0-9\s]/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
+        }
+
+        // Normalisasi variasi penulisan chat santai & salah ketik umum
+        function normalizeChatText(str) {
+            let text = normalizeText(str);
+            if (!text) return '';
+
+            // Rapikan huruf berulang ekstrem (mis. "halooo" -> "halo", "makasihhh" -> "makasih", "terimakasihh" -> "terimakasih")
+            text = text.replace(/([a-z])\1{2,}/g, '$1$1');
+            text = text.replace(/\b(halo|hai|helo|hey|oke|ok|makasih|makasi|terimakasih|terimakasi|sip|siap|mantap|keren|bye)([a-z])\2+\b/g, '$1$2');
+
+            // Samakan variasi gabungan frasa terima kasih & sapaan
+            text = text
+                .replace(/\b(?:terima|trima|tirma)\s*(?:kasih|kasi|ksih|ksi)\b/g, 'terimakasih')
+                .replace(/\b(?:terimaksih|terimakasi|trimakasih|trimakasi|trmksh|trmks|tmksh|makashi|mkasih|makasi|maksh|mksh|mksi|mks|trims|thankyou|tengkyu|tengyu|thanx|thnx|ty)\b/g, 'terimakasih')
+                .replace(/\b(?:hallo|helo|heloo|hay|hei|hy|haai|haaii)\b/g, 'halo')
+                .replace(/\b(?:okey|okay|okei|okk)\b/g, 'oke')
+                .replace(/\b(?:sipp|siapp|siapzz)\b/g, 'sip')
+                .replace(/\b(?:dada|dadah|babay|bubye|bai)\b/g, 'bye')
+                .replace(/\b(?:persaratan|persyratan|prsyaratan|persyrataan)\b/g, 'persyaratan')
+                .replace(/\b(?:akreditas|akreditassi)\b/g, 'akreditasi')
+                .replace(/\b(?:kompress|kompresi|compres)\b/g, 'kompres')
+                .replace(/\b(?:infrastuktur|infrakstruktur)\b/g, 'infrastruktur')
+                .replace(/\b(?:labolatorium|laboratrium)\b/g, 'laboratorium')
+                .replace(/\b(?:mahasiwa|mahasisawa|mhs)\b/g, 'mahasiswa')
+                .replace(/\b(?:slmt|slamat)\b/g, 'selamat')
+                .replace(/\b(?:yg|yng)\b/g, 'yang')
+                .replace(/\b(?:utk|untk)\b/g, 'untuk')
+                .replace(/\b(?:dgn|dngn)\b/g, 'dengan')
+                .replace(/\b(?:gk|gak|ga)\b/g, 'tidak')
+                .replace(/\b(?:gmn|gmna)\b/g, 'bagaimana')
+                .replace(/\b(?:dmn|dmna)\b/g, 'dimana')
+                .replace(/\b(?:brp|brpa)\b/g, 'berapa')
+                .replace(/\b(?:kpn)\b/g, 'kapan')
+                .replace(/\b(?:udh|udah)\b/g, 'sudah')
+                .replace(/\b(?:bgt|bangett)\b/g, 'banget');
+
+            return text.replace(/\s+/g, ' ').trim();
+        }
+
+        // Jarak edit (Levenshtein) terbatas untuk menangani typo ringan pada kata kunci panjang
+        function levenshteinDistance(a, b) {
+            if (a === b) return 0;
+            if (!a.length) return b.length;
+            if (!b.length) return a.length;
+            const prev = new Array(b.length + 1);
+            const curr = new Array(b.length + 1);
+            for (let j = 0; j <= b.length; j++) prev[j] = j;
+            for (let i = 1; i <= a.length; i++) {
+                curr[0] = i;
+                for (let j = 1; j <= b.length; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+                }
+                for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+            }
+            return prev[b.length];
+        }
+
+        const NO_FUZZY_KEYWORDS = new Set(['bantuan', 'status', 'server', 'laptop', 'admin', 'laporan', 'masalah', 'email', 'kontak']);
+
+        function fuzzyTokenMatch(tokens, term) {
+            if (term.includes(' ') || term.length < 6 || NO_FUZZY_KEYWORDS.has(term)) return false;
+            const maxDist = term.length >= 10 ? 2 : 1;
+            return tokens.some(tok => {
+                if (tok.length < 5) return false;
+                if (Math.abs(tok.length - term.length) > maxDist) return false;
+                return levenshteinDistance(tok, term) <= maxDist;
+            });
         }
 
         function safeHref(url) {
@@ -1241,7 +1313,6 @@
         }
 
         function renderFullSummary(mode) {
-            // mode: 'all' | 'active' | 'soon'
             const { active, soon } = getInventoryCounts();
             const categoryOrder = ['Satu Data', 'E-Layanan', 'Infrastruktur', 'Website', 'Layanan Utama', 'Menu Utama'];
 
@@ -1286,6 +1357,23 @@
             return `<b>${escapeHtml(path)}</b> ${getStatusBadge(item)}`;
         }
 
+        // Token sapaan/panggilan/pengisi sopan santun agar "Terimakasi Asmita", "Hai admin", "Makasih PUSDATIN"
+        // atau "Terima kasih atas bantuannya" tidak salah dialihkan ke info profil atau kontak Support IT.
+        const SOCIAL_FILLER_TOKENS = new Set([
+            'asmita', 'min', 'admin', 'mimin', 'bot', 'chatbot', 'asisten',
+            'kak', 'kakak', 'bang', 'mas', 'mbak', 'mba', 'pak', 'bapak', 'bu', 'ibu', 'gan', 'bro', 'sis',
+            'tim', 'pusdatin', 'umk', 'umkoe', 'kampus',
+            'ya', 'yah', 'yaa', 'nih', 'dong', 'deh', 'kok', 'sih', 'loh', 'kan', 'pun', 'juga', 'jg',
+            'banyak', 'banget', 'sekali', 'sangat', 'atas', 'sudah', 'telah', 'sama',
+            'info', 'infonya', 'informasinya', 'jawaban', 'jawabannya', 'respon', 'responnya',
+            'bantuan', 'bantuannya', 'dibantu', 'membantu', 'panduan', 'panduannya', 'penjelasannya', 'penjelasan',
+            'terima', 'kasih', 'terimakasih', 'makasih', 'makasi', 'thanks', 'thank', 'you', 'trims', 'mksh', 'mks', 'tks', 'thx', 'tq', 'syukron',
+            'halo', 'hai', 'hi', 'hello', 'helo', 'hei', 'hey', 'permisi', 'pagi', 'siang', 'sore', 'malam', 'selamat', 'assalamualaikum', 'salam', 'ping', 'tes', 'test', 'p',
+            'ok', 'oke', 'okay', 'okey', 'siap', 'sip', 'baik', 'bagus', 'mantap', 'mantul', 'keren', 'hebat', 'paham', 'mengerti', 'jelas', 'top',
+            'sampai', 'jumpa', 'bye', 'dadah', 'cukup', 'selesai', 'pamit', 'wassalamualaikum', 'dulu', 'dl', 'sementara',
+            'saya', 'aku', 'kami', 'kita', 'kamu', 'anda', 'nya', 'ini', 'itu', 'ke', 'di', 'dan', 'atau', 'untuk', 'mau', 'lagi', 'aja', 'saja', 'salam'
+        ]);
+
         // Basis Pengetahuan Terstruktur (dipadukan dengan status tautan langsung dari DOM)
         const CHATBOT_INTENTS = [
             {
@@ -1308,8 +1396,8 @@
             },
             {
                 id: 'pdm_syarat',
-                exactPhrases: ['persyaratan pdm', 'persaratan pdm', 'syarat pdm', 'berkas pdm', 'dokumen pdm', 'cek berkas'],
-                keywords: ['persyaratan', 'persaratan', 'syarat', 'berkas'],
+                exactPhrases: ['persyaratan pdm', 'syarat pdm', 'berkas pdm', 'dokumen pdm', 'cek berkas'],
+                keywords: ['persyaratan', 'syarat', 'berkas'],
                 respond: () => {
                     const item = findInventoryItem('Cek Berkas Persyaratan PDM', 'persyaratan pdm.html');
                     return `Untuk melihat daftar berkas dan persyaratan pengajuan PDM, silakan buka ${renderFeatureStatusText(item, 'Cek Berkas Persyaratan PDM')}.
@@ -1348,7 +1436,7 @@
             {
                 id: 'cek_mahasiswa',
                 exactPhrases: ['cek data mahasiswa', 'cek status pdm', 'status pdm', 'progres pdm', 'perkembangan pdm', 'pantau pdm', 'lacak pdm', 'cek mahasiswa', 'cek nim'],
-                keywords: ['progres', 'perkembangan', 'status', 'lacak'],
+                keywords: ['progres', 'perkembangan', 'lacak'],
                 respond: () => {
                     const item = findInventoryItem('Cek Data Mahasiswa', 'cek data mahasiswa.html');
                     return `Untuk memantau data atau progres/status PDM mahasiswa, buka ${renderFeatureStatusText(item, 'E-Layanan › Cek Data Mahasiswa')} (juga terhubung dari kartu <b>PDM DIKTI</b> di beranda).
@@ -1359,6 +1447,7 @@
                 id: 'pdm_overview',
                 exactPhrases: ['panduan pdm', 'cara pdm', 'ajukan pdm', 'pemutakhiran data', 'perbaikan data', 'ubah data', 'update data', 'perbarui data', 'ubah nama'],
                 keywords: ['pdm', 'pddikti', 'dikti', 'biodata'],
+                keywordWeight: 5,
                 respond: () => {
                     const syarat = findInventoryItem('Cek Berkas Persyaratan PDM', 'persyaratan pdm.html');
                     const pdf = findInventoryItem('Kompres File PDF', 'pdf compres split.html');
@@ -1415,6 +1504,7 @@
                 id: 'pdf_tool',
                 exactPhrases: ['kompres pdf', 'kompres file pdf', 'split pdf', 'pisah pdf', 'potong pdf', 'pecah pdf', 'ukuran file', 'file besar', 'kecilkan pdf'],
                 keywords: ['pdf', 'kompres', 'compress', 'split', 'pisah', 'resize', 'perkecil'],
+                keywordWeight: 5,
                 respond: () => {
                     const pdf = findInventoryItem('Kompres File PDF', 'pdf compres split.html');
                     return `Anda dapat mengecilkan (kompres) maupun memisahkan (split) berkas PDF lewat ${renderFeatureStatusText(pdf, 'E-Layanan › Kompres File PDF')} — praktis digunakan sebelum mengunggah berkas ke portal PDM.
@@ -1425,6 +1515,7 @@
                 id: 'prodi_list',
                 exactPhrases: ['daftar prodi', 'daftar program studi', 'program studi apa', 'jurusan apa', 'list prodi'],
                 keywords: ['prodi', 'jurusan'],
+                keywordWeight: 5,
                 respond: () => {
                     const prodi = findInventoryItem('Daftar Program Studi', 'daftar prodi.html');
                     const akr = findInventoryItem('Sertifikat Akreditasi', 'sertifikat akreditasi.html');
@@ -1439,6 +1530,7 @@
                 id: 'akreditasi',
                 exactPhrases: ['sertifikat akreditasi', 'unduh akreditasi', 'download akreditasi', 'ban pt'],
                 keywords: ['akreditasi', 'sertifikat'],
+                keywordWeight: 5,
                 respond: () => {
                     const akr = findInventoryItem('Sertifikat Akreditasi', 'sertifikat akreditasi.html');
                     return `Sertifikat akreditasi program studi dapat diakses di ${renderFeatureStatusText(akr, 'Satu Data › Data Akademik & Prodi › Sertifikat Akreditasi')}.
@@ -1449,6 +1541,7 @@
                 id: 'kalender',
                 exactPhrases: ['kalender akademik', 'jadwal akademik', 'kapan libur', 'kapan masuk'],
                 keywords: ['kalender', 'semester'],
+                keywordWeight: 5,
                 respond: () => {
                     const kal = findInventoryItem('Kalender Akademik');
                     return `Dokumen <b>Kalender Akademik</b> tersedia di ${renderFeatureStatusText(kal, 'Satu Data › Data Akademik & Prodi › Kalender Akademik')} (tautan Google Drive eksternal).
@@ -1480,6 +1573,7 @@
                 id: 'hotspot_wifi',
                 exactPhrases: ['hotspot area', 'akses internet', 'titik wifi', 'lokasi wifi', 'jaringan kampus', 'wifi lemot', 'internet lemot'],
                 keywords: ['wifi', 'hotspot', 'internet', 'sinyal', 'koneksi', 'lemot'],
+                keywordWeight: 5,
                 respond: () => {
                     const hotspot = findInventoryItem('Hotspot Area', 'hotspot area.html');
                     const infra = findInventoryItem('Status Jaringan', 'info infrastruktur.html');
@@ -1496,13 +1590,14 @@
                 id: 'lab_overview',
                 exactPhrases: ['lab komputer', 'jadwal lab', 'jadwal praktikum', 'tata tertib lab', 'lab bahasa', 'lab biologi'],
                 keywords: ['lab', 'laboratorium', 'praktikum', 'komputer'],
+                keywordWeight: 5,
                 respond: () => {
                     const labKomp = findInventoryItem('Lab Komputer', 'lab komputer.html');
                     const labBhs = findInventoryItem('Lab Bahasa');
                     const labBio = findInventoryItem('Lab Biologi');
                     return `Daftar menu <b>Infrastruktur &rsaquo; Laboratorium</b>:
                         <ul class="bot-list" style="margin-top:6px;">
-                            <li>${makeInlineLink('Lab Komputer', labKomp)} ${getStatusBadge(labKomp)} — jadwal praktikum, daftar mata kuliah, dosen pengampu, & tata tertib.</li>
+                            <li>${makeInlineLink('Lab Komputer', labKomp)} ${getStatusBadge(labKomp)} — jadwal praktikum, daftar mata kuliah, dosen pengampu, &amp; tata tertib.</li>
                             <li><b>Lab Bahasa</b> ${getStatusBadge(labBhs)}</li>
                             <li><b>Lab Biologi</b> ${getStatusBadge(labBio)}</li>
                         </ul>
@@ -1534,7 +1629,7 @@
                     const hotspot = findInventoryItem('Hotspot Area', 'hotspot area.html');
                     const dc = findInventoryItem('Data Center');
                     return `Status sistem di halaman utama saat ini: <b>${escapeHtml(getSystemStatusText())}</b>.
-                        <div class="bot-section">Detail jaringan & layanan infrastruktur:
+                        <div class="bot-section">Detail jaringan &amp; layanan infrastruktur:
                             <ul class="bot-list">
                                 ${infra ? formatInventoryLine(infra) : ''}
                                 ${hotspot ? formatInventoryLine(hotspot) : ''}
@@ -1551,6 +1646,7 @@
                 id: 'siakad',
                 exactPhrases: ['sistem informasi akademik', 'login siakad'],
                 keywords: ['siakad', 'krs', 'khs'],
+                keywordWeight: 5,
                 respond: () => {
                     const siakad = findInventoryItem('SIAKAD');
                     const support = findInventoryItem('Support IT', 'support it.html');
@@ -1595,9 +1691,15 @@
                 }
             },
             {
+                id: 'identitas_asmita',
+                exactPhrases: ['siapa kamu', 'siapa asmita', 'apa itu asmita', 'siapa namamu', 'nama kamu', 'perkenalkan diri', 'tentang asmita', 'kamu siapa'],
+                keywords: [],
+                respond: () => `Saya <b>ASMITA</b> (<b>Asisten Manajemen Informasi Terpadu</b>) dari <b>PUSDATIN Universitas Muhammadiyah Kupang</b>. Tugas saya membantu Anda menavigasi seluruh fitur portal ini — mulai dari panduan <b>PDM</b>, info <b>akademik/prodi</b>, <b>kompres PDF</b>, <b>Lab &amp; WiFi</b>, hingga <b>kontak Support IT</b>.<br><br>Ada yang sedang Anda cari sekarang?`
+            },
+            {
                 id: 'about_pusdatin',
-                exactPhrases: ['apa itu pusdatin', 'tentang pusdatin', 'profil pusdatin', 'fungsi pusdatin', 'tugas pusdatin', 'siapa kamu', 'tentang web', 'tentang portal'],
-                keywords: ['pusdatin', 'profil', 'asmita'],
+                exactPhrases: ['apa itu pusdatin', 'tentang pusdatin', 'profil pusdatin', 'fungsi pusdatin', 'tugas pusdatin', 'tentang web', 'tentang portal'],
+                keywords: ['pusdatin', 'profil'],
                 respond: () => {
                     const { active, soon } = getInventoryCounts();
                     const support = findInventoryItem('Support IT', 'support it.html');
@@ -1611,39 +1713,64 @@
             },
             {
                 id: 'kontak_support',
-                exactPhrases: ['support it', 'kontak it', 'hubungi admin', 'lapor kendala', 'bantuan it', 'nomor wa', 'nomor whatsapp'],
-                keywords: ['kontak', 'hubungi', 'email', 'wa', 'whatsapp', 'telepon', 'lokasi', 'alamat', 'gedung', 'rektorat', 'bantuan', 'support', 'helpdesk', 'admin', 'lapor', 'pengaduan', 'keluhan', 'kendala', 'masalah', 'error'],
+                exactPhrases: ['support it', 'kontak it', 'hubungi admin', 'kontak admin', 'lapor admin', 'lapor kendala', 'bantuan it', 'nomor wa', 'nomor whatsapp', 'butuh bantuan'],
+                keywords: ['kontak', 'hubungi', 'email', 'wa', 'whatsapp', 'telepon', 'lokasi', 'alamat', 'gedung', 'rektorat', 'support', 'helpdesk', 'admin', 'lapor', 'pengaduan', 'bantuan'],
+                weakKeywords: ['keluhan', 'kendala', 'masalah', 'error'],
                 respond: () => {
                     const support = findInventoryItem('Support IT', 'support it.html');
                     return `Ada kendala teknis? Hubungi tim <b>PUSDATIN UMK</b> melalui:
                         <ul class="bot-list" style="margin-top:6px;">
                             <li>📧 <b>Email:</b> support@umkoe.ac.id</li>
                             <li>🏢 <b>Lokasi:</b> Gedung Rektorat (PUSDATIN)</li>
-                            <li>💬 <b>WhatsApp & Form Bantuan:</b> tersedia di halaman ${makeInlineLink('Support IT', support)}</li>
+                            <li>💬 <b>WhatsApp &amp; Form Bantuan:</b> tersedia di halaman ${makeInlineLink('Support IT', support)}</li>
                         </ul>
                         <div class="bot-links-wrap">${makeLinkBtn('Buka Support IT', support?.raw, support?.isExternal)}</div>`;
                 }
             },
             {
+                id: 'terima_kasih',
+                exactPhrases: ['terimakasih banyak', 'terimakasih atas bantuannya', 'terimakasih infonya', 'thank you', 'sangat membantu', 'sudah membantu', 'sudah dibantu'],
+                keywords: ['terimakasih', 'thanks', 'syukron'],
+                keywordWeight: 8,
+                isSmalltalk: true,
+                socialType: 'thanks',
+                respond: () => `Sama-sama! Senang <b>ASMITA</b> bisa membantu 😊 Jika nanti butuh informasi lain seputar layanan portal <b>PUSDATIN UMK</b>, silakan ketik pertanyaan Anda kapan saja.`
+            },
+            {
+                id: 'pujian',
+                exactPhrases: ['keren banget', 'mantap banget', 'bagus banget', 'hebat banget'],
+                keywords: ['keren', 'mantap', 'mantul', 'hebat', 'bagus'],
+                keywordWeight: 5,
+                isSmalltalk: true,
+                socialType: 'praise',
+                respond: () => `Terima kasih atas apresiasinya! 😊 Ada informasi lain seputar portal <b>PUSDATIN UMK</b> yang bisa saya bantu carikan?`
+            },
+            {
                 id: 'salam',
                 exactPhrases: ['selamat pagi', 'selamat siang', 'selamat sore', 'selamat malam', 'assalamualaikum'],
                 keywords: ['halo', 'hai', 'hi', 'hello', 'permisi', 'ping', 'tes', 'p'],
+                keywordWeight: 6,
                 isGreeting: true,
+                socialType: 'greeting',
                 respond: () => `Halo! Saya <b>ASMITA</b>, Asisten Manajemen Informasi Terpadu <b>PUSDATIN Universitas Muhammadiyah Kupang</b>. Saya bisa merangkum seluruh fitur website, memandu proses <b>PDM</b>, info <b>akademik/prodi</b>, <b>kompres PDF</b>, <b>Lab &amp; WiFi</b>, hingga <b>kontak Support IT</b>.<br><br>Mau cek info apa sekarang? Atau ketik <b>"semua fitur"</b> untuk melihat peta lengkap portal ini.`
             },
             {
-                id: 'terima_kasih',
-                exactPhrases: ['terima kasih', 'thank you', 'sangat membantu'],
-                keywords: ['makasih', 'thanks', 'sip', 'mantap'],
+                id: 'pamit',
+                exactPhrases: ['sampai jumpa', 'sudah jelas', 'wassalamualaikum', 'terimakasih cukup', 'sudah cukup'],
+                keywords: ['bye', 'cukup', 'selesai', 'pamit'],
+                keywordWeight: 6,
                 isSmalltalk: true,
-                respond: () => `Sama-sama! Senang bisa membantu. Kalau nanti butuh info fitur lain di portal PUSDATIN, silakan ketik pertanyaan Anda kapan saja.`
+                socialType: 'farewell',
+                respond: () => `Baik, terima kasih telah mengunjungi portal <b>PUSDATIN UMK</b>. Chat ini selalu tersedia di pojok kanan bawah bila Anda membutuhkannya lagi!`
             },
             {
-                id: 'pamit',
-                exactPhrases: ['sampai jumpa', 'sudah jelas', 'wassalamualaikum'],
-                keywords: ['bye', 'dadah', 'cukup', 'selesai'],
+                id: 'konfirmasi',
+                exactPhrases: ['oke siap', 'ok sip', 'baik jelas', 'sudah paham'],
+                keywords: ['oke', 'ok', 'siap', 'sip', 'paham', 'mengerti', 'baik', 'jelas'],
+                keywordWeight: 3,
                 isSmalltalk: true,
-                respond: () => `Baik, terima kasih telah mengunjungi portal <b>PUSDATIN UMK</b>. Chat ini selalu tersedia di pojok kanan bawah bila Anda membutuhkannya lagi!`
+                socialType: 'ack',
+                respond: () => `Siap! Kalau ada pertanyaan lain seputar layanan <b>PUSDATIN UMK</b>, silakan ketik di sini ya.`
             }
         ];
 
@@ -1671,44 +1798,87 @@
             return matches.sort((a, b) => b.score - a.score);
         }
 
+        function getSocialPrefix(socialType) {
+            if (socialType === 'thanks') return 'Sama-sama! ';
+            if (socialType === 'greeting') return 'Halo! ';
+            if (socialType === 'praise') return 'Terima kasih! ';
+            if (socialType === 'ack') return 'Siap! ';
+            return '';
+        }
+
         function generateBotResponse(rawInput) {
-            const q = normalizeText(rawInput);
+            const q = normalizeChatText(rawInput);
             if (!q) {
                 return `Silakan ketik pertanyaan Anda, misalnya <b>"semua fitur"</b>, <b>"PDM"</b>, <b>"WiFi"</b>, <b>"Lab Komputer"</b>, atau <b>"Kontak IT"</b>.`;
             }
 
+            const tokens = q.split(' ').filter(Boolean);
+
             const scored = CHATBOT_INTENTS.map(intent => {
                 let score = 0;
                 (intent.exactPhrases || []).forEach(phrase => {
-                    const np = normalizeText(phrase);
+                    const np = normalizeChatText(phrase);
                     if (np && wordBoundaryMatch(q, np)) {
-                        score += np.split(' ').length >= 2 ? 10 : 6;
+                        score += np.split(' ').length >= 2 ? 10 : 7;
                     }
                 });
+
+                const kwWeight = intent.keywordWeight || 4;
                 (intent.keywords || []).forEach(kw => {
-                    const nk = normalizeText(kw);
+                    const nk = normalizeChatText(kw);
                     if (!nk) return;
                     if (wordBoundaryMatch(q, nk)) {
-                        score += nk.length >= 4 ? 4 : 3;
-                    } else if (nk.length >= 5 && q.includes(nk)) {
+                        score += nk.length >= 4 ? kwWeight : Math.max(2, kwWeight - 1);
+                    } else if (fuzzyTokenMatch(tokens, nk)) {
+                        score += Math.max(3, kwWeight - 1);
+                    }
+                });
+
+                (intent.weakKeywords || []).forEach(kw => {
+                    const nk = normalizeChatText(kw);
+                    if (nk && wordBoundaryMatch(q, nk)) {
                         score += 2;
                     }
                 });
+
                 return { intent, score };
             }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
 
-            // Jika ada intent utama selain sapaan/smalltalk, abaikan sapaan (mis. "halo mau tanya wifi")
+            const socialMatches = scored.filter(x => x.intent.isGreeting || x.intent.isSmalltalk);
             const contentMatches = scored.filter(x => !x.intent.isGreeting && !x.intent.isSmalltalk);
+
+            // Jika seluruh kata pada pesan hanya berisi sapaan/terima kasih/panggilan/pengisi sopan santun
+            // (contoh: "Terimakasi Asmita", "Hai admin", "Terima kasih atas bantuannya", "Makasih PUSDATIN")
+            const remainingNonSocial = tokens.filter(t => !SOCIAL_FILLER_TOKENS.has(t));
+            if (socialMatches.length > 0 && remainingNonSocial.length === 0) {
+                const topSocial = socialMatches[0].intent;
+                const hasThanks = socialMatches.some(x => x.intent.id === 'terima_kasih');
+                const hasFarewell = socialMatches.some(x => x.intent.id === 'pamit');
+                if (hasThanks && hasFarewell) {
+                    return `Sama-sama! Senang <b>ASMITA</b> bisa membantu. Terima kasih telah mengunjungi portal <b>PUSDATIN UMK</b> — silakan buka chat ini lagi kapan saja bila membutuhkan informasi.`;
+                }
+                return topSocial.respond();
+            }
+
+            // Jika pengunjung hanya memanggil nama "ASMITA" (tanpa pertanyaan lain)
+            if (tokens.length > 0 && tokens.every(t => SOCIAL_FILLER_TOKENS.has(t)) && tokens.includes('asmita') && socialMatches.length === 0) {
+                return `Iya, saya <b>ASMITA</b> 👋 Ada yang bisa saya bantu seputar layanan portal <b>PUSDATIN UMK</b>? Anda bisa mengetik <b>"semua fitur"</b>, <b>"PDM"</b>, <b>"akademik"</b>, <b>"PDF"</b>, <b>"Lab &amp; WiFi"</b>, atau <b>"Kontak IT"</b>.`;
+            }
+
             if (contentMatches.length > 0) {
                 const top = contentMatches[0];
                 const second = contentMatches[1];
+                const topSocial = socialMatches.length > 0 ? socialMatches[0].intent : null;
+                const politePrefix = (topSocial && topSocial.id !== 'pamit' && top.intent.id !== 'identitas_asmita')
+                    ? getSocialPrefix(topSocial.socialType)
+                    : '';
 
                 // Cek apakah ada menu baru dari DOM yang jauh lebih spesifik dan belum diwakili
                 const dyn = matchDynamicInventory(q);
                 const topDyn = dyn[0];
                 if (topDyn && topDyn.score >= 10 && topDyn.score > top.score + 2) {
                     const it = topDyn.item;
-                    return `Informasi menu ${renderFeatureStatusText(it)}:
+                    return `${politePrefix}Informasi menu ${renderFeatureStatusText(it)}:
                         ${it.desc ? `<div style="margin-top:4px;">${escapeHtml(it.desc)}</div>` : ''}
                         ${it.isAvailable
                             ? `<div class="bot-links-wrap">${makeLinkBtn('Buka ' + it.name, it.raw, it.isExternal)}</div>`
@@ -1720,13 +1890,13 @@
                 const canCombine = hasConjunction && second && second.score >= 4 && second.score >= top.score * 0.55 && top.intent.id !== 'summary' && second.intent.id !== 'summary';
 
                 if (canCombine) {
-                    return `${top.intent.respond()}<div class="bot-divider"></div>${second.intent.respond()}`;
+                    return `${politePrefix}${top.intent.respond()}<div class="bot-divider"></div>${second.intent.respond()}`;
                 }
-                return top.intent.respond();
+                return `${politePrefix}${top.intent.respond()}`;
             }
 
-            if (scored.length > 0) {
-                return scored[0].intent.respond();
+            if (socialMatches.length > 0) {
+                return socialMatches[0].intent.respond();
             }
 
             // Fallback ke pemindaian dinamis (berguna saat ada menu baru ditambahkan nanti)
